@@ -1,0 +1,16 @@
+The microcontroller will behave like an Arduino Nano once you've flashed the bootloader. To do so:
+
+1. Reenable flashing using the ENABLE_FLASH switch
+2. Power the board using whatever power supply you usually use (e.g. the backplane)
+3. Using an Atmel ICE and Atmel Studio, set the fuses of the processor as described in fuse_settings.txt
+4. Also using Atmel Studio, flash the optiboot_atmega328_custom_NANO.hex file to the flash memory (the code for this is at https://gitlab.npl.co.uk/tf-dept-electronics/Backplane/optiboot_modified, but you won't need this). 
+
+
+You can now progam the device as if it were an Arduino Nano. 
+* Open the Arduino IDE
+* Connect via USB
+* Set Tools -> Port to the new virtual COM port
+* Set Tools -> Board to "Arduino Nano"
+* ...and Tools -> Processor to "ATmega328P (Old bootloader)"
+* Flash a test script like Blink.ino to confirm that everything works
+* Remember to disable flashing via the hardware switch once you've finished, otherwise your board will reset every time you connect to it
