@@ -1,5 +1,5 @@
 (kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
-  (symbol "Jumper_2_power" (pin_names hide) (in_bom yes) (on_board yes)
+  (symbol "Jumper_3_1_power" (pin_names hide) (in_bom yes) (on_board yes)
     (property "Reference" "J" (at 0 0 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -12,7 +12,7 @@
     (property "Datasheet" "" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (symbol "Jumper_2_power_0_0"
+    (symbol "Jumper_3_1_power_0_0"
       (circle (center -3.302 -2.54) (radius 0.508)
         (stroke (width 0) (type default))
         (fill (type none))
@@ -26,7 +26,7 @@
         (fill (type none))
       )
     )
-    (symbol "Jumper_2_power_0_1"
+    (symbol "Jumper_3_1_power_0_1"
       (arc (start -0.254 -2.032) (mid -1.651 -1.5488) (end -3.048 -2.032)
         (stroke (width 0) (type default))
         (fill (type none))
@@ -40,7 +40,7 @@
         (fill (type none))
       )
     )
-    (symbol "Jumper_2_power_1_1"
+    (symbol "Jumper_3_1_power_1_1"
       (pin power_in line (at -6.35 -2.54 0) (length 2.54)
         (name "A" (effects (font (size 1.27 1.27))))
         (number "1" (effects (font (size 1.27 1.27))))
