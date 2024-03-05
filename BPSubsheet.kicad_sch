@@ -1069,7 +1069,7 @@
   (symbol (lib_id "c96abc-connector:C96ABC-Connector") (at 139.7 120.65 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056dcac55)
-    (property "Reference" "U1" (at 15.24 120.65 0)
+    (property "Reference" "U7" (at 15.24 120.65 0)
       (effects (font (size 1.778 1.778)))
     )
     (property "Value" "RS 252-210" (at 139.7 127 90)
@@ -1180,7 +1180,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-00005892f371"
-          (reference "U1") (unit 1)
+          (reference "U7") (unit 1)
         )
       )
     )

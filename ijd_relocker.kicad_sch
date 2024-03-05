@@ -484,77 +484,6 @@
         )
       )
     )
-    (symbol "Device:NetTie_3_Tee" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes)
-      (property "Reference" "NT2" (at 0 5.08 0)
-        (effects (font (size 1.27 1.27)))
-      )
-      (property "Value" "NetTie_3_Tee" (at 0 2.54 0)
-        (effects (font (size 1.27 1.27)))
-      )
-      (property "Footprint" "" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (property "Datasheet" "~" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (property "ki_keywords" "net tie short" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (property "ki_description" "Net tie, 3 pins, tee" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (property "ki_fp_filters" "Net*Tie*" (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (symbol "NetTie_3_Tee_0_1"
-        (polyline
-          (pts
-            (xy -1.27 0)
-            (xy 1.27 0)
-          )
-          (stroke (width 0.254) (type default))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy -1.27 0)
-            (xy 1.27 0)
-          )
-          (stroke (width 0.508) (type default))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 0 -2.54)
-            (xy 0 -2.54)
-          )
-          (stroke (width 0.254) (type default))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 0 -1.27)
-            (xy 0 0)
-          )
-          (stroke (width 0.508) (type default))
-          (fill (type none))
-        )
-      )
-      (symbol "NetTie_3_Tee_1_1"
-        (pin power_out line (at -2.54 0 0) (length 2.54)
-          (name "1" (effects (font (size 1.27 1.27))))
-          (number "1" (effects (font (size 1.27 1.27))))
-        )
-        (pin power_out line (at 2.54 0 180) (length 2.54)
-          (name "2" (effects (font (size 1.27 1.27))))
-          (number "2" (effects (font (size 1.27 1.27))))
-        )
-        (pin power_in line (at 0 -2.54 90) (length 2.54)
-          (name "3" (effects (font (size 1.27 1.27))))
-          (number "3" (effects (font (size 1.27 1.27))))
-        )
-      )
-    )
     (symbol "Device:R_Small" (pin_numbers hide) (pin_names (offset 0.254) hide) (in_bom yes) (on_board yes)
       (property "Reference" "R" (at 0.762 0.508 0)
         (effects (font (size 1.27 1.27)) (justify left))
@@ -1059,7 +988,6 @@
   (no_connect (at 271.78 128.27) (uuid 298e30e5-9239-4d4f-a193-6fbc6bfd5376))
   (no_connect (at 25.4 86.36) (uuid 30317be8-aacb-4a5a-8bdb-f4a6211b9444))
   (no_connect (at 271.78 187.96) (uuid 374debaa-4905-4465-b433-d66fe04860a2))
-  (no_connect (at 127 179.07) (uuid 37edb0e9-fde8-4369-868f-f027758ee203))
   (no_connect (at 271.78 185.42) (uuid 3de8fabf-a0d3-4df7-bf2b-af843e95f749))
   (no_connect (at 271.78 137.16) (uuid 3fa3a70b-8ff4-45a3-85b6-a790f39fb960))
   (no_connect (at 55.88 105.41) (uuid 4362e7d1-056c-4946-ab27-66257287e0e1))
@@ -1091,12 +1019,10 @@
   (no_connect (at 271.78 134.62) (uuid b617344c-57bd-46c9-a1b0-de10c749db75))
   (no_connect (at 271.78 179.07) (uuid bbcbdc98-62f6-4025-9677-34f5250c69a7))
   (no_connect (at 25.4 91.44) (uuid bded0664-67a5-4157-865b-2ed372f9df3d))
-  (no_connect (at 129.54 176.53) (uuid c66840f7-380d-4029-a0ea-c7e4894f6824))
   (no_connect (at 217.17 297.18) (uuid cce7c68f-fae3-4a57-b8dd-caee71b6e955))
   (no_connect (at 271.78 152.4) (uuid d05be475-0bb0-411a-ad8b-63f30f8db05b))
   (no_connect (at 228.6 327.66) (uuid d805e1ff-db8c-490c-b0db-30154cbc2c59))
   (no_connect (at 25.4 96.52) (uuid e7a0db30-712d-495d-a1fd-39b20ff1571c))
-  (no_connect (at 124.46 176.53) (uuid e99fe4c5-3ba3-47f7-9dcc-c2c1ccd9f7ba))
   (no_connect (at 271.78 199.39) (uuid e9b868d7-35cc-482c-aec2-80dab8b89ab1))
   (no_connect (at 55.88 86.36) (uuid ec0f869e-8738-48db-9e8a-305a6f2d2d29))
   (no_connect (at 271.78 154.94) (uuid ed6f20f1-59c7-49fc-93ac-ac8d903be81e))
@@ -1465,7 +1391,7 @@
   (symbol (lib_id "Device:C") (at 255.27 57.15 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000055f84c3a)
-    (property "Reference" "C4" (at 256.54 54.61 0)
+    (property "Reference" "C32" (at 256.54 54.61 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1µF" (at 256.54 59.69 0)
@@ -1482,7 +1408,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "C4") (unit 1)
+          (reference "C32") (unit 1)
         )
       )
     )
@@ -1491,7 +1417,7 @@
   (symbol (lib_id "Device:LED") (at 222.25 57.15 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000057a22645)
-    (property "Reference" "D2" (at 219.71 57.15 0)
+    (property "Reference" "D4" (at 219.71 57.15 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "POWER" (at 224.79 57.15 0)
@@ -1508,7 +1434,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "D2") (unit 1)
+          (reference "D4") (unit 1)
         )
       )
     )
@@ -1517,7 +1443,7 @@
   (symbol (lib_id "Device:R_Small") (at 222.25 63.5 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000057a2264c)
-    (property "Reference" "R3" (at 223.012 62.992 0)
+    (property "Reference" "R20" (at 223.012 62.992 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100R" (at 223.012 64.516 0)
@@ -1534,7 +1460,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "R3") (unit 1)
+          (reference "R20") (unit 1)
         )
       )
     )
@@ -1570,7 +1496,7 @@
   (symbol (lib_id "Custom_Components:ISO3088") (at 241.3 312.42 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000058365e80)
-    (property "Reference" "U4" (at 241.3 293.37 0)
+    (property "Reference" "U8" (at 241.3 293.37 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "ISO3088" (at 241.3 339.09 0)
@@ -1601,7 +1527,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "U4") (unit 1)
+          (reference "U8") (unit 1)
         )
       )
     )
@@ -1610,7 +1536,7 @@
   (symbol (lib_id "Device:C_Small") (at 273.05 311.15 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-0000583ba2a7)
-    (property "Reference" "C56" (at 273.304 309.372 0)
+    (property "Reference" "C33" (at 273.304 309.372 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1µF" (at 273.304 313.182 0)
@@ -1627,7 +1553,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "C56") (unit 1)
+          (reference "C33") (unit 1)
         )
       )
     )
@@ -1636,7 +1562,7 @@
   (symbol (lib_id "Device:R_Small") (at 247.65 351.79 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-0000583d010f)
-    (property "Reference" "R8" (at 248.412 351.282 0)
+    (property "Reference" "R21" (at 248.412 351.282 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "RS485_TERM" (at 248.412 352.806 0)
@@ -1653,7 +1579,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "R8") (unit 1)
+          (reference "R21") (unit 1)
         )
       )
     )
@@ -1662,7 +1588,7 @@
   (symbol (lib_id "Device:C_Small") (at 279.4 311.15 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-0000583e6a0d)
-    (property "Reference" "C57" (at 279.654 309.372 0)
+    (property "Reference" "C34" (at 279.654 309.372 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100nF" (at 279.654 313.182 0)
@@ -1679,7 +1605,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "C57") (unit 1)
+          (reference "C34") (unit 1)
         )
       )
     )
@@ -1715,7 +1641,7 @@
   (symbol (lib_id "custom_symbols:Jumper_3_1_power") (at 195.58 110.49 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 16f3fd22-c155-4299-9511-4721da625a36)
-    (property "Reference" "J6" (at 195.58 109.22 0)
+    (property "Reference" "J4" (at 195.58 109.22 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "~" (at 195.58 110.49 0)
@@ -1733,7 +1659,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "J6") (unit 1)
+          (reference "J4") (unit 1)
         )
       )
     )
@@ -1860,33 +1786,6 @@
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
           (reference "#PWR061") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "Device:NetTie_3_Tee") (at 127 176.53 0) (unit 1)
-    (in_bom no) (on_board yes) (dnp no)
-    (uuid 6534ad03-faf1-41b9-8919-3c4db975c840)
-    (property "Reference" "NT2" (at 127 171.45 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Value" "NetTie_3_Tee" (at 127 173.99 0)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "NetTie:NetTie-3_SMD_Pad2.0mm" (at 127 176.53 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "~" (at 127 176.53 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (pin "1" (uuid dac8027a-41c4-4b9d-a38f-c5e38f9adf75))
-    (pin "2" (uuid 81d6e27c-86e7-464d-8608-524d09c35bda))
-    (pin "3" (uuid 03b1f8c4-2d00-4fcb-9322-46f266ff42c7))
-    (instances
-      (project "ijd_relocker"
-        (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "NT2") (unit 1)
         )
       )
     )
@@ -2145,7 +2044,7 @@
   (symbol (lib_id "custom_symbols:Jumper_3_1_power") (at 195.58 161.29 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid ef318378-e147-429a-8d48-e4b2f98b6891)
-    (property "Reference" "J7" (at 195.58 160.02 0)
+    (property "Reference" "J1" (at 195.58 160.02 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "~" (at 195.58 161.29 0)
@@ -2163,7 +2062,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-          (reference "J7") (unit 1)
+          (reference "J1") (unit 1)
         )
       )
     )

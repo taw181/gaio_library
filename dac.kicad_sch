@@ -869,7 +869,7 @@
   (symbol (lib_id "Device:C") (at 194.31 69.85 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 061d42a2-fd69-415b-8339-8c79baa20116)
-    (property "Reference" "C8" (at 198.12 68.58 0)
+    (property "Reference" "C13" (at 198.12 68.58 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "C" (at 198.12 71.12 0)
@@ -886,7 +886,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C8") (unit 1)
+          (reference "C13") (unit 1)
         )
       )
     )
@@ -945,7 +945,7 @@
   (symbol (lib_id "Device:R") (at 138.43 107.95 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 29cae953-4cfd-4d69-b776-9487a486243e)
-    (property "Reference" "R13" (at 138.43 101.6 90)
+    (property "Reference" "R2" (at 138.43 101.6 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "10k" (at 138.43 104.14 90)
@@ -962,7 +962,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R13") (unit 1)
+          (reference "R2") (unit 1)
         )
       )
     )
@@ -971,13 +971,13 @@
   (symbol (lib_id "custom_symbols:OPA2328") (at 162.56 110.49 0) (unit 2)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 42440212-28a3-4df9-a877-b724f712480b)
-    (property "Reference" "U9" (at 163.83 100.33 0)
+    (property "Reference" "U1" (at 163.83 100.33 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "OPA2328" (at 163.83 102.87 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-8" (at 162.56 110.49 0)
+    (property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm" (at 162.56 110.49 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa328.pdf?ts=1707755141422" (at 162.56 110.49 0)
@@ -994,7 +994,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "U9") (unit 2)
+          (reference "U1") (unit 2)
         )
       )
     )
@@ -1103,7 +1103,7 @@
   (symbol (lib_id "Device:C") (at 66.04 55.88 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 53d983ab-6dcd-4b60-9ced-03e6fe34c848)
-    (property "Reference" "C39" (at 69.85 54.61 0)
+    (property "Reference" "C16" (at 69.85 54.61 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "0.1µF" (at 69.85 57.15 0)
@@ -1120,7 +1120,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C39") (unit 1)
+          (reference "C16") (unit 1)
         )
       )
     )
@@ -1129,7 +1129,7 @@
   (symbol (lib_id "Device:R") (at 187.96 64.77 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 54b00c40-945d-429d-8424-e9687a3cea99)
-    (property "Reference" "R11" (at 187.96 58.42 90)
+    (property "Reference" "R6" (at 187.96 58.42 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "R" (at 187.96 60.96 90)
@@ -1146,7 +1146,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R11") (unit 1)
+          (reference "R6") (unit 1)
         )
       )
     )
@@ -1155,7 +1155,7 @@
   (symbol (lib_id "Custom_Components:DAC8564") (at 74.93 91.44 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 551b43ab-eeb2-40c8-9446-e0c17b498889)
-    (property "Reference" "U8" (at 75.8541 69.85 0)
+    (property "Reference" "U5" (at 75.8541 69.85 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "DAC8564" (at 75.8541 72.39 0)
@@ -1186,7 +1186,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "U8") (unit 1)
+          (reference "U5") (unit 1)
         )
       )
     )
@@ -1245,7 +1245,7 @@
   (symbol (lib_id "Device:C") (at 189.23 116.84 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 67535f22-7050-48c4-9469-48894d161986)
-    (property "Reference" "C7" (at 193.04 115.57 0)
+    (property "Reference" "C1" (at 193.04 115.57 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "C" (at 193.04 118.11 0)
@@ -1262,7 +1262,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C7") (unit 1)
+          (reference "C1") (unit 1)
         )
       )
     )
@@ -1271,7 +1271,7 @@
   (symbol (lib_id "Device:R") (at 138.43 91.44 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 76d11834-e67d-477e-bdc2-662dbdd438e1)
-    (property "Reference" "R15" (at 138.43 85.09 90)
+    (property "Reference" "R11" (at 138.43 85.09 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "100" (at 138.43 87.63 90)
@@ -1288,7 +1288,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R15") (unit 1)
+          (reference "R11") (unit 1)
         )
       )
     )
@@ -1297,7 +1297,7 @@
   (symbol (lib_id "Device:C") (at 91.44 55.88 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 808c7d1c-b42e-4f2a-9ab8-c6e13baaa62b)
-    (property "Reference" "C41" (at 95.25 54.61 0)
+    (property "Reference" "C30" (at 95.25 54.61 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "1µF" (at 95.25 57.15 0)
@@ -1314,7 +1314,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C41") (unit 1)
+          (reference "C30") (unit 1)
         )
       )
     )
@@ -1323,7 +1323,7 @@
   (symbol (lib_id "Device:C") (at 162.56 87.63 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 879fde78-3539-4eaf-ae29-f52c37121f42)
-    (property "Reference" "C48" (at 162.56 81.28 90)
+    (property "Reference" "C2" (at 162.56 81.28 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "C" (at 162.56 83.82 90)
@@ -1340,7 +1340,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C48") (unit 1)
+          (reference "C2") (unit 1)
         )
       )
     )
@@ -1399,7 +1399,7 @@
   (symbol (lib_id "Device:C") (at 55.88 55.88 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid b5e35e12-44e8-4ef9-ae44-cd2452f4a2cd)
-    (property "Reference" "C38" (at 59.69 54.61 0)
+    (property "Reference" "C21" (at 59.69 54.61 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "1µF" (at 59.69 57.15 0)
@@ -1416,7 +1416,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C38") (unit 1)
+          (reference "C21") (unit 1)
         )
       )
     )
@@ -1425,13 +1425,13 @@
   (symbol (lib_id "custom_symbols:OPA2328") (at 162.56 64.77 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid c35a101b-dc00-4c35-92c2-4b67f352a727)
-    (property "Reference" "U9" (at 175.26 60.5791 0)
+    (property "Reference" "U1" (at 175.26 60.5791 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "OPA2328" (at 175.26 63.1191 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-8" (at 162.56 64.77 0)
+    (property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm" (at 162.56 64.77 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa328.pdf?ts=1707755141422" (at 162.56 64.77 0)
@@ -1448,7 +1448,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "U9") (unit 1)
+          (reference "U1") (unit 1)
         )
       )
     )
@@ -1457,7 +1457,7 @@
   (symbol (lib_id "Device:C") (at 81.28 55.88 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid ca1bf259-5019-484b-8a1c-42b25f8177f1)
-    (property "Reference" "C40" (at 85.09 54.61 0)
+    (property "Reference" "C31" (at 85.09 54.61 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "0.1µF" (at 85.09 57.15 0)
@@ -1474,7 +1474,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C40") (unit 1)
+          (reference "C31") (unit 1)
         )
       )
     )
@@ -1483,7 +1483,7 @@
   (symbol (lib_id "Device:R") (at 182.88 110.49 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid d9762760-bf1e-4b12-8e84-18d53bb0c132)
-    (property "Reference" "R12" (at 182.88 104.14 90)
+    (property "Reference" "R1" (at 182.88 104.14 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "R" (at 182.88 106.68 90)
@@ -1500,7 +1500,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R12") (unit 1)
+          (reference "R1") (unit 1)
         )
       )
     )
@@ -1509,7 +1509,7 @@
   (symbol (lib_id "Device:R") (at 144.78 62.23 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid dd611010-ce26-4b18-8b55-3a2848cad986)
-    (property "Reference" "R14" (at 144.78 55.88 90)
+    (property "Reference" "R5" (at 144.78 55.88 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "10k" (at 144.78 58.42 90)
@@ -1526,7 +1526,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R14") (unit 1)
+          (reference "R5") (unit 1)
         )
       )
     )
@@ -1535,7 +1535,7 @@
   (symbol (lib_id "Device:C") (at 114.3 95.25 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e349e216-b320-4d4a-8d42-0818413c6258)
-    (property "Reference" "C11" (at 118.11 93.98 0)
+    (property "Reference" "C19" (at 118.11 93.98 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "0.1µF" (at 118.11 96.52 0)
@@ -1552,7 +1552,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C11") (unit 1)
+          (reference "C19") (unit 1)
         )
       )
     )
@@ -1561,7 +1561,7 @@
   (symbol (lib_id "Device:R") (at 162.56 96.52 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e70c7bc4-7de9-470f-969d-0970952fc673)
-    (property "Reference" "R10" (at 162.56 91.44 90)
+    (property "Reference" "R4" (at 162.56 91.44 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "10k" (at 162.56 93.98 90)
@@ -1578,7 +1578,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R10") (unit 1)
+          (reference "R4") (unit 1)
         )
       )
     )
@@ -1612,7 +1612,7 @@
   (symbol (lib_id "Device:R") (at 162.56 50.8 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid efc742d5-dbcd-4f95-a2d2-d2f969bc1a0a)
-    (property "Reference" "R9" (at 162.56 45.72 90)
+    (property "Reference" "R3" (at 162.56 45.72 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "10k" (at 162.56 48.26 90)
@@ -1629,7 +1629,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "R9") (unit 1)
+          (reference "R3") (unit 1)
         )
       )
     )
@@ -1638,7 +1638,7 @@
   (symbol (lib_id "Device:C") (at 162.56 41.91 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid f3f45bae-679d-497d-88df-a7935e4cc6a9)
-    (property "Reference" "C47" (at 162.56 35.56 90)
+    (property "Reference" "C4" (at 162.56 35.56 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "C" (at 162.56 38.1 90)
@@ -1655,7 +1655,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C47") (unit 1)
+          (reference "C4") (unit 1)
         )
       )
     )
@@ -1689,7 +1689,7 @@
   (symbol (lib_id "Device:C") (at 127 95.25 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid f8b172f1-87dd-4f63-a0b8-9eff9b2b777f)
-    (property "Reference" "C12" (at 130.81 93.98 0)
+    (property "Reference" "C20" (at 130.81 93.98 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "10µF" (at 130.81 96.52 0)
@@ -1706,7 +1706,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-          (reference "C12") (unit 1)
+          (reference "C20") (unit 1)
         )
       )
     )

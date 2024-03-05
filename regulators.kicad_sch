@@ -499,7 +499,7 @@
   (symbol (lib_id "Device:C") (at 114.3 101.6 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 10c24138-4f8a-486d-9d9f-4c55624072e3)
-    (property "Reference" "C19" (at 118.11 100.33 0)
+    (property "Reference" "C25" (at 118.11 100.33 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1µF" (at 118.11 102.87 0)
@@ -516,7 +516,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C19") (unit 1)
+          (reference "C25") (unit 1)
         )
       )
     )
@@ -525,7 +525,7 @@
   (symbol (lib_id "Device:C") (at 158.75 67.31 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 38d4dbd1-b8f8-4cd1-bc82-41fd802bcbfb)
-    (property "Reference" "C16" (at 162.56 66.04 0)
+    (property "Reference" "C3" (at 162.56 66.04 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "22µF" (at 162.56 68.58 0)
@@ -542,7 +542,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C16") (unit 1)
+          (reference "C3") (unit 1)
         )
       )
     )
@@ -626,7 +626,7 @@
   (symbol (lib_id "CustomSch:LM7905") (at 101.6 99.06 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 6c5a77fe-8330-4010-8992-602a334d9712)
-    (property "Reference" "U7" (at 101.6 85.09 0)
+    (property "Reference" "U6" (at 101.6 85.09 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "LM7905" (at 101.6 87.63 0)
@@ -644,7 +644,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "U7") (unit 1)
+          (reference "U6") (unit 1)
         )
       )
     )
@@ -653,7 +653,7 @@
   (symbol (lib_id "Device:C") (at 86.36 67.31 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 7279cd99-fb85-4262-8198-ba07af9d3e25)
-    (property "Reference" "C9" (at 90.17 66.04 0)
+    (property "Reference" "C7" (at 90.17 66.04 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "2.2µF" (at 90.17 68.58 0)
@@ -670,7 +670,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C9") (unit 1)
+          (reference "C7") (unit 1)
         )
       )
     )
@@ -679,7 +679,7 @@
   (symbol (lib_name "FerriteBead_1") (lib_id "Device:FerriteBead") (at 76.2 97.79 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 774e82b1-7b5f-438b-8a61-e9f77a839c7a)
-    (property "Reference" "FB4" (at 76.2508 90.17 90)
+    (property "Reference" "FB3" (at 76.2508 90.17 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "FerriteBead" (at 76.2508 92.71 90)
@@ -696,7 +696,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "FB4") (unit 1)
+          (reference "FB3") (unit 1)
         )
       )
     )
@@ -730,7 +730,7 @@
   (symbol (lib_id "Device:C") (at 86.36 101.6 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 7c124bd5-5092-418a-932b-960d88397c12)
-    (property "Reference" "C15" (at 90.17 100.33 0)
+    (property "Reference" "C24" (at 90.17 100.33 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "2.2µF" (at 90.17 102.87 0)
@@ -747,7 +747,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C15") (unit 1)
+          (reference "C24") (unit 1)
         )
       )
     )
@@ -782,7 +782,7 @@
   (symbol (lib_id "Device:C") (at 114.3 67.31 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 8e2546be-5cdd-4df5-9699-67973ce6493a)
-    (property "Reference" "C10" (at 118.11 66.04 0)
+    (property "Reference" "C5" (at 118.11 66.04 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1µF" (at 118.11 68.58 0)
@@ -799,7 +799,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C10") (unit 1)
+          (reference "C5") (unit 1)
         )
       )
     )
@@ -808,7 +808,7 @@
   (symbol (lib_id "Device:C") (at 158.75 101.6 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid b8fdbcb5-5573-4630-96b7-c8d048fb3103)
-    (property "Reference" "C20" (at 162.56 100.33 0)
+    (property "Reference" "C17" (at 162.56 100.33 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "22µF" (at 162.56 102.87 0)
@@ -825,7 +825,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C20") (unit 1)
+          (reference "C17") (unit 1)
         )
       )
     )
@@ -834,7 +834,7 @@
   (symbol (lib_name "FerriteBead_1") (lib_id "Device:FerriteBead") (at 76.2 63.5 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid cbaa0333-fa2d-46a8-8172-b37c913939a6)
-    (property "Reference" "FB3" (at 76.2508 55.88 90)
+    (property "Reference" "FB2" (at 76.2508 55.88 90)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "FerriteBead" (at 76.2508 58.42 90)
@@ -851,7 +851,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "FB3") (unit 1)
+          (reference "FB2") (unit 1)
         )
       )
     )
@@ -860,7 +860,7 @@
   (symbol (lib_id "CustomSch:LM7805") (at 101.6 64.77 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid cc4b273a-7347-4d9c-b0d1-fb7e6cd2e87a)
-    (property "Reference" "U5" (at 101.6 50.8 0)
+    (property "Reference" "U2" (at 101.6 50.8 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "LM7805" (at 101.6 53.34 0)
@@ -878,7 +878,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "U5") (unit 1)
+          (reference "U2") (unit 1)
         )
       )
     )
@@ -887,7 +887,7 @@
   (symbol (lib_id "Device:C") (at 66.04 101.6 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid d529d012-d653-4f83-b3b7-a7faf0702d28)
-    (property "Reference" "C14" (at 69.85 100.33 0)
+    (property "Reference" "C8" (at 69.85 100.33 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "47µF" (at 69.85 102.87 0)
@@ -904,7 +904,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C14") (unit 1)
+          (reference "C8") (unit 1)
         )
       )
     )
@@ -913,7 +913,7 @@
   (symbol (lib_id "Device:C") (at 64.77 67.31 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid e732371e-10cc-4731-ac8b-b9a372572a7c)
-    (property "Reference" "C13" (at 68.58 66.04 0)
+    (property "Reference" "C6" (at 68.58 66.04 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "47µF" (at 68.58 68.58 0)
@@ -930,7 +930,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0"
-          (reference "C13") (unit 1)
+          (reference "C6") (unit 1)
         )
       )
     )

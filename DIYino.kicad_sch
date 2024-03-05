@@ -2027,7 +2027,7 @@
     (effects (font (size 1.524 1.524)) (justify right))
     (uuid b412d7c0-77cd-4953-8fc7-811b49965746)
   )
-  (hierarchical_label "D9 LDAC" (shape input) (at 264.16 114.3 180) (fields_autoplaced)
+  (hierarchical_label "D9{slash}LDAC" (shape input) (at 264.16 114.3 180) (fields_autoplaced)
     (effects (font (size 1.524 1.524)) (justify right))
     (uuid baf70da4-e648-48fa-8f41-84c4384e9f78)
   )
@@ -2127,7 +2127,7 @@
   (symbol (lib_id "Device:C_Polarized_Small") (at 15.24 132.08 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba55dd)
-    (property "Reference" "C31" (at 15.494 130.302 0)
+    (property "Reference" "C29" (at 15.494 130.302 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100nF" (at 15.494 134.112 0)
@@ -2144,7 +2144,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C31") (unit 1)
+          (reference "C29") (unit 1)
         )
       )
     )
@@ -2153,7 +2153,7 @@
   (symbol (lib_id "Device:R_Small") (at 72.39 93.98 0) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba55eb)
-    (property "Reference" "R20" (at 73.152 94.488 0)
+    (property "Reference" "R18" (at 73.152 94.488 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1k" (at 73.152 92.964 0)
@@ -2170,7 +2170,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "R20") (unit 1)
+          (reference "R18") (unit 1)
         )
       )
     )
@@ -2179,7 +2179,7 @@
   (symbol (lib_id "Device:C_Polarized_Small") (at 35.56 139.7 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba55f2)
-    (property "Reference" "C29" (at 35.814 137.922 0)
+    (property "Reference" "C37" (at 35.814 137.922 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100nF" (at 35.814 141.732 0)
@@ -2196,7 +2196,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C29") (unit 1)
+          (reference "C37") (unit 1)
         )
       )
     )
@@ -2205,7 +2205,7 @@
   (symbol (lib_id "Device:C_Polarized_Small") (at 29.21 139.7 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba55f9)
-    (property "Reference" "C28" (at 29.464 137.922 0)
+    (property "Reference" "C35" (at 29.464 137.922 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1µF" (at 29.464 141.732 0)
@@ -2222,7 +2222,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C28") (unit 1)
+          (reference "C35") (unit 1)
         )
       )
     )
@@ -2283,7 +2283,7 @@
   (symbol (lib_id "Device:LED") (at 106.68 143.51 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba560e)
-    (property "Reference" "D5" (at 104.14 143.51 0)
+    (property "Reference" "D3" (at 104.14 143.51 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "SCLK" (at 109.22 143.51 0)
@@ -2300,7 +2300,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "D5") (unit 1)
+          (reference "D3") (unit 1)
         )
       )
     )
@@ -2309,7 +2309,7 @@
   (symbol (lib_id "Device:R_Small") (at 106.68 135.89 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5615)
-    (property "Reference" "R21" (at 107.442 135.382 0)
+    (property "Reference" "R19" (at 107.442 135.382 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100R" (at 107.442 136.906 0)
@@ -2326,7 +2326,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "R21") (unit 1)
+          (reference "R19") (unit 1)
         )
       )
     )
@@ -2335,7 +2335,7 @@
   (symbol (lib_id "Custom_Components:FT232RL") (at 212.09 85.09 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5634)
-    (property "Reference" "U12" (at 231.14 54.61 0)
+    (property "Reference" "U9" (at 231.14 54.61 0)
       (effects (font (size 1.524 1.524)))
     )
     (property "Value" "FT232RL" (at 212.09 85.09 0)
@@ -2378,7 +2378,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "U12") (unit 1)
+          (reference "U9") (unit 1)
         )
       )
     )
@@ -2387,7 +2387,7 @@
   (symbol (lib_id "Device:C") (at 90.17 100.33 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba563f)
-    (property "Reference" "C33" (at 87.63 100.965 0)
+    (property "Reference" "C28" (at 87.63 100.965 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100nF" (at 92.71 100.965 0)
@@ -2404,7 +2404,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C33") (unit 1)
+          (reference "C28") (unit 1)
         )
       )
     )
@@ -2413,7 +2413,7 @@
   (symbol (lib_id "Device:LED") (at 166.37 134.62 270) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5647)
-    (property "Reference" "D3" (at 168.91 134.62 0)
+    (property "Reference" "D2" (at 168.91 134.62 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "TX" (at 163.83 134.62 0)
@@ -2430,7 +2430,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "D3") (unit 1)
+          (reference "D2") (unit 1)
         )
       )
     )
@@ -2439,7 +2439,7 @@
   (symbol (lib_id "Device:R_Small") (at 166.37 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba564e)
-    (property "Reference" "R22" (at 167.132 141.732 0)
+    (property "Reference" "R13" (at 167.132 141.732 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100R" (at 167.132 143.256 0)
@@ -2456,7 +2456,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "R22") (unit 1)
+          (reference "R13") (unit 1)
         )
       )
     )
@@ -2465,7 +2465,7 @@
   (symbol (lib_id "Device:LED") (at 173.99 134.62 270) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5655)
-    (property "Reference" "D4" (at 176.53 134.62 0)
+    (property "Reference" "D1" (at 176.53 134.62 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "RX" (at 171.45 134.62 0)
@@ -2482,7 +2482,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "D4") (unit 1)
+          (reference "D1") (unit 1)
         )
       )
     )
@@ -2491,7 +2491,7 @@
   (symbol (lib_id "Device:R_Small") (at 173.99 142.24 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba565c)
-    (property "Reference" "R23" (at 174.752 141.732 0)
+    (property "Reference" "R16" (at 174.752 141.732 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100R" (at 174.752 143.256 0)
@@ -2508,7 +2508,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "R23") (unit 1)
+          (reference "R16") (unit 1)
         )
       )
     )
@@ -2517,7 +2517,7 @@
   (symbol (lib_id "Device:C_Polarized_Small") (at 240.03 110.49 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5663)
-    (property "Reference" "C34" (at 240.284 108.712 0)
+    (property "Reference" "C26" (at 240.284 108.712 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "100nF" (at 240.284 112.522 0)
@@ -2534,7 +2534,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C34") (unit 1)
+          (reference "C26") (unit 1)
         )
       )
     )
@@ -2543,7 +2543,7 @@
   (symbol (lib_id "Connector:USB_OTG") (at 33.02 184.15 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba5671)
-    (property "Reference" "P4" (at 24.765 180.975 0)
+    (property "Reference" "P1" (at 24.765 180.975 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "USB_OTG" (at 41.91 193.04 0)
@@ -2564,7 +2564,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "P4") (unit 1)
+          (reference "P1") (unit 1)
         )
       )
     )
@@ -2573,7 +2573,7 @@
   (symbol (lib_id "Connector_Generic:Conn_02x03_Odd_Even") (at 59.69 171.45 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056ba568c)
-    (property "Reference" "P5" (at 59.69 166.37 0)
+    (property "Reference" "P2" (at 59.69 166.37 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "ICSP" (at 59.69 176.53 0)
@@ -2594,7 +2594,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "P5") (unit 1)
+          (reference "P2") (unit 1)
         )
       )
     )
@@ -2603,7 +2603,7 @@
   (symbol (lib_id "Custom_Components:ISO7242") (at 129.54 55.88 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-000056c0bafb)
-    (property "Reference" "U11" (at 127 39.37 0)
+    (property "Reference" "U10" (at 127 39.37 0)
       (effects (font (size 1.524 1.524)) (justify left))
     )
     (property "Value" "ISO7242" (at 124.46 77.47 0)
@@ -2634,7 +2634,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "U11") (unit 1)
+          (reference "U10") (unit 1)
         )
       )
     )
@@ -2643,7 +2643,7 @@
   (symbol (lib_id "Device:C_Small") (at 77.47 115.57 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-0000572b777c)
-    (property "Reference" "C30" (at 75.692 115.824 0)
+    (property "Reference" "C36" (at 75.692 115.824 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "8pF" (at 79.502 115.824 0)
@@ -2660,7 +2660,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C30") (unit 1)
+          (reference "C36") (unit 1)
         )
       )
     )
@@ -2669,7 +2669,7 @@
   (symbol (lib_id "Device:C_Small") (at 92.71 114.3 90) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00000000-0000-0000-0000-0000572b7860)
-    (property "Reference" "C32" (at 90.932 114.554 0)
+    (property "Reference" "C38" (at 90.932 114.554 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "8pF" (at 94.742 114.554 0)
@@ -2686,7 +2686,7 @@
     (instances
       (project "ijd_relocker"
         (path "/875f9062-1a52-4770-aa02-874945fe4fa7/00000000-0000-0000-0000-000057222ea2"
-          (reference "C32") (unit 1)
+          (reference "C38") (unit 1)
         )
       )
     )
