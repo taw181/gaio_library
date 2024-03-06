@@ -2640,27 +2640,28 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "Y"
-				(at 0 5.715 0)
+			(property "Reference" "X1"
+				(at -2.54 3.81 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Crystal_GND3"
-				(at 0 3.81 0)
+			(property "Value" "TSX-3225  X1E0000210013"
+				(at -12.7 6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "custom_footprints:crystal_FA238-TSX3225"
 				(at 0 0 0)
 				(effects
 					(font
-						(size 1.27 1.27)
+						(size 1.524 1.524)
 					)
 					(hide yes)
 				)
@@ -2669,12 +2670,11 @@
 				(at 0 0 0)
 				(effects
 					(font
-						(size 1.27 1.27)
+						(size 1.524 1.524)
 					)
-					(hide yes)
 				)
 			)
-			(property "Description" "Three pin crystal, GND on pin 3"
+			(property "Description" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -2824,7 +2824,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -5.08 90)
+					(at -2.54 -5.08 90)
 					(length 1.27)
 					(name "3"
 						(effects
@@ -2834,6 +2834,24 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "3_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3507,10 +3525,6 @@
 	(no_connect
 		(at 111.76 60.96)
 		(uuid "d65cb063-dafa-4b5a-9fee-0afd438056ee")
-	)
-	(no_connect
-		(at 85.09 124.46)
-		(uuid "dabd1817-e373-4637-bd1a-ddd3008a30b0")
 	)
 	(no_connect
 		(at 240.03 92.71)
@@ -4455,6 +4469,16 @@
 			(type default)
 		)
 		(uuid "c9f04031-7bb6-42d7-8f73-d2eae017395b")
+	)
+	(wire
+		(pts
+			(xy 82.55 124.46) (xy 87.63 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca2fe7d5-0979-4ffc-b254-57dc140ca1c8")
 	)
 	(wire
 		(pts
@@ -7639,7 +7663,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Crystals:crystal_FA238-TSX3225"
+		(property "Footprint" "custom_footprints:crystal_FA238-TSX3225"
 			(at 85.09 119.38 0)
 			(effects
 				(font
@@ -7673,6 +7697,9 @@
 		)
 		(pin "3"
 			(uuid "53a2e475-23cc-4e76-939b-aa2ca0ef88a1")
+		)
+		(pin "4"
+			(uuid "51007750-e8f1-4adf-9147-f96125d4e0e2")
 		)
 		(instances
 			(project "ijd_relocker"
