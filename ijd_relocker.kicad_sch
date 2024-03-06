@@ -3098,6 +3098,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 203.2) (xy 109.22 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5fc0b1d-f2ae-4655-bc24-6d4ace1d77d5")
+	)
+	(wire
+		(pts
 			(xy 163.83 208.28) (xy 171.45 208.28)
 		)
 		(stroke
@@ -4941,6 +4951,74 @@
 	)
 	(symbol
 		(lib_id "power:GNDD")
+		(at 101.6 203.2 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9617fc3b-5f48-4a14-b6e6-aee6177db72a")
+		(property "Reference" "#PWR047"
+			(at 95.25 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDD"
+			(at 97.79 203.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e2fe9791-4ae7-4007-816c-c16b5f3f13f9")
+		)
+		(instances
+			(project "ijd_relocker"
+				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
+					(reference "#PWR047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDD")
 		(at 222.25 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5068,6 +5146,74 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 109.22 203.2 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d34554d2-be52-4e72-97d1-0579312e8174")
+		(property "Reference" "#PWR048"
+			(at 115.57 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 113.03 203.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ce6a504b-b28f-487d-b7eb-1a63b5e953c3")
+		)
+		(instances
+			(project "ijd_relocker"
+				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
