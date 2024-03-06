@@ -1,0 +1,29 @@
+Review comments
+===============
+
+CFAB  2024-03-06
+
+Schematic
+---------
+
+1. U8 (RS485 interface) needs power
+2. In the SMA front connections, the 1M resistors should be connected to the sheath, not the conductor. See 8.3.1 in the ads8688 datasheet
+3. Is the "+5" power rail from the backplane being used? I can't see it if so. If not, let's remove it. 
+4. (optional) Access to RST pin on ADC would be nice
+5. (optional) Breaking out AIN2 and AIN3 to four through-hole pins (e.g. the Molex picoblade in vertical PCB mount) would make the board extensible.
+5. (optional) Breaking out the two other DAC outputs to four (including grounds) through-hole pins would also be nice.
+6. The serial write diagram for the dac8564 datasheet (p6) implies that the ENABLE pin is required - we should supply this.
+7. Some components in the schematic refer to a custom library that is not in the repository, e.g. U5 comes from '\home\twalker\Electronics\Alternate-KiCad-Library-main\symbols\Amplifier_Operational_AKL.kicad_sym'
+8. Please do check my maths, but I think the output stage opamps as drawn will only give us a range of -2.5V to +2.5V instead of -5V to +5V. I think you need a differential amplifier configuration with a voltage divider for Vref. 
+
+PCB
+---
+
+1. You seem to have two zones applicable to the top layer, one with GND and one with 5V. The GND seems to be winning, but is this what you wanted?
+2. The front panel connectors should be evenly spaced (ideally an integer number of mm from the top / bottom of the board, to make it easier to lay out front panels)
+3. DRC in general: we do need to get rid of all the noisy errors, otherwise we'll miss real ones. For example, C8 is not connected.
+4. To splat the backplane noise, let's edit the backplane sheet to remove the connections that you're not using. 
+5. We should genuinely use all three pins for the power rails - I've used three pins to avoid current limitations in the DIN connectors. A plane is the easiest way. I've taken the liberty of doing this
+6. I don't think the SOIC package of the OPA2328 has a thermal pad, but the board footprint does have one
+7. Lots of the DRC errors about clearance are related to overlap with the thermal pad - we should splat them all
+8. The text needs updating on the PCB! Please don't forget to assign a version number. 
