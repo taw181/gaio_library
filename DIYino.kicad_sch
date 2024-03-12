@@ -4749,7 +4749,7 @@
 		)
 		(uuid "00929095-0d64-4cee-9cc6-79ffe1403d6c")
 	)
-	(label "D7{slash}CS_ADC"
+	(label "D7{slash}ADC RST"
 		(at 54.61 68.58 0)
 		(fields_autoplaced yes)
 		(effects
@@ -4793,7 +4793,7 @@
 		)
 		(uuid "0bc05ca0-7450-43cb-acc5-48914719c823")
 	)
-	(label "D7{slash}CS_ADC"
+	(label "D7{slash}ADC RST"
 		(at 275.59 109.22 0)
 		(fields_autoplaced yes)
 		(effects
@@ -4848,7 +4848,7 @@
 		)
 		(uuid "1aca3abc-58a7-4e9e-9fca-e7f501d6f2d0")
 	)
-	(label "D10{slash}ADC RST"
+	(label "D10{slash}DAC ENABLE"
 		(at 275.59 116.84 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5354,7 +5354,7 @@
 		)
 		(uuid "a5a028a2-b098-43bc-8c15-51c3dc82c1d2")
 	)
-	(label "D2{slash}DAC ENABLE"
+	(label "D2{slash}CS_ADC"
 		(at 54.61 81.28 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5596,7 +5596,7 @@
 		)
 		(uuid "e1124d2a-d343-4af2-a3b4-73082fee72ab")
 	)
-	(label "D2{slash}DAC ENABLE"
+	(label "D2{slash}CS_ADC"
 		(at 275.59 96.52 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5629,7 +5629,7 @@
 		)
 		(uuid "eef0f029-312a-4614-b5cf-e1a71635e4e6")
 	)
-	(label "D10{slash}ADC RST"
+	(label "D10{slash}DAC ENABLE"
 		(at 54.61 124.46 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5830,7 +5830,7 @@
 		)
 		(uuid "a25b07c5-36b5-4fef-b300-cb69f975012f")
 	)
-	(hierarchical_label "D10{slash}ADC RST"
+	(hierarchical_label "D10{slash}DAC ENABLE"
 		(shape input)
 		(at 264.16 116.84 180)
 		(fields_autoplaced yes)
@@ -5890,7 +5890,7 @@
 		)
 		(uuid "e3779f53-a99b-4c32-9cca-92cc4cf43681")
 	)
-	(hierarchical_label "D7{slash}CS_ADC"
+	(hierarchical_label "D7{slash}ADC RST"
 		(shape input)
 		(at 264.16 109.22 180)
 		(fields_autoplaced yes)
@@ -5926,7 +5926,7 @@
 		)
 		(uuid "ebbb20f6-910c-4fb9-b242-6fe228284804")
 	)
-	(hierarchical_label "D2{slash}DAC ENABLE"
+	(hierarchical_label "D2{slash}CS_ADC"
 		(shape input)
 		(at 264.16 96.52 180)
 		(fields_autoplaced yes)
