@@ -49,7 +49,7 @@
         "silk_text_upright": false,
         "zones": {
           "45_degree_only": true,
-          "min_clearance": 0.0
+          "min_clearance": 0.508
         }
       },
       "diff_pair_dimensions": [
@@ -694,12 +694,12 @@
       "DAC"
     ],
     [
-      "48390a3a-4ed6-46da-b147-e294aaa9b9b2",
-      "Front Connections"
-    ],
-    [
       "253ae42d-d5d8-41d9-8a6f-6af7cd9cfca0",
       "Voltage Regulators"
+    ],
+    [
+      "48390a3a-4ed6-46da-b147-e294aaa9b9b2",
+      "Front Connections"
     ]
   ],
   "text_variables": {}
