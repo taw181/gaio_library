@@ -6667,7 +6667,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "100"
 			(at 107.442 136.906 0)
 			(effects
 				(font
@@ -7015,7 +7015,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "100"
 			(at 167.132 143.256 0)
 			(effects
 				(font
@@ -7149,7 +7149,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "100"
 			(at 174.752 143.256 0)
 			(effects
 				(font

@@ -5,319 +5,6 @@
 	(uuid "875f9062-1a52-4770-aa02-874945fe4fa7")
 	(paper "A3")
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_02x04_Counter_Clockwise"
-			(pin_names
-				(offset 1.016) hide)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 1.27 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_02x04_Counter_Clockwise"
-				(at 1.27 -7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic connector, double row, 02x04, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_2x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_02x04_Counter_Clockwise_1_1"
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 3.81)
-					(end 3.81 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start 3.81 -4.953)
-					(end 2.54 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -2.413)
-					(end 2.54 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 0.127)
-					(end 2.54 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 2.667)
-					(end 2.54 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -5.08 180)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 3.81)
-					(name "Pin_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
 		(symbol "Connector_Generic:Conn_02x04_Top_Bottom"
 			(pin_names
 				(offset 1.016) hide)
@@ -2774,6 +2461,12 @@
 		)
 	)
 	(junction
+		(at 184.15 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "53e241f1-5d0e-4cff-958b-49fe20f2afdd")
+	)
+	(junction
 		(at 398.78 187.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3525,6 +3218,16 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 226.06) (xy 184.15 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c07a5a04-c872-428b-bdb9-6e0bcf58d75e")
+	)
+	(wire
+		(pts
 			(xy 124.46 129.54) (xy 128.27 129.54)
 		)
 		(stroke
@@ -3740,6 +3443,17 @@
 		)
 		(uuid "0507d9de-c15f-455c-8eee-b8a9d6679f75")
 	)
+	(label "OUT1"
+		(at 171.45 226.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "0fff3770-9b61-4db7-9a8d-6577f44263f4")
+	)
 	(label "RS485_R"
 		(at 350.52 176.53 180)
 		(fields_autoplaced yes)
@@ -3750,6 +3464,28 @@
 			(justify right bottom)
 		)
 		(uuid "15d9a2b6-5b0b-42d8-ae8b-427e20b158dd")
+	)
+	(label "IN0"
+		(at 130.81 111.76 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "19b19b02-c8bd-4ff8-9afc-f74c80279971")
+	)
+	(label "IN1"
+		(at 130.81 116.84 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c8b690a-83b3-498b-8a40-ca779def0f63")
 	)
 	(label "RS485_+5V"
 		(at 375.92 171.45 0)
@@ -3805,6 +3541,39 @@
 			(justify left bottom)
 		)
 		(uuid "3e721d0d-27c1-4f91-80d6-0a5d497f3423")
+	)
+	(label "OUT0"
+		(at 171.45 228.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "4261b23c-794f-42b6-9b56-f9bd397b21b3")
+	)
+	(label "IN_GND1"
+		(at 184.15 223.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c15c3e3-1596-4f3f-adca-ccc839552383")
+	)
+	(label "IN_GND0"
+		(at 130.81 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "55dd7460-646e-44fa-a63a-d36abda13103")
 	)
 	(label "RS485_GND"
 		(at 398.78 190.5 270)
@@ -3883,6 +3652,28 @@
 		)
 		(uuid "6f23e98e-64e1-4fad-8c3c-ea451dec6278")
 	)
+	(label "IN0"
+		(at 171.45 220.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "78ced86b-5fa5-4b4e-af1c-fe04224d7d99")
+	)
+	(label "IN1"
+		(at 171.45 223.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "87a0dc22-f728-47be-a3ba-5a3c751c9de6")
+	)
 	(label "ARD_RST"
 		(at 240.03 57.15 270)
 		(fields_autoplaced yes)
@@ -3904,6 +3695,17 @@
 			(justify right bottom)
 		)
 		(uuid "8f1d89bf-c22d-40a8-99d2-827cbfe70a7e")
+	)
+	(label "OUT1"
+		(at 130.81 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f475368-bad3-42c6-a9a6-63badd3d5720")
 	)
 	(label "RS485_+5V"
 		(at 217.17 152.4 180)
@@ -3971,6 +3773,17 @@
 		)
 		(uuid "9abeec89-ddf3-4277-bf30-7d16f3c71c57")
 	)
+	(label "IN_GND0"
+		(at 184.15 220.98 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d9890d9-0fc9-442f-8961-d680190e7cff")
+	)
 	(label "RS485_R"
 		(at 55.88 99.06 0)
 		(fields_autoplaced yes)
@@ -4025,6 +3838,28 @@
 			(justify right bottom)
 		)
 		(uuid "c7fc9b6b-2c63-4532-a0c6-8d33992ac0e8")
+	)
+	(label "OUT0"
+		(at 130.81 142.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8fd0dc9-d7b4-438a-b9a8-3897fc316ff1")
+	)
+	(label "IN_GND1"
+		(at 130.81 119.38 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce5b5965-9e6f-4423-af1d-5aa806c8de4d")
 	)
 	(label "RS485_A"
 		(at 375.92 184.15 0)
@@ -4333,7 +4168,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "100"
 			(at 223.012 64.516 0)
 			(effects
 				(font
@@ -4997,6 +4832,92 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_02x04_Top_Bottom")
+		(at 179.07 226.06 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "319498f3-d47d-4b23-a339-8eceebe7adc7")
+		(property "Reference" "J10"
+			(at 177.8 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x04_Top_Bottom"
+			(at 177.8 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0812_2x04_P3.00mm_Vertical"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "8"
+			(uuid "062dc98e-1c9f-4ed3-afca-9d1b125d7dc9")
+		)
+		(pin "7"
+			(uuid "c2c76414-0e80-4456-a045-1d55d132ca5e")
+		)
+		(pin "6"
+			(uuid "b6081d08-cee1-4d7f-8c58-a8229ccf4335")
+		)
+		(pin "5"
+			(uuid "9b7eae48-fb48-414d-bc4e-cca42de90ab1")
+		)
+		(pin "4"
+			(uuid "b3e69f92-8092-4365-920e-86b660953535")
+		)
+		(pin "3"
+			(uuid "4a7038e4-8718-43db-a1fc-bc9b2d588860")
+		)
+		(pin "2"
+			(uuid "61acac3c-7769-4ee7-8fc4-d4121729642a")
+		)
+		(pin "1"
+			(uuid "78655a3f-a429-4e49-b115-edd770f23119")
+		)
+		(instances
+			(project "ijd_relocker"
+				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5VD")
 		(at 222.25 53.34 0)
 		(unit 1)
@@ -5192,92 +5113,6 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
 					(reference "#PWR044")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_02x04_Counter_Clockwise")
-		(at 166.37 223.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "504623db-81b6-4736-8ed1-5f29c823c22f")
-		(property "Reference" "J10"
-			(at 167.64 214.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_02x04_Counter_Clockwise"
-			(at 167.64 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0812_2x04_P3.00mm_Vertical"
-			(at 166.37 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 166.37 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, double row, 02x04, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 166.37 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "8"
-			(uuid "a9da55f2-b5eb-4c01-b06e-3c19549a6b54")
-		)
-		(pin "5"
-			(uuid "54b7d24e-9d32-4294-9508-09c32ee9d0d3")
-		)
-		(pin "1"
-			(uuid "141240b6-5e1b-4c8b-9467-4e2419053326")
-		)
-		(pin "3"
-			(uuid "cf43354b-2232-497a-b2c9-cdfba230e96b")
-		)
-		(pin "4"
-			(uuid "87120a2a-fdfe-44c3-bcad-88b25aedc479")
-		)
-		(pin "7"
-			(uuid "881e93e2-15ca-4cb5-a8a1-5cc734cdf507")
-		)
-		(pin "6"
-			(uuid "4a37baa1-72b6-4fa9-ae75-bad5aa046b25")
-		)
-		(pin "2"
-			(uuid "cf8dd8d0-6bc4-45be-8a26-c1bb7f151aeb")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
-					(reference "J10")
 					(unit 1)
 				)
 			)
@@ -5545,6 +5380,73 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 184.15 228.6 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "761665fe-3f40-4f57-bf19-9415ea715a88")
+		(property "Reference" "#PWR043"
+			(at 190.5 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 187.96 228.5999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 184.15 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 184.15 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e4b3d996-446f-4ed2-9d1d-65dd1e0b532f")
+		)
+		(instances
+			(project "ijd_relocker"
+				(path "/875f9062-1a52-4770-aa02-874945fe4fa7"
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -6986,8 +6888,8 @@
 		)
 	)
 	(sheet
-		(at 88.9 107.95)
-		(size 35.56 22.86)
+		(at 88.9 91.44)
+		(size 35.56 39.37)
 		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
@@ -6998,7 +6900,7 @@
 		)
 		(uuid "2536f8f0-2d43-45d8-beb4-d54eba483108")
 		(property "Sheetname" "ADC"
-			(at 88.9 107.2384 0)
+			(at 88.9 90.7284 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7252,8 +7154,8 @@
 		)
 	)
 	(sheet
-		(at 143.51 109.22)
-		(size 34.29 58.42)
+		(at 143.51 91.44)
+		(size 34.29 76.2)
 		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
@@ -7264,7 +7166,7 @@
 		)
 		(uuid "48390a3a-4ed6-46da-b147-e294aaa9b9b2")
 		(property "Sheetname" "Front Connections"
-			(at 143.51 108.5084 0)
+			(at 143.51 90.7284 0)
 			(effects
 				(font
 					(size 1.27 1.27)

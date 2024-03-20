@@ -1470,12 +1470,6 @@
 		(uuid "a6c44851-8206-4b10-8cd1-d62362a5081f")
 	)
 	(junction
-		(at 189.23 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "aaea4c52-a963-4b9d-9f0d-f211092e4f0c")
-	)
-	(junction
 		(at 153.67 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1524,12 +1518,6 @@
 		(uuid "ddee7dea-5aa2-4a4b-b372-0996c1351922")
 	)
 	(junction
-		(at 194.31 64.77)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e5c04e2e-e2f4-4320-8480-7640a2dde578")
-	)
-	(junction
 		(at 173.99 64.77)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1560,16 +1548,6 @@
 			(type default)
 		)
 		(uuid "0880d287-b49a-4bd0-bc6b-2ca6e0d2f00a")
-	)
-	(wire
-		(pts
-			(xy 189.23 113.03) (xy 189.23 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c75347a-375d-4574-a0a8-df8a70bb4d53")
 	)
 	(wire
 		(pts
@@ -1653,16 +1631,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 110.49) (xy 179.07 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f35c46a-511c-4ba7-b4f1-652d36cbf9be")
-	)
-	(wire
-		(pts
 			(xy 66.04 59.69) (xy 71.12 59.69)
 		)
 		(stroke
@@ -1710,16 +1678,6 @@
 			(type default)
 		)
 		(uuid "4b1c394c-9747-4184-a7a7-6f8aeeb53159")
-	)
-	(wire
-		(pts
-			(xy 191.77 64.77) (xy 194.31 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "510a503d-f07a-4a99-ba2e-9af0f86a9d28")
 	)
 	(wire
 		(pts
@@ -1803,16 +1761,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 66.04) (xy 194.31 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7168baa7-3b10-4439-9358-54f918d5f9af")
-	)
-	(wire
-		(pts
 			(xy 166.37 48.26) (xy 173.99 48.26)
 		)
 		(stroke
@@ -1863,7 +1811,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 64.77) (xy 200.66 64.77)
+			(xy 173.99 64.77) (xy 200.66 64.77)
 		)
 		(stroke
 			(width 0)
@@ -1943,16 +1891,6 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 64.77) (xy 184.15 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c102957-06dd-4b3c-8e80-9a2329c0a926")
-	)
-	(wire
-		(pts
 			(xy 142.24 107.95) (xy 153.67 107.95)
 		)
 		(stroke
@@ -1983,7 +1921,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 110.49) (xy 195.58 110.49)
+			(xy 172.72 110.49) (xy 195.58 110.49)
 		)
 		(stroke
 			(width 0)
@@ -2050,16 +1988,6 @@
 			(type default)
 		)
 		(uuid "d1615628-0d7b-4d69-bdd5-c42c7bde4e02")
-	)
-	(wire
-		(pts
-			(xy 186.69 110.49) (xy 189.23 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da207cbb-664e-4c31-8e8a-248153f923da")
 	)
 	(wire
 		(pts
@@ -2378,76 +2306,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 194.31 69.85 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "061d42a2-fd69-415b-8339-8c79baa20116")
-		(property "Reference" "C13"
-			(at 198.12 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "C"
-			(at 198.12 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 193.3448 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 194.31 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 194.31 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "83acfc8a-44f3-4e84-9122-a349f24c97cb")
-		)
-		(pin "2"
-			(uuid "df26e1b6-971e-4c16-b324-9c3d5ec00baa")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GNDD")
 		(at 86.36 52.07 180)
 		(unit 1)
@@ -2508,72 +2366,6 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
 					(reference "#PWR045")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 189.23 120.65 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "220e5f58-29e6-42d3-b37d-7b207cee202e")
-		(property "Reference" "#PWR027"
-			(at 189.23 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 189.23 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 189.23 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 189.23 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fec28b7b-d009-4e52-b04b-f72d3620b5dc")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -2730,72 +2522,6 @@
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
 					(reference "U1")
 					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 194.31 73.66 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4a6426b3-a97d-455e-a786-e3856507a316")
-		(property "Reference" "#PWR017"
-			(at 194.31 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 194.31 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 194.31 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 194.31 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 194.31 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7c31b825-8965-4fcf-8942-4cd2de55ba53")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "#PWR017")
-					(unit 1)
 				)
 			)
 		)
@@ -2997,75 +2723,6 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
 					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 187.96 64.77 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "54b00c40-945d-429d-8424-e9687a3cea99")
-		(property "Reference" "R6"
-			(at 187.96 58.42 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R"
-			(at 187.96 60.96 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 187.96 62.992 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 187.96 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 187.96 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e71ec628-5d32-4fa9-b423-7202891f811f")
-		)
-		(pin "2"
-			(uuid "6c8b4afc-5661-4619-a4f5-71a6ccb0dd0e")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -3308,76 +2965,6 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
 					(reference "#PWR046")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 189.23 116.84 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "67535f22-7050-48c4-9469-48894d161986")
-		(property "Reference" "C1"
-			(at 193.04 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "C"
-			(at 193.04 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 188.2648 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 189.23 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 189.23 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7c022dea-4a1b-47c7-ae0b-a1853a4fea70")
-		)
-		(pin "2"
-			(uuid "faab9faa-1fb4-4fbc-9282-bc53d4c2fb82")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -4215,75 +3802,6 @@
 			(project "ijd_relocker"
 				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
 					(reference "C39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 182.88 110.49 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d9762760-bf1e-4b12-8e84-18d53bb0c132")
-		(property "Reference" "R1"
-			(at 182.88 104.14 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "R"
-			(at 182.88 106.68 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 182.88 108.712 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 182.88 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b580f9af-6d3e-4198-bad7-d7c6c5c9765e")
-		)
-		(pin "2"
-			(uuid "6c7ac785-1650-4aac-a190-d84b5104f244")
-		)
-		(instances
-			(project "ijd_relocker"
-				(path "/875f9062-1a52-4770-aa02-874945fe4fa7/1a401c88-2795-4d02-b3b6-40f1db6655da"
-					(reference "R1")
 					(unit 1)
 				)
 			)
