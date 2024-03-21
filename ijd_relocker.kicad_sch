@@ -3008,16 +3008,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 154.94) (xy 127 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66a51390-f681-4699-aeb6-5a6d187c36c9")
-	)
-	(wire
-		(pts
 			(xy 88.9 144.78) (xy 74.93 144.78)
 		)
 		(stroke
@@ -3038,7 +3028,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 147.32) (xy 143.51 147.32)
+			(xy 124.46 144.78) (xy 143.51 144.78)
 		)
 		(stroke
 			(width 0)
@@ -3145,16 +3135,6 @@
 			(type default)
 		)
 		(uuid "a984f88d-481f-45b8-9229-ba17a9711e45")
-	)
-	(wire
-		(pts
-			(xy 124.46 151.13) (xy 127 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acafe328-f791-4423-aa32-b4c93ed5107c")
 	)
 	(wire
 		(pts
@@ -3642,7 +3622,7 @@
 		(uuid "6e9b1079-279d-4249-b09d-0cd9091dbf68")
 	)
 	(label "OUT2"
-		(at 127 151.13 0)
+		(at 124.46 152.4 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3697,7 +3677,7 @@
 		(uuid "8f1d89bf-c22d-40a8-99d2-827cbfe70a7e")
 	)
 	(label "OUT1"
-		(at 130.81 147.32 0)
+		(at 124.46 149.86 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3818,7 +3798,7 @@
 		(uuid "c272a675-e8ee-4b06-8ecf-0782d7fd9f64")
 	)
 	(label "OUT3"
-		(at 127 154.94 0)
+		(at 124.46 154.94 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3840,7 +3820,7 @@
 		(uuid "c7fc9b6b-2c63-4532-a0c6-8d33992ac0e8")
 	)
 	(label "OUT0"
-		(at 130.81 142.24 0)
+		(at 124.46 147.32 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4126,7 +4106,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "WURTH ELEKTRONIK - 150080GS75000 - LED, Green, SMD, 0805, 30 mA, 3.2 V, 520 nm"
+			(at 222.25 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 222.25 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Wurth Elektronik"
+			(at 222.25 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "150080GS75000"
+			(at 222.25 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "732-4983-1-ND"
 			(at 222.25 57.15 0)
 			(effects
 				(font
@@ -4333,7 +4349,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "20-Mbps, half-duplex, 2.5-kVrms isolated RS-485 & RS-422 transceiver 16-SOIC -40 to 85"
+			(at 363.22 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 363.22 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 363.22 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ISO3088DWR"
+			(at 363.22 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "296-41274-1-ND"
 			(at 363.22 186.69 0)
 			(effects
 				(font
@@ -4798,6 +4850,42 @@
 				(hide yes)
 			)
 		)
+		(property "Distributor" "Digikey"
+			(at 139.7 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 139.7 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "44914-1001"
+			(at 139.7 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23287-ND"
+			(at 139.7 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "8"
 			(uuid "3fcfd032-6a8e-4356-898a-bae84588acf7")
 		)
@@ -4876,6 +4964,42 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x04, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "44914-1001"
+			(at 179.07 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23287-ND"
 			(at 179.07 226.06 0)
 			(effects
 				(font
@@ -6799,7 +6923,7 @@
 			)
 			(uuid "2cc47150-a188-49ff-9a0b-95ebf6f6d6e3")
 		)
-		(pin "OUT0" input
+		(pin "OPA OUT0" input
 			(at 124.46 142.24 0)
 			(effects
 				(font
@@ -6809,8 +6933,8 @@
 			)
 			(uuid "06a0f3b3-ff30-478c-9006-a4079a26636d")
 		)
-		(pin "OUT1" input
-			(at 124.46 147.32 0)
+		(pin "OPA OUT1" input
+			(at 124.46 144.78 0)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -6850,7 +6974,7 @@
 			(uuid "7580b252-9b9b-4655-941d-184c56115a5d")
 		)
 		(pin "OUT2" input
-			(at 124.46 151.13 0)
+			(at 124.46 152.4 0)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -6878,6 +7002,26 @@
 				(justify left)
 			)
 			(uuid "585cd416-2ed5-4cb8-883a-19605a18c9c2")
+		)
+		(pin "OUT0" input
+			(at 124.46 147.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+			(uuid "6beb6885-a998-4005-a070-492b891ce1d8")
+		)
+		(pin "OUT1" input
+			(at 124.46 149.86 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+			(uuid "f4e19ae6-bf5a-424a-8d24-edb5b85cd7e5")
 		)
 		(instances
 			(project "ijd_relocker"
@@ -7194,7 +7338,7 @@
 			(uuid "5c3334b1-c73f-42dc-b13f-2f828c039dac")
 		)
 		(pin "SMA OUT1" input
-			(at 143.51 147.32 180)
+			(at 143.51 144.78 180)
 			(effects
 				(font
 					(size 1.524 1.524)

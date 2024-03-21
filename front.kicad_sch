@@ -1764,7 +1764,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "307110d8-8c8d-4f7d-bc66-7dcc16dbe9ad")
 		(property "Reference" "C1"
@@ -2037,7 +2037,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5b3779f6-62b0-4232-9852-e3d8181860f4")
 		(property "Reference" "R1"
@@ -2106,7 +2106,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5e2b12ea-4ed7-4c21-bb90-05f122bdf2d0")
 		(property "Reference" "C13"
@@ -2216,7 +2216,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RF SMA Connector, 1 Contact(s), Female, Board Mount, Solder Terminal, Locking, Jack"
+			(at 102.87 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 102.87 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 102.87 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "73100-0114"
+			(at 102.87 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23543-ND"
 			(at 102.87 76.2 0)
 			(effects
 				(font
@@ -2314,7 +2350,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "7b2e8904-17d9-4845-8c6d-bb259c9c030f")
 		(property "Reference" "R6"
@@ -2489,7 +2525,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RF SMA Connector, 1 Contact(s), Female, Board Mount, Solder Terminal, Locking, Jack"
+			(at 102.87 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 102.87 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 102.87 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "73100-0114"
+			(at 102.87 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23543-ND"
 			(at 102.87 113.03 0)
 			(effects
 				(font
@@ -2520,7 +2592,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "a0703df7-8b39-4083-b37f-2dfb330a130b")
 		(property "Reference" "R14"
@@ -2627,7 +2699,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Conn Wire to Board HDR 4 POS 3mm Solder RA Side Entry Thru-Hole Micro-Fit 3.0â„¢ Tray"
+			(at 93.98 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 93.98 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 93.98 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "43045-0422"
+			(at 93.98 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM2679-ND"
 			(at 93.98 53.34 0)
 			(effects
 				(font
@@ -2910,7 +3018,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RF SMA Connector, 1 Contact(s), Female, Board Mount, Solder Terminal, Locking, Jack"
+			(at 102.87 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 102.87 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 102.87 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "73100-0114"
+			(at 102.87 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23543-ND"
 			(at 102.87 147.32 0)
 			(effects
 				(font
@@ -3114,7 +3258,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RF SMA Connector, 1 Contact(s), Female, Board Mount, Solder Terminal, Locking, Jack"
+			(at 102.87 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 102.87 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 102.87 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "73100-0114"
+			(at 102.87 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM23543-ND"
 			(at 102.87 175.26 0)
 			(effects
 				(font
@@ -3212,7 +3392,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "e98ce9a4-b2fa-4cd6-8d60-496b61b7de6f")
 		(property "Reference" "R9"

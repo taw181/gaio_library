@@ -2668,6 +2668,15 @@
 				(hide yes)
 			)
 		)
+		(property "Distributor" "Digikey"
+			(at 209.55 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "4"
 			(uuid "b21998b8-e18b-4562-b8b0-b8376c4d8947")
 		)
@@ -2746,6 +2755,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 210.82 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
 			(at 210.82 147.32 0)
 			(effects
 				(font
@@ -3035,7 +3053,43 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ADC Quad SAR 500ksps 16-bit Serial SPI 38-Pin TSSOP Tube"
+			(at 163.83 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 163.83 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 163.83 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ADS8684IDBT"
+			(at 163.83 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "ATMEGA328P-AU-ND"
 			(at 163.83 88.9 0)
 			(effects
 				(font

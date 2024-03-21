@@ -6019,7 +6019,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "32KB 2KB FLASH 23 1.8V~5.5V AVR 20MHz TQFP-32(7x7) Microcontroller Units (MCUs/MPUs/SOCs) ROHS"
 			(at 39.37 99.06 0)
 			(effects
 				(font
@@ -6028,7 +6028,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "ATMEGA328P-AU"
 			(at 39.37 99.06 0)
 			(effects
 				(font
@@ -6037,7 +6037,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" ""
+		(property "M" "Microchip"
 			(at 39.37 99.06 0)
 			(effects
 				(font
@@ -6046,20 +6046,20 @@
 				(hide yes)
 			)
 		)
-		(property "SPN" ""
+		(property "Distributor" "Digikey"
 			(at 39.37 99.06 0)
 			(effects
 				(font
-					(size 1.524 1.524)
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
 		)
-		(property "S" ""
+		(property "SKU" "296-38499-5-ND"
 			(at 39.37 99.06 0)
 			(effects
 				(font
-					(size 1.524 1.524)
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -6625,7 +6625,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "WURTH ELEKTRONIK - 150080GS75000 - LED, Green, SMD, 0805, 30 mA, 3.2 V, 520 nm"
+			(at 106.68 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 106.68 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Wurth Elektronik"
+			(at 106.68 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "150080GS75000"
+			(at 106.68 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "732-4983-1-ND"
 			(at 106.68 143.51 0)
 			(effects
 				(font
@@ -6760,7 +6796,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB Full Speed to Serial UART IC, Includes Oscillator and EEPROM, SSOP-28 | FTDI FT232RL-TUBE"
+			(at 212.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 212.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "FTDI"
+			(at 212.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "FT232RL-TUBE"
+			(at 212.09 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "768-1306-ND"
 			(at 212.09 85.09 0)
 			(effects
 				(font
@@ -6973,7 +7045,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "WURTH ELEKTRONIK - 150080GS75000 - LED, Green, SMD, 0805, 30 mA, 3.2 V, 520 nm"
+			(at 166.37 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 166.37 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Wurth Elektronik"
+			(at 166.37 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "150080GS75000"
+			(at 166.37 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "732-4983-1-ND"
 			(at 166.37 134.62 0)
 			(effects
 				(font
@@ -7107,7 +7215,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "WURTH ELEKTRONIK - 150080GS75000 - LED, Green, SMD, 0805, 30 mA, 3.2 V, 520 nm"
+			(at 173.99 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 173.99 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Wurth Elektronik"
+			(at 173.99 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "150080GS75000"
+			(at 173.99 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "732-4983-1-ND"
 			(at 173.99 134.62 0)
 			(effects
 				(font
@@ -7310,7 +7454,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB Connector, 5 Contact(s), Female, Right Angle, Surface Mount Terminal, Locking, Receptacle"
+			(at 33.02 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 33.02 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Molex"
+			(at 33.02 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "47642-0001"
+			(at 33.02 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "WM1398CT-ND"
 			(at 33.02 184.15 0)
 			(effects
 				(font
@@ -7469,7 +7649,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Robust EMC, quad-channel, 2/2, reinforced digital isolator 16-SOIC -55 to 125"
+			(at 129.54 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 129.54 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 129.54 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ISO7742DW"
+			(at 129.54 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "296-50610-ND"
 			(at 129.54 55.88 0)
 			(effects
 				(font
@@ -7716,7 +7932,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Crystal 16MHz Â±10ppm (Tol) Â±9ppm (Stability) 9pF FUND 60Ohm 4-Pin Mini-CSMD"
+			(at 85.09 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 85.09 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Epson"
+			(at 85.09 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TSX-3225 16.0000MF09Z-AC0"
+			(at 85.09 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "SER4069CT-ND"
 			(at 85.09 119.38 0)
 			(effects
 				(font

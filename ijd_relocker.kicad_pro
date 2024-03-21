@@ -613,9 +613,15 @@
           "show": true
         },
         {
-          "group_by": true,
-          "label": "DNP",
-          "name": "${DNP}",
+          "group_by": false,
+          "label": "M",
+          "name": "M",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "MPN",
+          "name": "MPN",
           "show": true
         },
         {
@@ -632,26 +638,20 @@
         },
         {
           "group_by": false,
-          "label": "MPN",
-          "name": "MPN",
+          "label": "Distributor",
+          "name": "Distributor",
           "show": true
         },
         {
           "group_by": false,
-          "label": "S",
-          "name": "S",
+          "label": "SKU",
+          "name": "SKU",
           "show": true
         },
         {
-          "group_by": false,
-          "label": "SPN",
-          "name": "SPN",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "M",
-          "name": "M",
+          "group_by": true,
+          "label": "DNP",
+          "name": "${DNP}",
           "show": true
         }
       ],
@@ -659,7 +659,7 @@
       "group_symbols": true,
       "name": "",
       "sort_asc": true,
-      "sort_field": "Value"
+      "sort_field": "Reference"
     },
     "connection_grid_size": 50.0,
     "drawing": {

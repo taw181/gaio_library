@@ -2179,7 +2179,7 @@
 		)
 		(uuid "599c5328-ebcb-4d07-ad79-52432ab6172e")
 	)
-	(hierarchical_label "OUT0"
+	(hierarchical_label "OPA OUT0"
 		(shape input)
 		(at 200.66 64.77 0)
 		(fields_autoplaced yes)
@@ -2190,6 +2190,18 @@
 			(justify left)
 		)
 		(uuid "bbc7109c-d182-47e8-91e0-6ff55f5641de")
+	)
+	(hierarchical_label "OUT1"
+		(shape input)
+		(at 101.6 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bd6f3527-f600-46c1-9f62-3e832af87545")
 	)
 	(hierarchical_label "DAC SCLK"
 		(shape input)
@@ -2215,7 +2227,19 @@
 		)
 		(uuid "ded4cb29-091d-46d9-978c-b76cf65798cb")
 	)
-	(hierarchical_label "OUT1"
+	(hierarchical_label "OUT0"
+		(shape input)
+		(at 101.6 78.74 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e854cb68-c2a8-403f-8ec9-d7338e5b09ac")
+	)
+	(hierarchical_label "OPA OUT1"
 		(shape input)
 		(at 195.58 110.49 0)
 		(fields_autoplaced yes)
@@ -2485,6 +2509,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
 			(at 162.56 110.49 0)
 			(effects
 				(font
@@ -2771,7 +2804,43 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "DAC 4-CH Resistor-String 16-bit 16-Pin TSSOP Tube"
+			(at 74.93 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 74.93 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 74.93 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DAC8564IDPW"
+			(at 74.93 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "296-22923-5-ND"
 			(at 74.93 91.44 0)
 			(effects
 				(font
@@ -3115,7 +3184,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "879fde78-3539-4eaf-ae29-f52c37121f42")
 		(property "Reference" "C2"
 			(at 162.56 81.28 90)
@@ -3560,6 +3629,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 162.56 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
 			(at 162.56 64.77 0)
 			(effects
 				(font
@@ -4153,7 +4231,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f3f45bae-679d-497d-88df-a7935e4cc6a9")
 		(property "Reference" "C4"
 			(at 162.56 30.48 90)
