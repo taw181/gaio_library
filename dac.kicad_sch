@@ -12,7 +12,7 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U8"
+			(property "Reference" "U5"
 				(at 0.9241 21.59 0)
 				(effects
 					(font
@@ -46,7 +46,43 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "DAC 4-CH Resistor-String 16-bit 16-Pin TSSOP Tube"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Distributor" "Digikey"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "M" "Texas Instruments"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MPN" "DAC8564IDPW"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "SKU" "296-22923-5-ND"
 				(at 0 0 0)
 				(effects
 					(font
@@ -312,7 +348,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin output line
 					(at 12.7 7.62 180)
 					(length 3.81)
 					(name "VOUT_C"
@@ -330,7 +366,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin output line
 					(at 12.7 5.08 180)
 					(length 3.81)
 					(name "VOUT_D"
@@ -2508,7 +2544,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Dual-channel, precision, 50-µV offset voltage, 40-MHz wide-bandwidth RRIO CMOS op amp 8-SOIC -40 to 125"
 			(at 162.56 110.49 0)
 			(effects
 				(font
@@ -2518,6 +2554,33 @@
 			)
 		)
 		(property "Distributor" "Digikey"
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "OPA2328DR"
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "296-OPA2328DRCT-ND"
 			(at 162.56 110.49 0)
 			(effects
 				(font
@@ -2737,7 +2800,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Multilayer Ceramic Capacitor, 0.1 uF, 16 V, ± 10%, X7R, 0603 [1608 Metric]"
+			(at 66.04 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 66.04 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Samsung"
+			(at 66.04 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KO8NNNC"
 			(at 66.04 55.88 0)
 			(effects
 				(font
@@ -3490,7 +3580,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Multilayer Ceramic Capacitor, 0.1 uF, 16 V, ± 10%, X7R, 0603 [1608 Metric]"
+			(at 166.37 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 166.37 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Samsung"
+			(at 166.37 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KO8NNNC"
 			(at 166.37 58.42 0)
 			(effects
 				(font
@@ -3628,7 +3745,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Dual-channel, precision, 50-µV offset voltage, 40-MHz wide-bandwidth RRIO CMOS op amp 8-SOIC -40 to 125"
 			(at 162.56 64.77 0)
 			(effects
 				(font
@@ -3638,6 +3755,33 @@
 			)
 		)
 		(property "Distributor" "Digikey"
+			(at 162.56 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Texas Instruments"
+			(at 162.56 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "OPA2328DR"
+			(at 162.56 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SKU" "296-OPA2328DRCT-ND"
 			(at 162.56 64.77 0)
 			(effects
 				(font
@@ -3792,7 +3936,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Multilayer Ceramic Capacitor, 0.1 uF, 16 V, ± 10%, X7R, 0603 [1608 Metric]"
+			(at 81.28 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 81.28 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Samsung"
+			(at 81.28 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KO8NNNC"
 			(at 81.28 55.88 0)
 			(effects
 				(font
@@ -3861,7 +4032,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Multilayer Ceramic Capacitor, 0.1 uF, 16 V, ± 10%, X7R, 0603 [1608 Metric]"
+			(at 166.37 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 166.37 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Samsung"
+			(at 166.37 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KO8NNNC"
 			(at 166.37 71.12 0)
 			(effects
 				(font
@@ -4064,7 +4262,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Multilayer Ceramic Capacitor, 0.1 uF, 16 V, ± 10%, X7R, 0603 [1608 Metric]"
+			(at 114.3 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Distributor" "Digikey"
+			(at 114.3 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "M" "Samsung"
+			(at 114.3 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KO8NNNC"
 			(at 114.3 95.25 0)
 			(effects
 				(font

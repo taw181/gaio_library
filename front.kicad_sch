@@ -2037,7 +2037,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5b3779f6-62b0-4232-9852-e3d8181860f4")
 		(property "Reference" "R1"
@@ -2048,7 +2048,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "0"
 			(at 120.65 171.45 90)
 			(effects
 				(font
@@ -2350,7 +2350,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7b2e8904-17d9-4845-8c6d-bb259c9c030f")
 		(property "Reference" "R6"
@@ -2361,7 +2361,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "0"
 			(at 120.65 143.51 90)
 			(effects
 				(font

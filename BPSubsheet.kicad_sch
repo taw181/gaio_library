@@ -2009,14 +2009,6 @@
 		(uuid "22e1d9ea-dee6-4d36-a357-39cb451805b4")
 	)
 	(no_connect
-		(at 81.28 99.06)
-		(uuid "2829988e-623c-4c3d-8957-adc800064c25")
-	)
-	(no_connect
-		(at 127 99.06)
-		(uuid "293cc649-a87f-4a9e-8be7-f4d570d161d7")
-	)
-	(no_connect
 		(at 20.32 113.03)
 		(uuid "2be06818-fc89-4f62-810b-a2d18053ee4c")
 	)
@@ -2039,10 +2031,6 @@
 	(no_connect
 		(at 162.56 113.03)
 		(uuid "4c3d5c5c-4555-4c86-a1e8-fa4ef93ffa0b")
-	)
-	(no_connect
-		(at 111.76 99.06)
-		(uuid "5869f149-5721-416e-9425-2a1473ecabc3")
 	)
 	(no_connect
 		(at 48.26 113.03)
@@ -2117,16 +2105,8 @@
 		(uuid "c91e3f86-277d-4b8f-95fc-ce4407c153bf")
 	)
 	(no_connect
-		(at 50.8 99.06)
-		(uuid "d0f2a4aa-3fca-4495-82a4-d8db2f0960fe")
-	)
-	(no_connect
 		(at 17.78 113.03)
 		(uuid "d7ac2317-f044-4f6b-bcf2-7f1e59c5a51a")
-	)
-	(no_connect
-		(at 96.52 99.06)
-		(uuid "d9e0ba4e-69b7-48eb-a4bf-0fa11a285522")
 	)
 	(no_connect
 		(at 53.34 113.03)
@@ -2797,18 +2777,6 @@
 		)
 		(uuid "e2f83566-49c5-41cd-bdb9-32f098266e51")
 	)
-	(hierarchical_label "USER1"
-		(shape output)
-		(at 81.28 99.06 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "05c920e5-6d08-4c74-989e-59c3efc68bc0")
-	)
 	(hierarchical_label "29B"
 		(shape bidirectional)
 		(at 233.68 113.03 90)
@@ -2832,18 +2800,6 @@
 			(justify left)
 		)
 		(uuid "1169a3e1-a19c-4ae7-9a1f-32c3f91f88a8")
-	)
-	(hierarchical_label "USER3"
-		(shape output)
-		(at 127 99.06 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "12234a53-df81-4b53-9674-2b275a5c0dbf")
 	)
 	(hierarchical_label "26C"
 		(shape bidirectional)
@@ -3133,18 +3089,6 @@
 		)
 		(uuid "7c6ef706-bd18-46f3-9f0c-e3c9cacb7420")
 	)
-	(hierarchical_label "+5V"
-		(shape output)
-		(at 111.76 99.06 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "83d75ab3-d3a1-4529-9e84-c5e78907c9a6")
-	)
 	(hierarchical_label "-15V"
 		(shape output)
 		(at 35.56 99.06 90)
@@ -3156,18 +3100,6 @@
 			(justify left)
 		)
 		(uuid "8f57945d-a56b-48d0-ba6b-f2a89ecaf078")
-	)
-	(hierarchical_label "USER2"
-		(shape output)
-		(at 96.52 99.06 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "91df956e-68ae-4c74-8e41-31dc4ee8c3a6")
 	)
 	(hierarchical_label "26A"
 		(shape bidirectional)
@@ -3240,18 +3172,6 @@
 			(justify left)
 		)
 		(uuid "ceaea80e-60cb-410a-8f86-824335720ddc")
-	)
-	(hierarchical_label "+15V"
-		(shape output)
-		(at 50.8 99.06 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "de4e24f8-b25e-41f0-ad58-be271ae527c9")
 	)
 	(hierarchical_label "+7V"
 		(shape output)
