@@ -7551,7 +7551,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Pin_Headers:Pin_Header_Straight_2x03"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical"
 			(at 59.69 201.93 0)
 			(effects
 				(font
