@@ -1839,7 +1839,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Ferrite_THT:LairdTech_28C0236-0JW-10"
+		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 			(at 76.2 99.568 90)
 			(effects
 				(font
@@ -2080,7 +2080,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Ferrite_THT:LairdTech_28C0236-0JW-10"
+		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 			(at 149.86 65.278 90)
 			(effects
 				(font
@@ -2239,7 +2239,7 @@
 		(fields_autoplaced yes)
 		(uuid "b8fdbcb5-5573-4630-96b7-c8d048fb3103")
 		(property "Reference" "C17"
-			(at 162.56 100.33 0)
+			(at 162.56 100.3299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2248,7 +2248,7 @@
 			)
 		)
 		(property "Value" "22µF"
-			(at 162.56 102.87 0)
+			(at 162.56 102.8699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2352,7 +2352,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Ferrite_THT:LairdTech_28C0236-0JW-10"
+		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 			(at 76.2 65.278 90)
 			(effects
 				(font
