@@ -18305,7 +18305,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C5"
-			(at 0 2 360)
+			(at 0 2 0)
 			(layer "F.SilkS")
 			(uuid "6b731e10-91b1-4452-93a7-bb709a106f9f")
 			(effects
@@ -18316,7 +18316,7 @@
 			)
 		)
 		(property "Value" "1µF"
-			(at 0 1.68 360)
+			(at 0 1.68 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "968b33dc-df7e-442b-bc58-e6de59d93cb8")
@@ -18469,7 +18469,7 @@
 			(uuid "46390297-3b08-49d8-a67b-b1030fc73e4c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 360)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "9b8d8eec-3d25-4559-ad70-99605bb50c21")
 			(effects

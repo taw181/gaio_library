@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../libraries"
+		},
+		{
+			"path": "../dac_control"
+		},
+		{
+			"path": "../IJD_lock_test"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {}
+}
