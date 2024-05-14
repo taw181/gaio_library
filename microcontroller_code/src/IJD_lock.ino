@@ -1,3 +1,4 @@
+#include <ADS8684.h>
 #include <DAC8564.h>
 #include <SPI.h>
 
@@ -10,14 +11,21 @@ const int ADC_RST = 7;
 
 const int CS_DAC = 8;  // chip select / sync pin out channel for DAC8-16
 const int LDAC = 9;    //
-const int DAC_ENABLE = 14;
-const float ADC_REF = 4.096;
-DAC8564 dac(CS_DAC, LDAC, DAC_ENABLE, false, ADC_REF);
+const int DAC_ENABLE = 10;
+const SPISettings SPI_SETTINGS(
+    50000000, MSBFIRST,
+    SPI_MODE2);  // settings to pass to SPI.beginTransaction
+
+ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
+DAC8564 dac(CS_DAC, DAC_ENABLE, LDAC, false, adc.VINTREF, SPI_SETTINGS);
+
+const float V = 3.0;
 
 // int pin_state = 0;
 // int last_pin_state = 0;
 
-// const int VOLT = 32776;           // 1V for 16 bit 0-5V range
+// const int VOLT = 32776;
+// 1V for 16 bit 0-5V range
 // const double V_MAX = 1.0 * VOLT;  // max voltage to apply
 // const double V_MIN = 0.0 * VOLT;  // max voltage to apply
 // const int N_STEPS = 200;          // number of steps in scan
@@ -48,41 +56,78 @@ DAC8564 dac(CS_DAC, LDAC, DAC_ENABLE, false, ADC_REF);
 void setup() {
   Serial.begin(9600);
   setupChips();
-  // dac.powerDownChannel(0, 0);
-  delay(10);
-  dac.setDACChannel(0, 1.0);
-  dac.setDACChannel(1, 0.1);
-  dac.setDACChannel(2, 0.2);
-  dac.setDACChannel(3, 0.3);
-}
-void loop() {
-  dac.setDACChannel(2, 0.0);
-  delayMicroseconds(500);
-  dac.setDACChannel(2, 0.0);
-  // Serial.print("set value 1V: ");
-  // Serial.println(dac.voltsTo16Bit(1.0));
-  // delay(500);
-  // Serial.print("set value 0.1V: ");
-  // Serial.println(dac.voltsTo16Bit(0.1));
-  // delay(500);
-  // Serial.print("set value 0.2V: ");
-  // Serial.println(dac.voltsTo16Bit(0.2));
-  // delay(500);
-  // Serial.print("set value 0.3V: ");
-  // Serial.println(dac.voltsTo16Bit(0.3));
-  // delay(500);
+  // dac.setDACChannel(3, 0.0);
+  // dac.powerDownChannel(2, 1);
+  // dac.powerDownChannel(3, 2);
+  // dac.internalRef();
+  // // dac.powerDownChannel(0, 0);
   // delay(10);
   // dac.setDACChannel(0, 1.0);
-  // dac.setDACChannel(1, 4.0);
-  // dac.setDACChannel(2, 2.0);
-  // dac.setDACChannel(3, 0.5);
+  // dac.setDACChannel(1, 0.1);
+  // dac.setDACChannel(2, 0.2);
+  // dac.setDACChannel(3, 0.3);
+}
+void loop() {
+  uint16_t v;
+  uint16_t v2;
   // delay(500);
-  // dac.setDACChannel(0, 0.0);
-  // dac.setDACChannel(1, 0.0);
-  // dac.setDACChannel(2, 0.0);
-  // dac.setDACChannel(3, 0.0);
+  // dac.writeDACBuffer(3, 1.0);
+  // dac.loadAllDACS();
+  // delay(500);
+  // dac.writeDACBuffer(3, 0.0);
+  // dac.loadAllDACS();
+  //   delay(500);false
+  // dac.writeDACBuffer(3, -1.0);
+  // dac.loadAllDACS();
+  // delay(500);
+  // dac.setDACChannel(0, 0.8*dac.v_ref);
+  // dac.setDACChannel(1, 0.8*dac.v_ref);
+  // delay(10);
+
+  adc.setADCChannel(0);
+  // v = adc.readADC();
+  // Serial.print("read adc: ");
+  // Serial.println(v);
+
+  delay(500);
+  dac.setDACChannel(1, 4);
+  delay(10);
+
+  v = adc.setAndReadADC(0);
+  Serial.print("read adc 0: ");
+  Serial.print(v);
+  Serial.print(", volts: ");
+  Serial.println(adc.sixteenBitToVolts(v));
+
+  v = adc.setAndReadADC(1);
+  Serial.print("read adc 1: ");
+  Serial.print(v);
+  Serial.print(", volts: ");
+  Serial.println(adc.sixteenBitToVolts(v));
+  delay(500);
+
+  dac.setDACChannel(1, -4);
+  delay(10);
+  v = adc.setAndReadADC(0);
+  Serial.print("read adc 0: ");
+  Serial.print(v);
+  Serial.print(", volts: ");
+  Serial.println(adc.sixteenBitToVolts(v));
+
+  v = adc.setAndReadADC(1);
+  Serial.print("read adc 1: ");
+  Serial.print(v);
+  Serial.print(", volts: ");
+  Serial.println(adc.sixteenBitToVolts(v));
 
   // delay(500);
+  // dac.setDACChannel(0, -0.8*dac.v_ref);
+  // dac.setDACChannel(1, -0.8*dac.v_ref);
+  // delay(10);
+
+  // v = adc.readADC();
+  // Serial.print("read adc: ");
+  // Serial.println(v);
 }
 
 void setupChips() {
@@ -99,4 +144,7 @@ void setupChips() {
   digitalWrite(CS_DAC, HIGH);
 
   dac.init();  // initialise DAC's internal reference register
+  digitalWrite(LDAC, LOW);
+
+  adc.init();
 }
