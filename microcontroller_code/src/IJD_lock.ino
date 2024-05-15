@@ -19,116 +19,84 @@ const SPISettings SPI_SETTINGS(
 ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
 DAC8564 dac(CS_DAC, DAC_ENABLE, LDAC, false, adc.VINTREF, SPI_SETTINGS);
 
-const float V = 3.0;
+const int DAC_CH = 0;
 
-// int pin_state = 0;
-// int last_pin_state = 0;
+const uint16_t V_MAX = dac.voltsToMu(1);              // max voltage to apply
+const uint16_t V_MIN = dac.voltsToMu(-1);             // max voltage to apply
+const uint16_t N_STEPS = 200;                         // number of steps in scan
+const uint16_t V_STEP = (V_MAX - V_MIN) / (N_STEPS);  // voltage step
+const float WINDOW_FRAC = 0.5;
+const uint16_t MIN_BIGGEST_DIFF = dac.voltsToMu(0.05);
+const uint16_t V_LOW_THRESHOLD = dac.voltsToMu(0.4);
+const uint16_t V_LOCK_THRESHOLD = dac.voltsToMu(0.4);
+const bool sweep_mode = false;
 
-// const int VOLT = 32776;
-// 1V for 16 bit 0-5V range
-// const double V_MAX = 1.0 * VOLT;  // max voltage to apply
-// const double V_MIN = 0.0 * VOLT;  // max voltage to apply
-// const int N_STEPS = 200;          // number of steps in scan
-// const double V_STEP = double(V_MAX - V_MIN) / double(N_STEPS);  // voltage
-// step const float WINDOW_FRAC = 0.5; const int min_biggest_diff = 0.15 * VOLT;
-// const int v_low_threshold = 1.1 * VOLT;
-// const int v_lock_threshold = 1.19 * VOLT;
+bool AUTO_LOCK = false;
+// int AUTO_LOCK = 0
 
-// bool auto_lock = true;
-// // int AUTO_LOCK = 0
-
-// int biggest_diff = 0;
-// int ind_biggest_diff = N_STEPS;
-// int v_low = 1.185 * VOLT;
-// uint16_t read_voltages[N_STEPS] = {0};
-// uint16_t set_voltages[N_STEPS] = {0};
-// uint16_t set_point = 0;
-// uint16_t read_IJD;
-// uint16_t v_IJD;
-// uint16_t set_voltage;
-// int diff;
-// int rise_min;
-// int rise_max;
-// int rise_voltage;
-// int set_v_biggest_diff;
-// int set_v_rise_voltage;
+uint16_t biggest_diff = dac.voltsToMu(0);
+uint16_t ind_biggest_diff = N_STEPS;
+uint16_t v_low = dac.voltsToMu(1.185);
+uint16_t read_voltages[N_STEPS] = {dac.voltsToMu(0.0)};
+uint16_t set_point = 0;
+uint16_t read_IJD;
+uint16_t v_IJD;
+uint16_t set_voltage = V_MIN;
+uint16_t diff;
+uint16_t rise_min;
+uint16_t rise_max;
+uint16_t rise_voltage;
+uint16_t set_v_biggest_diff;
+uint16_t set_v_rise_voltage;
+int state = 0;
+int last_state = 0;
 
 void setup() {
   Serial.begin(9600);
   setupChips();
-  // dac.setDACChannel(3, 0.0);
-  // dac.powerDownChannel(2, 1);
-  // dac.powerDownChannel(3, 2);
-  // dac.internalRef();
-  // // dac.powerDownChannel(0, 0);
-  // delay(10);
-  // dac.setDACChannel(0, 1.0);
-  // dac.setDACChannel(1, 0.1);
-  // dac.setDACChannel(2, 0.2);
-  // dac.setDACChannel(3, 0.3);
+
+  adc.setADCChannel(1);
 }
+
 void loop() {
-  uint16_t v;
-  uint16_t v2;
-  // delay(500);
-  // dac.writeDACBuffer(3, 1.0);
-  // dac.loadAllDACS();
-  // delay(500);
-  // dac.writeDACBuffer(3, 0.0);
-  // dac.loadAllDACS();
-  //   delay(500);false
-  // dac.writeDACBuffer(3, -1.0);
-  // dac.loadAllDACS();
-  // delay(500);
-  // dac.setDACChannel(0, 0.8*dac.v_ref);
-  // dac.setDACChannel(1, 0.8*dac.v_ref);
-  // delay(10);
+  // put your main code here, to run repeatedly:
 
-  adc.setADCChannel(0);
-  // v = adc.readADC();
-  // Serial.print("read adc: ");
-  // Serial.println(v);
+  state = checkState();
+  // Serial.print("current state: ");
+  // Serial.println(state);
+  switch (state)
 
-  delay(500);
-  dac.setDACChannel(1, 4);
-  delay(10);
+  {
+    case 0:
+      delay(50);
+      break;
 
-  v = adc.setAndReadADC(0);
-  Serial.print("read adc 0: ");
-  Serial.print(v);
-  Serial.print(", volts: ");
-  Serial.println(adc.sixteenBitToVolts(v));
+    case 1:
+      relock();
+      break;
 
-  v = adc.setAndReadADC(1);
-  Serial.print("read adc 1: ");
-  Serial.print(v);
-  Serial.print(", volts: ");
-  Serial.println(adc.sixteenBitToVolts(v));
-  delay(500);
+    case 2:
 
-  dac.setDACChannel(1, -4);
-  delay(10);
-  v = adc.setAndReadADC(0);
-  Serial.print("read adc 0: ");
-  Serial.print(v);
-  Serial.print(", volts: ");
-  Serial.println(adc.sixteenBitToVolts(v));
+      sweep();
+      break;
 
-  v = adc.setAndReadADC(1);
-  Serial.print("read adc 1: ");
-  Serial.print(v);
-  Serial.print(", volts: ");
-  Serial.println(adc.sixteenBitToVolts(v));
+    case 3:
+      testLoop();
+      break;
 
-  // delay(500);
-  // dac.setDACChannel(0, -0.8*dac.v_ref);
-  // dac.setDACChannel(1, -0.8*dac.v_ref);
-  // delay(10);
+    case 4:
+      readAndWrite();
+      break;
 
-  // v = adc.readADC();
-  // Serial.print("read adc: ");
-  // Serial.println(v);
+    default:
+      delay(50);
+      break;
+  }
+  last_state = state;
+  // delay(100);
 }
+
+inline uint16_t getSetV(int i) { return V_MAX - (i * V_STEP); }
 
 void setupChips() {
   // initialises the DAC for SPI communication
@@ -145,6 +113,113 @@ void setupChips() {
 
   dac.init();  // initialise DAC's internal reference register
   digitalWrite(LDAC, LOW);
+  dac.setDACChannel(0, 0.0);
+  dac.setDACChannel(1, 0.0);
 
   adc.init();
+}
+
+int checkState() {
+  // Serial.print("checking for state... ");
+  if (Serial.available() > 0) {
+    int new_state = Serial.parseInt();
+    // Serial.println(new_state);
+    return new_state;
+  } else {
+    // Serial.println("none");
+    return last_state;
+  }
+}
+
+void relock() {
+  adc.setADCChannel(0);
+  dac.sweepDACMu(
+      DAC_CH, set_voltage, V_MAX, V_STEP,
+      0);  // sweep the dac from the last set point to the max voltage
+  biggest_diff = dac.voltsToMu(
+      0.0);  // have to reset this value for the if statement later
+
+  for (uint16_t i = 0; i < N_STEPS; i++) {
+    dac.setDACChannel(DAC_CH, getSetV(i));  // start high and go down
+    v_IJD = adc.readADCMu();
+    dac.setDACChannel(1, v_IJD);  // val
+    read_voltages[i] = v_IJD;
+
+    if ((v_IJD > V_LOW_THRESHOLD) &&
+        (i > 0))  // find the sharp rise window edge
+    {
+      diff = v_IJD - read_voltages[i - 1];  // compare each value with
+                                            // previous to find the sharp rise
+      if ((diff > biggest_diff) && (diff > MIN_BIGGEST_DIFF)) {
+        biggest_diff = diff;
+        ind_biggest_diff = i - 1;
+        set_v_biggest_diff = getSetV(ind_biggest_diff);
+        v_low = read_voltages[ind_biggest_diff];
+      }
+    }
+    // delayMicroseconds(100)
+  }
+  // rise_min = v_low + 0.1 * biggest_diff;
+  rise_min = v_low + dac.voltsToMu(0.1 * adc.muToVolts(biggest_diff));
+
+  for (uint16_t i = ind_biggest_diff; i > 0;
+       i--)  // find the slow rise window edge
+  {  // i can do this inside the other loop if i can assume that vLow doesn't
+     // change significantly between runs.
+    if (read_voltages[i] > rise_min)  // look for where the voltage gets 10%
+                                      // of the way to the max value
+    {
+      rise_voltage = read_voltages[i];
+      set_v_rise_voltage = getSetV(i);
+      set_point = uint16_t(i + (ind_biggest_diff - i) * WINDOW_FRAC);
+      set_voltage = V_MAX - set_point * V_STEP;
+      dac.setDACChannel(DAC_CH, set_voltage);
+      break;
+    }
+  }
+  Serial.print("biggest_diff: ");
+  Serial.println(adc.muToVolts(biggest_diff));
+  Serial.print("at set voltage: ");
+  Serial.println(adc.muToVolts(set_v_biggest_diff));
+  Serial.print("v_low: ");
+  Serial.println(adc.muToVolts(v_low));
+  Serial.print("rise_point: ");
+  Serial.println(adc.muToVolts(rise_voltage));
+  Serial.print("at set voltage: ");
+  Serial.println(adc.muToVolts(set_v_rise_voltage));
+  Serial.print("set_voltage: ");
+  Serial.println(adc.muToVolts(set_voltage));
+  state = 0;
+  last_state = 0;
+}
+
+void sweep() {
+  dac.sweepDACMu(DAC_CH, V_MIN, V_MAX, V_STEP, 0);
+  dac.sweepDownMu(DAC_CH, V_MAX, V_MIN, V_STEP, 0);
+}
+
+void testLoop() {
+  adc.setADCChannel(0);
+  delay(500);
+  dac.setDACChannel(DAC_CH, 4.0);
+  delay(10);
+
+  adc.readAndPrint(0);
+
+  adc.readAndPrint(1);
+  delay(500);
+
+  dac.setDACChannel(DAC_CH, -4.0);
+  delay(10);
+  adc.readAndPrint(0);
+
+  adc.readAndPrint(1);
+}
+
+void readAndWrite() {
+  adc.setADCChannel(1);
+  for (int i = 0; i < 10000; i++) {
+    uint16_t v = adc.readADCMu();
+    dac.setDACChannel(1, v);
+  }
 }

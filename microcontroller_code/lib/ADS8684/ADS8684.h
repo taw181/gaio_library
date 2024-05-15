@@ -13,7 +13,7 @@ class ADS8684 {
   int rst;
   SPISettings spi_settings;
   const float VINTREF = 4.096;
-  const float RANGE = 2.5;
+  const float RANGE = 2.5;  // TODO: programme this
   ADS8684(int cs_pin, int rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
@@ -24,15 +24,30 @@ class ADS8684 {
 
   void setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
 
-  uint16_t readADC() { return command_(0); }
+  float readADC() { return muToVolts(command_(0)); }
 
-  uint16_t setAndReadADC(uint8_t ch) {
+  uint16_t readADCMu() { return command_(0); }
+
+  float setAndReadADC(uint8_t ch) {
     setADCChannel(ch);
     return readADC();
   }
 
-  inline float sixteenBitToVolts(uint16_t volts) {
-    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF) * 2.5;
+  uint16_t setAndReadADCMu(uint8_t ch) {
+    setADCChannel(ch);
+    return readADCMu();
+  }
+
+  void readAndPrint(int ch) {
+    uint16_t v = setAndReadADCMu(ch);
+    Serial.print("read adc 0: ");
+    Serial.print(v);
+    Serial.print(", volts: ");
+    Serial.println(muToVolts(v));
+  }
+
+  inline float muToVolts(uint16_t volts) {
+    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF) * RANGE;
   }
 
  private:

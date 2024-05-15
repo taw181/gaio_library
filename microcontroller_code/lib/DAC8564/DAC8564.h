@@ -64,14 +64,34 @@ class DAC8564 {
     command_(command_word, data);
   }
 
-  void writeDACBuffer(int channel, float voltage) {
+  void writeDACBuffer(int channel, double voltage) {
     uint8_t command_word = createCommandWord_(0, channel, 0);
-    command_(command_word, voltsTo16Bit(voltage));
+    command_(command_word, voltsToMu(voltage));
   }
 
-  void setDACChannel(int channel, float voltage) {
+  void writeDACBuffer(int channel, uint16_t voltage) {
+    uint8_t command_word = createCommandWord_(0, channel, 0);
+    command_(command_word, voltsToMu(voltage));
+  }
+
+  void writeDACBufferMu(int channel, uint16_t voltage) {
+    writeDACBuffer(channel, voltage);
+  }
+
+  void setDACChannel(int channel, double voltage) {
     uint8_t command_word = createCommandWord_(2, channel, 0);
-    command_(command_word, voltsTo16Bit(voltage));
+    command_(command_word, voltsToMu(voltage));
+  }
+
+  void setDACChannel(int channel, uint16_t voltage) {
+    uint8_t command_word = createCommandWord_(2, channel, 0);
+    command_(command_word, voltage);
+    // Serial.print("setting voltage: ");
+    // Serial.println(voltage);
+  }
+
+  void setDACChannelMu(int channel, uint16_t voltage) {
+    setDACChannel(channel, voltage);
   }
 
   void loadAllDACS() {
@@ -80,8 +100,38 @@ class DAC8564 {
     digitalWrite(ldac, LOW);
   }
 
-  inline uint16_t voltsTo16Bit(float volts) {
+  inline uint16_t voltsToMu(float volts) {
     return uint16_t(65535.0 * (volts + v_ref) / (2.0 * v_ref));
+  }
+
+  void sweepDAC(int ch, float start, float stop, float step, int tDelay) {
+    for (float i = start; i <= stop; i = i + step) {
+      setDACChannel(ch, i);
+      delayMicroseconds(tDelay);
+    }
+  }
+
+  void sweepDACMu(int ch, uint16_t start, uint16_t stop, uint16_t step,
+                  int tDelay) {
+    for (uint16_t i = start; i <= stop; i = i + step) {
+      setDACChannel(ch, i);
+      delayMicroseconds(tDelay);
+    }
+  }
+
+  void sweepDown(int ch, float start, float stop, float step, int tDelay) {
+    for (float i = start; i >= stop; i = i - step) {
+      setDACChannel(ch, i);
+      delayMicroseconds(tDelay);
+    }
+  }
+
+  void sweepDownMu(int ch, uint16_t start, uint16_t stop, uint16_t step,
+                   int tDelay) {
+    for (uint16_t i = start; i >= stop; i = i - step) {
+      setDACChannel(ch, i);
+      delayMicroseconds(tDelay);
+    }
   }
 
  private:
@@ -115,15 +165,5 @@ class DAC8564 {
     } else {
       externalRef();
     }
-  };
-
-  // }
-
-  // int sweepDAC(uint8_t ch, uint16_t min, uint16_t max, uint16_t step,
-  //              int tDelay) {
-  //   for (uint16_t i = min; i <= max; i = i + step) {
-  //     setDACVal(ch, i);
-  //     delayMicroseconds(tDelay);
-  //   }
-  // }
+  }
 };
