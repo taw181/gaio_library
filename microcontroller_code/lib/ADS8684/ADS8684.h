@@ -17,10 +17,7 @@ class ADS8684 {
   ADS8684(int cs_pin, int rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
-  void init() {
-    // initialises the AD5590 for SPI communication
-    digitalWrite(rst, HIGH);
-  }
+  void init() { digitalWrite(rst, HIGH); }
 
   void setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
 
@@ -38,12 +35,18 @@ class ADS8684 {
     return readADCMu();
   }
 
+  void setChannelRange(int ch, int range) { command_(getRangeWord(ch, range)); }
+
   void readAndPrint(int ch) {
     uint16_t v = setAndReadADCMu(ch);
     Serial.print("read adc 0: ");
     Serial.print(v);
     Serial.print(", volts: ");
     Serial.println(muToVolts(v));
+  }
+
+  inline uint16_t voltsToMu(float volts) {
+    return uint16_t(65535.0 * (VINTREF + volts / RANGE) / (2.0 * VINTREF));
   }
 
   inline float muToVolts(uint16_t volts) {
@@ -100,12 +103,20 @@ class ADS8684 {
         return 0x0000;
     }
   }
-};
 
-// int sweepDAC(uint8_t ch, uint16_t min, uint16_t max, uint16_t step,
-//              int tDelay) {
-//   for (uint16_t i = min; i <= max; i = i + step) {
-//     setDACVal(ch, i);
-//     delayMicroseconds(tDelay);
-//   }
-// }
+  uint16_t program_(uint16_t command_word) {
+    // like dac command, but for writing to and reading from the adc
+    SPI.beginTransaction(spi_settings);
+    digitalWrite(cs, LOW);
+    SPI.transfer16(command_word);
+    SPI.transfer(0);
+    digitalWrite(cs, HIGH);
+    SPI.endTransaction();
+  }
+
+  inline uint16_t getPwrDwnWord(uint8_t ch) { return (0x0200 << 1) + ch; }
+
+  inline uint16_t getRangeWord(uint8_t ch, uint8_t range) {
+    return ((ch + 5) << 9) + range;
+  }
+};

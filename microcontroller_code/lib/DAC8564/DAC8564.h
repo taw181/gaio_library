@@ -104,6 +104,10 @@ class DAC8564 {
     return uint16_t(65535.0 * (volts + v_ref) / (2.0 * v_ref));
   }
 
+  inline float muToVolts(uint16_t volts) {
+    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF);
+  }
+
   void sweepDAC(int ch, float start, float stop, float step, int tDelay) {
     for (float i = start; i <= stop; i = i + step) {
       setDACChannel(ch, i);
