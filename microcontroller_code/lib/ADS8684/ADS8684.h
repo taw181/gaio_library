@@ -13,7 +13,9 @@ class ADS8684 {
   int rst;
   SPISettings spi_settings;
   const float VINTREF = 4.096;
-  const float RANGE = 2.5;  // TODO: programme this
+  const uint16_t BITS = 65535;
+  float range_low = 0;
+  float range_high = 2.5 * VINTREF;
   ADS8684(int cs_pin, int rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
@@ -35,22 +37,27 @@ class ADS8684 {
     return readADCMu();
   }
 
-  void setChannelRange(int ch, int range) { command_(getRangeWord(ch, range)); }
+  void setChannelRange(int ch, int range) {
+    program_(getRangeWord(ch, range));
+    getRange_(range);
+  }
+
+  void pwrDwnChannel(int ch) { program_(getPwrDwnWord(ch)); }
 
   void readAndPrint(int ch) {
     uint16_t v = setAndReadADCMu(ch);
-    Serial.print("read adc 0: ");
+    Serial.print("read adc: ");
     Serial.print(v);
     Serial.print(", volts: ");
     Serial.println(muToVolts(v));
   }
 
-  inline uint16_t voltsToMu(float volts) {
-    return uint16_t(65535.0 * (VINTREF + volts / RANGE) / (2.0 * VINTREF));
+  uint16_t voltsToMu(float volts) {
+    return uint16_t(BITS * (range_low + volts) / (range_high - range_low));
   }
 
-  inline float muToVolts(uint16_t volts) {
-    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF) * RANGE;
+  float muToVolts(uint16_t volts) {
+    return float((volts * (range_high - range_low) / BITS) - range_low);
   }
 
  private:
@@ -104,7 +111,7 @@ class ADS8684 {
     }
   }
 
-  uint16_t program_(uint16_t command_word) {
+  void program_(uint16_t command_word) {
     // like dac command, but for writing to and reading from the adc
     SPI.beginTransaction(spi_settings);
     digitalWrite(cs, LOW);
@@ -114,9 +121,38 @@ class ADS8684 {
     SPI.endTransaction();
   }
 
-  inline uint16_t getPwrDwnWord(uint8_t ch) { return (0x0200 << 1) + ch; }
+  uint16_t getPwrDwnWord(uint8_t ch) { return (0x0200 << 1) + ch; }
 
-  inline uint16_t getRangeWord(uint8_t ch, uint8_t range) {
+  uint16_t getRangeWord(uint8_t ch, uint8_t range) {
     return ((ch + 5) << 9) + range;
   }
+
+  void getRange_(int range_int) {
+    switch (range_int) {
+      case 0:
+        range_high = 2.5 * VINTREF;
+        range_low = -range_high;
+        break;
+      case 1:
+        range_high = 2.5 * VINTREF;
+        range_low = -range_high;
+        break;
+      case 2:
+        range_high = 2.5 * VINTREF;
+        range_low = -range_high;
+        break;
+      case 5:
+        range_high = 2.5 * VINTREF;
+        range_low = 0;
+        break;
+      case 6:
+        range_high = 1.25 * VINTREF;
+        range_low = 0;
+        break;
+      default:
+        range_high = 2.5 * VINTREF;
+        range_low = -range_high;
+        break;
+    };
+  };
 };

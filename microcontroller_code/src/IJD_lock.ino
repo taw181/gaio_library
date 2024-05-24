@@ -26,8 +26,8 @@ const uint16_t V_MIN = dac.voltsToMu(-1.0);           // max voltage to apply
 const uint16_t N_STEPS = 200;                         // number of steps in scan
 const uint16_t V_STEP = (V_MAX - V_MIN) / (N_STEPS);  // voltage step
 const float WINDOW_FRAC = 0.5;
-const uint16_t MAX_BIGGEST_DIFF = 60000;
-const uint16_t MIN_BIGGEST_DIFF = adc.voltsToMu(0.05);
+const int MAX_BIGGEST_DIFF = 60000;
+const int MIN_BIGGEST_DIFF = adc.voltsToMu(0.05);
 const uint16_t V_LOW_THRESHOLD = adc.voltsToMu(0.4);
 const uint16_t V_LOCK_THRESHOLD = adc.voltsToMu(0.4);
 const bool sweep_mode = false;
@@ -35,17 +35,14 @@ const bool sweep_mode = false;
 bool AUTO_LOCK = false;
 // int AUTO_LOCK = 0
 
-uint16_t biggest_diff = adc.voltsToMu(0.0);
+int biggest_diff = adc.voltsToMu(0.0);
 uint16_t ind_biggest_diff = N_STEPS;
 uint16_t v_low = adc.voltsToMu(1.185);
-uint16_t read_voltages[N_STEPS] = {adc.voltsToMu(0.0)};
+uint16_t read_voltages[N_STEPS] = {0};
 uint16_t set_point = 0;
-uint16_t read_IJD;
 uint16_t v_IJD;
 uint16_t set_voltage = V_MIN;
-uint16_t diff;
-uint16_t rise_min;
-uint16_t rise_max;
+int diff;
 uint16_t rise_voltage;
 uint16_t set_v_biggest_diff;
 uint16_t set_v_rise_voltage;
@@ -57,6 +54,10 @@ void setup() {
   setupChips();
 
   adc.setADCChannel(1);
+  adc.pwrDwnChannel(2);
+  adc.pwrDwnChannel(3);
+  adc.setChannelRange(0, 6);
+  adc.setChannelRange(1, 6);
 }
 
 void loop() {
@@ -153,7 +154,6 @@ void relock() {
     {
       diff = v_IJD - read_voltages[i - 1];  // compare each value with
                                             // previous to find the sharp rise
-      Serial.println(diff);
       if ((diff > biggest_diff) && (diff > MIN_BIGGEST_DIFF) &&
           (diff < MAX_BIGGEST_DIFF)) {
         biggest_diff = diff;
@@ -164,20 +164,19 @@ void relock() {
     }
     // delayMicroseconds(100)
   }
-  // rise_min = v_low + 0.1 * biggest_diff;
-  rise_min = v_low + adc.voltsToMu(0.1 * adc.muToVolts(biggest_diff));
 
   for (uint16_t i = ind_biggest_diff; i > 0;
        i--)  // find the slow rise window edge
   {  // i can do this inside the other loop if i can assume that vLow doesn't
      // change significantly between runs.
-    if (read_voltages[i] > rise_min)  // look for where the voltage gets 10%
-                                      // of the way to the max value
+    if (read_voltages[i] >
+        v_low + 0.1 * biggest_diff)  // look for where the voltage gets 10%
+                                     // of the way to the max value
     {
       rise_voltage = read_voltages[i];
       set_v_rise_voltage = getSetV(i);
       set_point = uint16_t(i + (ind_biggest_diff - i) * WINDOW_FRAC);
-      set_voltage = V_MAX - set_point * V_STEP;
+      set_voltage = getSetV(set_point);
       dac.setDACChannel(DAC_CH, set_voltage);
       break;
     }
