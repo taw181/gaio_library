@@ -12,14 +12,20 @@ class ADS8684 {
   int cs;
   int rst;
   SPISettings spi_settings;
-  const float VINTREF = 4.096;
+  const double VINTREF = 4.096;
   const uint16_t BITS = 65535;
-  float range_low = 0;
-  float range_high = 2.5 * VINTREF;
+  double range_low = 0;
+  double range_high = 2.5 * VINTREF;
   ADS8684(int cs_pin, int rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
-  void init() { digitalWrite(rst, HIGH); }
+  void init() {
+    digitalWrite(rst, HIGH);
+    delay(1);
+    digitalWrite(rst, LOW);
+    delay(1);
+    digitalWrite(rst, HIGH);
+  }
 
   void setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
 
@@ -42,22 +48,24 @@ class ADS8684 {
     getRange_(range);
   }
 
-  void pwrDwnChannel(int ch) { program_(getPwrDwnWord(ch)); }
+  // void pwrDnChannel(int ch) { program_(getPwrDnWord(ch)); }
 
   void readAndPrint(int ch) {
     uint16_t v = setAndReadADCMu(ch);
-    Serial.print("read adc: ");
+    Serial.print("read adc ch ");
+    Serial.print(ch);
+    Serial.print(": ");
     Serial.print(v);
     Serial.print(", volts: ");
     Serial.println(muToVolts(v));
   }
 
   uint16_t voltsToMu(float volts) {
-    return uint16_t(BITS * (range_low + volts) / (range_high - range_low));
+    return uint16_t(BITS * (volts - range_low) / (range_high - range_low));
   }
 
   float muToVolts(uint16_t volts) {
-    return float((volts * (range_high - range_low) / BITS) - range_low);
+    return float((volts * (range_high - range_low) / BITS) + range_low);
   }
 
  private:
@@ -77,7 +85,7 @@ class ADS8684 {
       return 0x0000;
     } else if (command == "standby") {
       return 0x8200;
-    } else if (command == "pwr_dwn") {
+    } else if (command == "pwr_dn") {
       return 0x8300;
     } else if (command == "rst_reg") {
       return 0x8500;
@@ -121,10 +129,13 @@ class ADS8684 {
     SPI.endTransaction();
   }
 
-  uint16_t getPwrDwnWord(uint8_t ch) { return (0x0200 << 1) + ch; }
+  // uint16_t getPwrDnWord(uint8_t ch) { return (0x0200 << 1) + ch; } // this is
+  // wrong
 
   uint16_t getRangeWord(uint8_t ch, uint8_t range) {
-    return ((ch + 5) << 9) + range;
+    Serial.print("Range word: ");
+    Serial.println(((ch + 5) << 9) + range);
+    return ((ch + 5) << 9) + (1 << 8) + range;
   }
 
   void getRange_(int range_int) {

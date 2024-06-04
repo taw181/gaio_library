@@ -83,16 +83,16 @@ class DAC8564 {
     command_(command_word, voltsToMu(voltage));
   }
 
-  void setDACChannel(int channel, uint16_t voltage) {
+  void setDACChannelMu(int channel, uint16_t voltage) {
     uint8_t command_word = createCommandWord_(2, channel, 0);
     command_(command_word, voltage);
     // Serial.print("setting voltage: ");
     // Serial.println(voltage);
   }
 
-  void setDACChannelMu(int channel, uint16_t voltage) {
-    setDACChannel(channel, voltage);
-  }
+  // void setDACChannelMu(int channel, uint16_t voltage) {
+  //   setDACChannel(channel, voltage);
+  // }
 
   void loadAllDACS() {
     digitalWrite(ldac, HIGH);
