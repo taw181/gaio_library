@@ -9,14 +9,14 @@
 
 class ADS8684 {
  public:
-  int cs;
-  int rst;
+  uint8_t cs;
+  uint8_t rst;
   SPISettings spi_settings;
-  const double VINTREF = 4.096;
-  const uint16_t BITS = 65535;
-  double range_low = 0;
-  double range_high = 2.5 * VINTREF;
-  ADS8684(int cs_pin, int rst_pin, SPISettings spi_settings)
+  const float VINTREF = 4.096;
+  const uint16_t MAX_BITS = 65535;
+  float range_high = 2.5 * VINTREF;
+  float range_low = -range_high;
+  ADS8684(uint8_t cs_pin, uint8_t rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
   void init() {
@@ -43,14 +43,14 @@ class ADS8684 {
     return readADCMu();
   }
 
-  void setChannelRange(int ch, int range) {
+  void setChannelRange(uint8_t ch, uint8_t range) {
     program_(getRangeWord(ch, range));
     getRange_(range);
   }
 
   // void pwrDnChannel(int ch) { program_(getPwrDnWord(ch)); }
 
-  void readAndPrint(int ch) {
+  void readAndPrint(uint8_t ch) {
     uint16_t v = setAndReadADCMu(ch);
     Serial.print("read adc ch ");
     Serial.print(ch);
@@ -61,11 +61,11 @@ class ADS8684 {
   }
 
   uint16_t voltsToMu(float volts) {
-    return uint16_t(BITS * (volts - range_low) / (range_high - range_low));
+    return uint16_t(MAX_BITS * (volts - range_low) / (range_high - range_low));
   }
 
   float muToVolts(uint16_t volts) {
-    return float((volts * (range_high - range_low) / BITS) + range_low);
+    return float((volts * (range_high - range_low) / MAX_BITS) + range_low);
   }
 
  private:
@@ -104,7 +104,7 @@ class ADS8684 {
     }
   }
 
-  uint16_t getCommandWord(int channel) {
+  uint16_t getCommandWord(uint8_t channel) {
     switch (channel) {
       case 0:
         return 0xC000;
@@ -138,7 +138,7 @@ class ADS8684 {
     return ((ch + 5) << 9) + (1 << 8) + range;
   }
 
-  void getRange_(int range_int) {
+  void getRange_(uint8_t range_int) {
     switch (range_int) {
       case 0:
         range_high = 2.5 * VINTREF;

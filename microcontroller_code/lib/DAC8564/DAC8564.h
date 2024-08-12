@@ -14,13 +14,13 @@ class DAC8564 {
   int enable;
   int ldac;
   bool use_int_ref;
-  float v_ext_ref;
-  float v_ref;
+  double v_ext_ref;
+  double v_ref;
   SPISettings spi_settings;
-  const float VINTREF = 2.5;
+  const double VINTREF = 2.5;
 
-  DAC8564(int cs_pin, int enable_pin, int ldac_pin, bool use_int_ref_bool,
-          float ref_voltage, SPISettings spi_settings)
+  DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
+          bool use_int_ref_bool, double ref_voltage, SPISettings spi_settings)
       : cs(cs_pin),
         enable(enable_pin),
         ldac(ldac_pin),
@@ -57,33 +57,33 @@ class DAC8564 {
     v_ref = 4.096;
   }
 
-  void powerDownChannel(int channel, int impedence_mode) {
+  void powerDownChannel(uint8_t channel, uint8_t impedence_mode) {
     uint8_t command_word = createCommandWord_(1, channel, 1);
     uint16_t data = impedence_mode
                     << 14;  // 0: X, 1: 1kOhm, 2: 100kOhm, 3: High-Z
     command_(command_word, data);
   }
 
-  void writeDACBuffer(int channel, double voltage) {
+  void writeDACBuffer(uint8_t channel, double voltage) {
     uint8_t command_word = createCommandWord_(0, channel, 0);
     command_(command_word, voltsToMu(voltage));
   }
 
-  void writeDACBuffer(int channel, uint16_t voltage) {
+  void writeDACBuffer(uint8_t channel, uint16_t voltage) {
     uint8_t command_word = createCommandWord_(0, channel, 0);
     command_(command_word, voltsToMu(voltage));
   }
 
-  void writeDACBufferMu(int channel, uint16_t voltage) {
+  void writeDACBufferMu(uint8_t channel, uint16_t voltage) {
     writeDACBuffer(channel, voltage);
   }
 
-  void setDACChannel(int channel, double voltage) {
+  void setDACChannel(uint8_t channel, double voltage) {
     uint8_t command_word = createCommandWord_(2, channel, 0);
     command_(command_word, voltsToMu(voltage));
   }
 
-  void setDACChannelMu(int channel, uint16_t voltage) {
+  void setDACChannelMu(uint8_t channel, uint16_t voltage) {
     uint8_t command_word = createCommandWord_(2, channel, 0);
     command_(command_word, voltage);
     // Serial.print("setting voltage: ");
@@ -100,38 +100,37 @@ class DAC8564 {
     digitalWrite(ldac, LOW);
   }
 
-  inline uint16_t voltsToMu(float volts) {
+  uint16_t voltsToMu(double volts) {
+    if (volts > v_ref) {
+      volts = v_ref;
+    }
+    if (volts < -v_ref) {
+      volts = -v_ref;
+    }
     return uint16_t(65535.0 * (volts + v_ref) / (2.0 * v_ref));
   }
 
-  inline float muToVolts(uint16_t volts) {
-    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF);
+  inline double muToVolts(uint16_t volts) {
+    return double(volts * ((2 * VINTREF) / 65535.0) - VINTREF);
   }
 
-  void sweepDAC(int ch, float start, float stop, float step, int tDelay) {
-    for (float i = start; i <= stop; i = i + step) {
-      setDACChannel(ch, i);
-      delayMicroseconds(tDelay);
+  void sweepDAC(uint8_t ch, double start, double stop, double step,
+                uint8_t tDelay) {
+    if (start < stop) {
+      for (double i = start; i <= stop; i = i + step) {
+        setDACChannel(ch, i);
+        delayMicroseconds(tDelay);
+      };
+    } else {
+      for (double i = start; i >= stop; i = i - step) {
+        setDACChannel(ch, i);
+        delayMicroseconds(tDelay);
+      }
     }
   }
 
-  void sweepDACMu(int ch, uint16_t start, uint16_t stop, uint16_t step,
+  void sweepDACMu(uint8_t ch, uint16_t start, uint16_t stop, uint16_t step,
                   int tDelay) {
-    for (uint16_t i = start; i <= stop; i = i + step) {
-      setDACChannel(ch, i);
-      delayMicroseconds(tDelay);
-    }
-  }
-
-  void sweepDown(int ch, float start, float stop, float step, int tDelay) {
-    for (float i = start; i >= stop; i = i - step) {
-      setDACChannel(ch, i);
-      delayMicroseconds(tDelay);
-    }
-  }
-
-  void sweepDownMu(int ch, uint16_t start, uint16_t stop, uint16_t step,
-                   int tDelay) {
     for (uint16_t i = start; i >= stop; i = i - step) {
       setDACChannel(ch, i);
       delayMicroseconds(tDelay);

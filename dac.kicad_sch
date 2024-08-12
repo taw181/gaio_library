@@ -661,15 +661,15 @@
 				)
 			)
 		)
-		(symbol "custom_symbols:OPA2328"
+		(symbol "custom_symbols:OPA2156xD"
 			(pin_names
-				(offset 0.2)
+				(offset 0.127)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "U"
-				(at 1.27 6.35 0)
+				(at 2.54 6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -677,8 +677,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "OPA2328"
-				(at 1.27 3.81 0)
+			(property "Value" "OPA2156xD"
+				(at 2.54 3.81 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -686,8 +686,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-8"
-				(at 0 0 0)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 2.54 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -695,8 +695,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa328.pdf?ts=1707755141422"
-				(at 0 0 0)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2156.pdf"
+				(at 6.35 3.81 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -704,7 +704,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "OPA2328 Precision, 40-MHz, 1.0-pA, Low-Noise, RRIO, CMOS"
+			(property "Description" "Dual 36V, Ultra Low Noise, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOIC-8"
 				(at 0 0 0)
 				(effects
 					(font
@@ -721,7 +721,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "dual opamp operational amplifier opa328 opa2328"
+			(property "ki_keywords" "dual opamp low-noise r2r"
 				(at 0 0 0)
 				(effects
 					(font
@@ -730,10 +730,19 @@
 					(hide yes)
 				)
 			)
-			(symbol "OPA2328_0_1"
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "OPA2156xD_1_1"
 				(polyline
 					(pts
-						(xy -3.81 5.08) (xy -3.81 -5.08) (xy 6.35 0) (xy -3.81 5.08)
+						(xy 5.08 0) (xy -5.08 5.08) (xy -5.08 -5.08) (xy 5.08 0)
 					)
 					(stroke
 						(width 0.254)
@@ -743,10 +752,8 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "OPA2328_1_1"
 				(pin output line
-					(at 8.89 0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "~"
 						(effects
@@ -764,7 +771,7 @@
 					)
 				)
 				(pin input line
-					(at -6.35 2.54 0)
+					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "-"
 						(effects
@@ -782,7 +789,7 @@
 					)
 				)
 				(pin input line
-					(at -6.35 -2.54 0)
+					(at -7.62 -2.54 0)
 					(length 2.54)
 					(name "+"
 						(effects
@@ -800,7 +807,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -6.35 90)
+					(at -1.27 -6.35 90)
 					(length 3.18)
 					(name "V-"
 						(effects
@@ -818,7 +825,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 6.35 270)
+					(at -1.27 6.35 270)
 					(length 3.18)
 					(name "V+"
 						(effects
@@ -836,9 +843,21 @@
 					)
 				)
 			)
-			(symbol "OPA2328_2_1"
+			(symbol "OPA2156xD_2_1"
+				(polyline
+					(pts
+						(xy 5.08 0) (xy -5.08 5.08) (xy -5.08 -5.08) (xy 5.08 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
 				(pin input line
-					(at -6.35 -2.54 0)
+					(at -7.62 -2.54 0)
 					(length 2.54)
 					(name "+"
 						(effects
@@ -856,7 +875,7 @@
 					)
 				)
 				(pin input line
-					(at -6.35 2.54 0)
+					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "-"
 						(effects
@@ -874,7 +893,7 @@
 					)
 				)
 				(pin output line
-					(at 8.89 0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "~"
 						(effects
@@ -1434,18 +1453,6 @@
 		)
 	)
 	(junction
-		(at 162.56 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "151779bc-c61b-4baa-82f4-aebe66cc8297")
-	)
-	(junction
-		(at 162.56 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1a524b8e-73e0-4df1-8836-85269091ce95")
-	)
-	(junction
 		(at 173.99 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1500,6 +1507,12 @@
 		(uuid "6c5f8f76-8a57-46fb-9433-842a4b225399")
 	)
 	(junction
+		(at 162.56 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9f044fdd-da22-4abb-8ae5-0600ea0d04bb")
+	)
+	(junction
 		(at 114.3 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1552,6 +1565,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ddee7dea-5aa2-4a4b-b372-0996c1351922")
+	)
+	(junction
+		(at 162.56 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de93eb1c-554b-4968-997d-99e58c7bf1a2")
 	)
 	(junction
 		(at 173.99 64.77)
@@ -2501,8 +2520,8 @@
 		)
 	)
 	(symbol
-		(lib_id "custom_symbols:OPA2328")
-		(at 162.56 110.49 0)
+		(lib_id "custom_symbols:OPA2156xD")
+		(at 163.83 110.49 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2518,7 +2537,7 @@
 				)
 			)
 		)
-		(property "Value" "OPA2328"
+		(property "Value" "OPA2156xD"
 			(at 163.83 102.87 0)
 			(effects
 				(font
@@ -2526,8 +2545,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
-			(at 162.56 110.49 0)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 166.37 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2535,8 +2554,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa328.pdf?ts=1707755141422"
-			(at 162.56 110.49 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2156.pdf"
+			(at 170.18 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2544,8 +2563,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual-channel, precision, 50-µV offset voltage, 40-MHz wide-bandwidth RRIO CMOS op amp 8-SOIC -40 to 125"
-			(at 162.56 110.49 0)
+		(property "Description" "Dual 36V, Ultra Low Noise, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOIC-8"
+			(at 163.83 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2554,7 +2573,7 @@
 			)
 		)
 		(property "Distributor" "Digikey"
-			(at 162.56 110.49 0)
+			(at 163.83 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2563,7 +2582,7 @@
 			)
 		)
 		(property "M" "Texas Instruments"
-			(at 162.56 110.49 0)
+			(at 163.83 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2572,7 +2591,7 @@
 			)
 		)
 		(property "MPN" "OPA2328DR"
-			(at 162.56 110.49 0)
+			(at 163.83 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2581,7 +2600,7 @@
 			)
 		)
 		(property "SKU" "296-OPA2328DRCT-ND"
-			(at 162.56 110.49 0)
+			(at 163.83 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3702,8 +3721,8 @@
 		)
 	)
 	(symbol
-		(lib_id "custom_symbols:OPA2328")
-		(at 162.56 64.77 0)
+		(lib_id "custom_symbols:OPA2156xD")
+		(at 163.83 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3712,32 +3731,23 @@
 		(fields_autoplaced yes)
 		(uuid "c35a101b-dc00-4c35-92c2-4b67f352a727")
 		(property "Reference" "U1"
-			(at 175.26 60.5791 0)
+			(at 175.26 58.4514 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "OPA2328"
-			(at 175.26 63.1191 0)
+		(property "Value" "OPA2156xD"
+			(at 175.26 60.9914 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-8_3.9x4.9mm_P1.27mm"
-			(at 162.56 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa328.pdf?ts=1707755141422"
-			(at 162.56 64.77 0)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 166.37 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3745,8 +3755,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual-channel, precision, 50-µV offset voltage, 40-MHz wide-bandwidth RRIO CMOS op amp 8-SOIC -40 to 125"
-			(at 162.56 64.77 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2156.pdf"
+			(at 170.18 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual 36V, Ultra Low Noise, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOIC-8"
+			(at 163.83 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3755,7 +3774,7 @@
 			)
 		)
 		(property "Distributor" "Digikey"
-			(at 162.56 64.77 0)
+			(at 163.83 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3764,7 +3783,7 @@
 			)
 		)
 		(property "M" "Texas Instruments"
-			(at 162.56 64.77 0)
+			(at 163.83 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3773,7 +3792,7 @@
 			)
 		)
 		(property "MPN" "OPA2328DR"
-			(at 162.56 64.77 0)
+			(at 163.83 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3782,7 +3801,7 @@
 			)
 		)
 		(property "SKU" "296-OPA2328DRCT-ND"
-			(at 162.56 64.77 0)
+			(at 163.83 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)

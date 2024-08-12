@@ -1,0 +1,3 @@
+[submodule "microcontroller_code/lib/MicroprocessorSCPI"]
+	path = microcontroller_code/lib/MicroprocessorSCPI
+	url = https://github.com/charlesbaynham/MicroprocessorSCPI.git

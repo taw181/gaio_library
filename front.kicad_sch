@@ -349,7 +349,7 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J3"
+			(property "Reference" "J9"
 				(at -0.635 -10.16 0)
 				(effects
 					(font
@@ -365,7 +365,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0421_2x02-1MP_P3.00mm_Horizontal"
+			(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
 				(at 1.27 6.35 0)
 				(effects
 					(font
@@ -383,43 +383,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Conn Wire to Board HDR 4 POS 3mm Solder RA Side Entry Thru-Hole Micro-Fit 3.0â„¢ Tray"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Distributor" "Digikey"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "M" "Molex"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "MPN" "43045-0422"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "SKU" "WM2679-ND"
+			(property "Description" "Generic connector, single row, 01x04, script generated"
 				(at 0 0 0)
 				(effects
 					(font
@@ -551,7 +515,7 @@
 						(type none)
 					)
 				)
-				(pin no_connect line
+				(pin power_out line
 					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_1"
@@ -605,7 +569,7 @@
 						)
 					)
 				)
-				(pin power_out line
+				(pin no_connect line
 					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_4"
@@ -1333,16 +1297,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 48.26) (xy 116.84 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d676cc2-cdf3-4886-a173-687f1ca4f75d")
-	)
-	(wire
-		(pts
 			(xy 102.87 118.11) (xy 102.87 123.19)
 		)
 		(stroke
@@ -1400,6 +1354,16 @@
 			(type default)
 		)
 		(uuid "c380e7bf-47ec-4fd1-8c24-b22cae8192cf")
+	)
+	(wire
+		(pts
+			(xy 99.06 55.88) (xy 116.84 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c84700c6-b212-4563-aeae-6ce933d499a7")
 	)
 	(wire
 		(pts
@@ -1495,7 +1459,7 @@
 	)
 	(hierarchical_label "-VCC_front"
 		(shape input)
-		(at 116.84 48.26 0)
+		(at 116.84 53.34 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1507,7 +1471,7 @@
 	)
 	(hierarchical_label "GND_front"
 		(shape input)
-		(at 116.84 53.34 0)
+		(at 116.84 55.88 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2717,7 +2681,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0421_2x02-1MP_P3.00mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
 			(at 92.71 59.69 0)
 			(effects
 				(font
