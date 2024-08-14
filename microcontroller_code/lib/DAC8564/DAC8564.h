@@ -115,7 +115,7 @@ class DAC8564 {
   }
 
   void sweepDAC(uint8_t ch, double start, double stop, double step,
-                uint8_t tDelay) {
+                uint32_t tDelay) {
     if (start < stop) {
       for (double i = start; i <= stop; i = i + step) {
         setDACChannel(ch, i);

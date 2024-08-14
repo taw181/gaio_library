@@ -1,4 +1,4 @@
-#include <ADS8684.h>
+ #include <ADS8684.h>
 #include <DAC8564.h>
 #include <SPI.h>
 
@@ -277,6 +277,8 @@ void calibrate(const ParameterLookup& params) {
 
   float biggest = adc.range_low;
   float smallest = adc.range_high;
+  float last_voltage = adc.muToVolts(adc.MAX_BITS);
+  float min_diff;
 
   dac.sweepDAC(0, settings.v_min, settings.v_max, v_step, 100);
 
@@ -285,10 +287,13 @@ void calibrate(const ParameterLookup& params) {
     v_read = adc.readADC();
     biggest = (v_read > biggest) ? v_read : biggest;
     smallest = (v_read < smallest) ? v_read : smallest;
+    min_diff = (v_read - last_voltage)/2;
+    settings.min_diff =  (min_diff > settings.min_diff) ? min_diff : settings.min_diff;
+    last_voltage = v_read;
     delayMicroseconds(100);
   }
-  settings.min_diff = (biggest - smallest) / 2.0;
-  settings.v_low_threshold = smallest + settings.min_diff * 0.1;
+  // settings.min_diff = (biggest - smallest) / 5.0;
+  settings.v_low_threshold = smallest + settings.min_diff * 0.3;
   Serial.print("biggest: ");
   Serial.println(biggest);
   Serial.print("smallest: ");
@@ -325,12 +330,22 @@ void sweep(const ParameterLookup& params) {
   double v_min = atof(params[2]);
   double v_max = atof(params[3]);
   double v_step = atof(params[4]);
-  int delay = atoi(params[5]);
+  uint32_t freq = atoi(params[5]);
+  uint32_t n_steps = uint32_t((v_max - v_min)/v_step);
+  int32_t delay_0 =  int32_t(1000000/(freq*n_steps*2)) - 91 ;
+  uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  bool sweeping = true;
 
-  for (uint16_t i = 0; i < 500; i++) {
+while (sweeping) {
     dac.sweepDAC(dac_ch, v_min, v_max, v_step, delay);
     dac.sweepDAC(dac_ch, v_max, v_min, v_step, delay);
-  }
+      if (readSerial() ==
+        1) {  // user can stop the sweeping by sending a 1. only checks every 10 ramps
+      sweeping = false;
+      dac.setDACChannel(dac_ch, 0.0);
+      return;
+    }
+}
 }
 
 void printSettings(const ParameterLookup& params) {
