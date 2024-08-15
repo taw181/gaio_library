@@ -36,6 +36,9 @@ class DAC8564 {
 
   void init() {
     // initialises the DAC for SPI communication
+    pinMode(cs, OUTPUT);
+    pinMode(ldac, OUTPUT);
+    pinMode(enable, OUTPUT);
     digitalWrite(ldac, LOW);
     digitalWrite(enable, LOW);
     delayMicroseconds(100);
@@ -129,11 +132,9 @@ class DAC8564 {
     }
   }
 
-  void sweepDACMu(uint8_t ch, uint16_t start, uint16_t stop, uint16_t step,
-                  int tDelay) {
-    for (uint16_t i = start; i >= stop; i = i - step) {
-      setDACChannel(ch, i);
-      delayMicroseconds(tDelay);
+  void resetOutputs() {
+    for (uint8_t i = 0; i <= 3; i++) {
+      setDACChannel(i, 0.0);
     }
   }
 

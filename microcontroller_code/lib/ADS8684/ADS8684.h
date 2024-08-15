@@ -20,6 +20,8 @@ class ADS8684 {
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
   void init() {
+    pinMode(cs, OUTPUT);  // need to set our CS pins to output
+    pinMode(rst, OUTPUT);
     digitalWrite(rst, HIGH);
     delay(1);
     digitalWrite(rst, LOW);
