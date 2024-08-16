@@ -1,6 +1,3 @@
-#include <ADS8684.h>
-#include <DAC8564.h>
-#include <SPI.h>
 #include <relocker.h>
 
 #include "CommandHandler.h"
@@ -140,7 +137,7 @@ void setDAC(const ParameterLookup& params) {
 }
 
 void sweep(const ParameterLookup& params) {
-  uint8_t dac_ch = atoi(params[1]);
+  uint8_t ch = atoi(params[1]);
   double v_min = atof(params[2]);
   double v_max = atof(params[3]);
   double v_step = atof(params[4]);
@@ -151,12 +148,12 @@ void sweep(const ParameterLookup& params) {
   bool sweeping = true;
 
   while (sweeping) {
-    dac.sweepDAC(dac_ch, v_min, v_max, v_step, delay);
-    dac.sweepDAC(dac_ch, v_max, v_min, v_step, delay);
+    dac.sweepDAC(ch, v_min, v_max, v_step, delay);
+    dac.sweepDAC(ch, v_max, v_min, v_step, delay);
     if (readSerial() == 1) {  // user can stop the sweeping by sending a 1. only
                               // checks every 10 ramps
       sweeping = false;
-      dac.setDACChannel(dac_ch, 0.0);
+      dac.setDACChannel(ch, 0.0);
       return;
     }
   }
@@ -178,4 +175,14 @@ void printSettings(const ParameterLookup& params) {
   Serial.println(r.settings.v_low_threshold);
   Serial.print("v_lock: ");
   Serial.println(r.settings.v_lock);
+}
+
+void calibrate(const ParameterLookup& params) {
+  relocker r = relockers[atoi(params[1])];
+  r.calibrate();
+}
+
+void relock(const ParameterLookup& params) {
+  relocker r = relockers[atoi(params[1])];
+  r.relock();
 }

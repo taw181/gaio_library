@@ -28,7 +28,7 @@ class relocker {
   void init() {};
 
   // defaults //
-  LockSettings settings = {0.8, -0.8, 100, 0.5, 0.05, 1.1};
+  LockSettings settings = {0.8, -0.8, 100, 0.5, 0.05, 1.1, 0.0, false};
 
   inline double getSetV(uint16_t i, double v_max, double v_step) {
     return v_max - (i * v_step);
@@ -135,13 +135,11 @@ class relocker {
     }
   };
 
-  void calibrate(const ParameterLookup& params) {
-    // do a scan without reclocking to find lowest and highest values to get
-    // sensible thresholds
-    uint8_t dac_ch = atoi(params[1]);
+  void calibrate() {
+    // do a scan without reclocking to set sensible thresholds
     float v_read;
     uint8_t n_steps = 20;
-    adc.setADCChannel(atoi(params[2]));
+    adc.setADCChannel(adc_ch);
     double v_step =
         (settings.v_max - settings.v_min) / double(n_steps);  // voltage step
 
@@ -150,7 +148,7 @@ class relocker {
     float last_voltage = adc.muToVolts(adc.MAX_BITS);
     float min_diff;
 
-    dac.sweepDAC(0, settings.v_min, settings.v_max, v_step, 100);
+    dac.sweepDAC(dac_ch, settings.v_min, settings.v_max, v_step, 100);
 
     for (uint16_t i = 0; i < n_steps; i++) {
       dac.setDACChannel(dac_ch, getSetV(i, settings.v_max, v_step));
@@ -163,6 +161,7 @@ class relocker {
       last_voltage = v_read;
       delayMicroseconds(100);
     }
+    dac.setDACChannel(dac_ch, settings.v_lock);
     // settings.min_diff = (biggest - smallest) / 5.0;
     settings.v_low_threshold = smallest + settings.min_diff * 0.3;
     Serial.print("biggest: ");
@@ -226,13 +225,12 @@ class relocker {
   //     Serial.print("v_lock: ");
   //     Serial.println(settings.v_lock);
   //   }
-};
-
-int readSerial() {
-  // Serial.print("checking for state... ");
-  if (Serial.available() > 0) {
-    return Serial.parseInt();
-  } else {
-    return 0;
+  int readSerial() {
+    // Serial.print("checking for state... ");
+    if (Serial.available() > 0) {
+      return Serial.parseInt();
+    } else {
+      return 0;
+    }
   }
-}
+};
