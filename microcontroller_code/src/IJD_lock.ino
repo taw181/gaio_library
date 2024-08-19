@@ -24,6 +24,7 @@ CommandHandler<8> h;
 commandFunction relock;
 commandFunction calibrate;
 commandFunction setDAC;
+commandFunction readADC;
 commandFunction reset;
 commandFunction sweep;
 commandFunction setScanSettings;
@@ -41,8 +42,9 @@ void setup() {
 
   h.registerCommand(COMMANDHANDLER_HASH("relock"), 1,
                     relock);  // ch
-  h.registerCommand(COMMANDHANDLER_HASH("cal"), 1,
-                    calibrate);                              // ch
+  h.registerCommand(COMMANDHANDLER_HASH("cal"), 1, calibrate);
+  h.registerCommand(COMMANDHANDLER_HASH("read"), 1,
+                    readADC);                                // ch
   h.registerCommand(COMMANDHANDLER_HASH("set"), 2, setDAC);  // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("reset"), 0, reset);
   h.registerCommand(COMMANDHANDLER_HASH("sweep"), 5,
@@ -136,24 +138,61 @@ void setDAC(const ParameterLookup& params) {
   dac.setDACChannel(atoi(params[1]), atof(params[2]));
 }
 
+// void sweep(const ParameterLookup& params) {
+//   uint8_t ch = atoi(params[1]);
+//   float v_min = atof(params[2]);
+//   float v_max = atof(params[3]);
+//   float v_step = atof(params[4]);
+//   uint32_t freq = atoi(params[5]);
+//   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
+//   int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - 91;
+//   uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
+//   bool sweeping = true;
+
+//   while (sweeping) {
+//     dac.sweepDAC(ch, v_min, v_max, v_step, delay);
+//     dac.sweepDAC(ch, v_max, v_min, v_step, delay);
+//     if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
+//     only
+//                               // checks every 10 ramps
+//       sweeping = false;
+//       dac.setDACChannel(ch, 0.0);
+//       return;
+//     }
+//   }
+// }
+
 void sweep(const ParameterLookup& params) {
-  uint8_t ch = atoi(params[1]);
-  double v_min = atof(params[2]);
-  double v_max = atof(params[3]);
-  double v_step = atof(params[4]);
+  uint8_t dac_ch = atoi(params[1]);
+  float v_min = atof(params[2]);
+  float v_max = atof(params[3]);
+  float v_step = atof(params[4]);
   uint32_t freq = atoi(params[5]);
   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-  int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - 91;
+  int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2));
   uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  uint16_t voltages_mu[n_steps];
+  uint16_t v_min_mu = dac.voltsToMu(v_min);
+  uint16_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
+  for (uint32_t i = 0; i < n_steps; i++) {
+    voltages_mu[i] = dac.voltsToMu(v_min + v_step * i);
+  }
   bool sweeping = true;
 
   while (sweeping) {
-    dac.sweepDAC(ch, v_min, v_max, v_step, delay);
-    dac.sweepDAC(ch, v_max, v_min, v_step, delay);
-    if (readSerial() == 1) {  // user can stop the sweeping by sending a 1. only
-                              // checks every 10 ramps
+    for (uint32_t i = 0; i < n_steps; i++) {
+      dac.setDACChannelMu(dac_ch, voltages_mu[i]);
+      delayMicroseconds(delay);
+    };
+    for (uint32_t i = 1; i <= n_steps; i++) {
+      dac.setDACChannelMu(dac_ch, voltages_mu[n_steps - i]);
+      delayMicroseconds(delay);
+    };
+
+    if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
+                              // only checks every 10 ramps
       sweeping = false;
-      dac.setDACChannel(ch, 0.0);
+      dac.setDACChannel(dac_ch, 0.0);
       return;
     }
   }
@@ -161,25 +200,17 @@ void sweep(const ParameterLookup& params) {
 
 void printSettings(const ParameterLookup& params) {
   relocker r = relockers[atoi(params[1])];
-  Serial.print("v_max: ");
-  Serial.println(r.settings.v_max);
-  Serial.print("v_min: ");
-  Serial.println(r.settings.v_min);
-  Serial.print("n_steps: ");
-  Serial.println(r.settings.n_steps);
-  Serial.print("window_frac: ");
-  Serial.println(r.settings.window_frac);
-  Serial.print("min_diff: ");
-  Serial.println(r.settings.min_diff);
-  Serial.print("v_low_threshold: ");
-  Serial.println(r.settings.v_low_threshold);
-  Serial.print("v_lock: ");
-  Serial.println(r.settings.v_lock);
+  r.printSettings();
 }
 
 void calibrate(const ParameterLookup& params) {
   relocker r = relockers[atoi(params[1])];
   r.calibrate();
+}
+
+void readADC(const ParameterLookup& params) {
+  adc.setADCChannel(atoi(params[1]));
+  adc.readAndPrint(atoi(params[1]));
 }
 
 void relock(const ParameterLookup& params) {

@@ -5,13 +5,13 @@
 #include "CommandHandler.h"
 
 struct LockSettings {
-  double v_max;  // max voltage to apply
-  double v_min;
+  float v_max;  // max voltage to apply
+  float v_min;
   uint16_t n_steps;  // number of steps in scan
-  double window_frac;
-  double min_diff;
-  double v_low_threshold;
-  double v_lock;
+  float window_frac;
+  float min_diff;
+  float v_low_threshold;
+  float v_lock;
   bool auto_relock;
 };
 
@@ -30,7 +30,7 @@ class relocker {
   // defaults //
   LockSettings settings = {0.8, -0.8, 100, 0.5, 0.05, 1.1, 0.0, false};
 
-  inline double getSetV(uint16_t i, double v_max, double v_step) {
+  inline float getSetV(uint16_t i, float v_max, float v_step) {
     return v_max - (i * v_step);
   };
 
@@ -48,18 +48,22 @@ class relocker {
   }
 
   void relock() {
-    double v_step = (settings.v_max - settings.v_min) /
-                    double(settings.n_steps);  // voltage step
+    float v_step = (settings.v_max - settings.v_min) /
+                   float(settings.n_steps);  // voltage step
     uint16_t ind_biggest_diff = settings.n_steps;
     float v_read;
-    double diff;
+    float diff;
     float read_voltages[settings.n_steps] = {};
+    uint16_t set_voltages_mu[settings.n_steps];
+    for (uint32_t i = 0; i < settings.n_steps; i++) {
+      set_voltages_mu[i] = getSetV(i, settings.v_max, v_step);
+    }
 
     bool relocking = true;
 
     while (relocking) {
       // reset everything at the start of the loop
-      double biggest_diff = settings.min_diff;
+      float biggest_diff = settings.min_diff;
       bool found_rise = false;
       uint16_t rise_index = 0;
       float v_low = adc.muToVolts(adc.MAX_BITS);
@@ -67,14 +71,20 @@ class relocker {
       adc.setADCChannel(adc_ch);
 
       // sweep max to min then back up again to deal with the hysteresis
-      dac.sweepDAC(dac_ch, settings.v_max, settings.v_min, v_step, 0);
-      dac.sweepDAC(dac_ch, settings.v_min, settings.v_max, v_step, 0);
-
-      // step the voltage and record adc value. we also look for the large step
-      // in read voltage inside this loop
       for (uint16_t i = 0; i < settings.n_steps; i++) {
-        dac.setDACChannel(dac_ch, getSetV(i, settings.v_max,
-                                          v_step));  // start high and go down
+        dac.setDACChannelMu(dac_ch, set_voltages_mu[i]);
+      }  // start high and go down
+      for (uint16_t i = 1; i <= settings.n_steps; i++) {
+        dac.setDACChannelMu(dac_ch, set_voltages_mu[settings.n_steps - i]);
+      };
+
+      // step the voltage and record adc value. we also look for the large
+      // step in read voltage inside this loop
+      for (uint16_t i = 0; i < settings.n_steps; i++) {
+        dac.setDACChannelMu(dac_ch,
+                            set_voltages_mu[i]);  // start high and go down
+        delayMicroseconds(
+            2);  // brief delay to make sure the controller/diode can keep up
         v_read = adc.readADC();
         read_voltages[i] = v_read;
         v_low = (v_read < v_low)
@@ -82,30 +92,29 @@ class relocker {
                     : v_low;  // keep track of the lowest value recorded
 
         if ((v_read >
-             settings.v_low_threshold) &&  // only bother checking for the step
-                                           // if above a threshold
+             settings.v_low_threshold) &&  // only bother checking for the
+                                           // step if above a threshold
             (i > 0))                       // don't look on the first step
         {
           diff = v_read -
                  read_voltages[i - 1];  // compare each value with previous
           if (diff > biggest_diff) {
-            biggest_diff = diff;       // keep track of the largest voltage
-                                       // difference seen between steps
-            ind_biggest_diff = i - 1;  // whether we say the jump happens on the
-                                       // high side or low side isn't important,
-                                       // low side used here
+            biggest_diff = diff;  // keep track of the largest voltage
+                                  // difference seen between steps
+            ind_biggest_diff =
+                i - 1;  // whether we say the jump happens on the high side or
+                        // low side isn't important, low side used here
           }
         }
-        delayMicroseconds(100);
       }
 
-      for (uint16_t i = ind_biggest_diff - 5; i > 0;
-           i--)  // find the slow rise window edge. don't need to look near the
-                 // sharp rise
+      for (uint16_t i = ind_biggest_diff - 1; i > 0;
+           i--)  // find the slow rise window edge. don't need to look near
+                 // the sharp rise
       {
         if (read_voltages[i] >
-            v_low + 0.2 * biggest_diff)  // look for where the voltage gets X%
-                                         // of the way to the max value
+            v_low + 0.2 * biggest_diff)  // look for where the voltage gets
+                                         // X% of the way to the max value
 
         {
           found_rise = true;
@@ -117,10 +126,11 @@ class relocker {
         settings.v_lock = getSetV(
             rise_index + (ind_biggest_diff - rise_index) * settings.window_frac,
             settings.v_max,
-            v_step);  // calculate the set voltage from the indeces of the sharp
-                      // and slow voltage rises
-        dac.sweepDAC(dac_ch, settings.v_min, settings.v_max, v_step,
-                     0);  // sweep up and down for hystersis
+            v_step);  // calculate the set voltage from the indeces
+                      // of the sharp and slow voltage rises
+        for (uint16_t i = 1; i <= settings.n_steps; i++) {
+          dac.setDACChannelMu(dac_ch, set_voltages_mu[settings.n_steps - i]);
+        };
         dac.sweepDAC(dac_ch, settings.v_max, settings.v_lock, v_step, 0);
         if (adc.readADC() < settings.v_low_threshold) {  // after setting, check
                                                          // the injection worked
@@ -138,10 +148,9 @@ class relocker {
   void calibrate() {
     // do a scan without reclocking to set sensible thresholds
     float v_read;
-    uint8_t n_steps = 20;
     adc.setADCChannel(adc_ch);
-    double v_step =
-        (settings.v_max - settings.v_min) / double(n_steps);  // voltage step
+    float v_step = (settings.v_max - settings.v_min) /
+                   float(settings.n_steps);  // voltage step
 
     float biggest = adc.range_low;
     float smallest = adc.range_high;
@@ -150,7 +159,7 @@ class relocker {
 
     dac.sweepDAC(dac_ch, settings.v_min, settings.v_max, v_step, 100);
 
-    for (uint16_t i = 0; i < n_steps; i++) {
+    for (uint16_t i = 0; i < settings.n_steps; i++) {
       dac.setDACChannel(dac_ch, getSetV(i, settings.v_max, v_step));
       v_read = adc.readADC();
       biggest = (v_read > biggest) ? v_read : biggest;
@@ -174,29 +183,6 @@ class relocker {
     Serial.println(settings.v_low_threshold);
   }
 
-  void sweep(const ParameterLookup& params) {
-    uint8_t dac_ch = atoi(params[1]);
-    double v_min = atof(params[2]);
-    double v_max = atof(params[3]);
-    double v_step = atof(params[4]);
-    uint32_t freq = atoi(params[5]);
-    uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-    int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - 91;
-    uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
-    bool sweeping = true;
-
-    while (sweeping) {
-      dac.sweepDAC(dac_ch, v_min, v_max, v_step, delay);
-      dac.sweepDAC(dac_ch, v_max, v_min, v_step, delay);
-      if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
-                                // only checks every 10 ramps
-        sweeping = false;
-        dac.setDACChannel(dac_ch, 0.0);
-        return;
-      }
-    }
-  }
-
   //     void setScanSettings(const ParameterLookup& params) {
   //     settings.v_max = atof(params[1]);
   //     settings.v_min = atof(params[2]);
@@ -209,22 +195,22 @@ class relocker {
   //     settings.v_low_threshold = atof(params[3]);
   //   }
 
-  //   void printSettings() {
-  //     Serial.print("v_max: ");
-  //     Serial.println(settings.v_max);
-  //     Serial.print("v_min: ");
-  //     Serial.println(settings.v_min);
-  //     Serial.print("n_steps: ");
-  //     Serial.println(settings.n_steps);
-  //     Serial.print("window_frac: ");
-  //     Serial.println(settings.window_frac);
-  //     Serial.print("min_diff: ");
-  //     Serial.println(settings.min_diff);
-  //     Serial.print("v_low_threshold: ");
-  //     Serial.println(settings.v_low_threshold);
-  //     Serial.print("v_lock: ");
-  //     Serial.println(settings.v_lock);
-  //   }
+  void printSettings() {
+    Serial.print("v_max: ");
+    Serial.println(settings.v_max);
+    Serial.print("v_min: ");
+    Serial.println(settings.v_min);
+    Serial.print("n_steps: ");
+    Serial.println(settings.n_steps);
+    Serial.print("window_frac: ");
+    Serial.println(settings.window_frac);
+    Serial.print("min_diff: ");
+    Serial.println(settings.min_diff);
+    Serial.print("v_low_threshold: ");
+    Serial.println(settings.v_low_threshold);
+    Serial.print("v_lock: ");
+    Serial.println(settings.v_lock);
+  }
   int readSerial() {
     // Serial.print("checking for state... ");
     if (Serial.available() > 0) {
