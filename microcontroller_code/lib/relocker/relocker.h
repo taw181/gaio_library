@@ -51,9 +51,9 @@ class relocker {
     float v_step = (settings.v_max - settings.v_min) /
                    float(settings.n_steps);  // voltage step
     uint16_t ind_biggest_diff = settings.n_steps;
-    float v_read;
-    float diff;
-    float read_voltages[settings.n_steps] = {};
+    int16_t v_read;
+    int16_t diff;
+    int16_t read_voltages[settings.n_steps] = {};
     uint16_t set_voltages_mu[settings.n_steps];
     for (uint32_t i = 0; i < settings.n_steps; i++) {
       set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
@@ -64,10 +64,10 @@ class relocker {
 
     while (relocking) {
       // reset everything at the start of the loop
-      float biggest_diff = settings.min_diff;
+      int16_t biggest_diff = adc.voltsToMu(settings.min_diff);
       bool found_rise = false;
       uint16_t rise_index = 0;
-      float v_low = adc.muToVolts(adc.MAX_BITS);
+      int16_t v_low = adc.MAX_BITS;
 
       adc.setADCChannel(adc_ch);
 
@@ -86,7 +86,7 @@ class relocker {
                             set_voltages_mu[i]);  // start high and go down
         delayMicroseconds(
             2);  // brief delay to make sure the controller/diode can keep up
-        v_read = adc.readADC();
+        v_read = adc.readADCMu();
         read_voltages[i] = v_read;
         v_low = (v_read < v_low)
                     ? v_read
@@ -102,20 +102,18 @@ class relocker {
           if (diff > biggest_diff) {
             biggest_diff = diff;  // keep track of the largest voltage
                                   // difference seen between steps
-            ind_biggest_diff =
-                i - 1;  // whether we say the jump happens on the high side or
-                        // low side isn't important, low side used here
+            ind_biggest_diff = i - 1;
           }
         }
       }
 
-      for (uint16_t i = ind_biggest_diff - 1; i > 0;
+      for (uint16_t i = ind_biggest_diff - 5; i > 0;
            i--)  // find the slow rise window edge. don't need to look near
                  // the sharp rise
       {
         if (read_voltages[i] >
             v_low + 0.2 * biggest_diff)  // look for where the voltage gets
-                                         // X% of the way to the max value
+                                         // 20% of the way to the max value
 
         {
           found_rise = true;
@@ -129,7 +127,7 @@ class relocker {
         //     settings.window_frac, settings.v_max, v_step);  // calculate the
         //     set voltage from the indeces
         //               // of the sharp and slow voltage rises
-        uint32_t i_lock =
+        uint16_t i_lock =
             rise_index + (ind_biggest_diff - rise_index) * settings.window_frac;
         for (uint16_t i = 1; i <= settings.n_steps; i++) {
           dac.setDACChannelMu(dac_ch, set_voltages_mu[settings.n_steps - i]);
