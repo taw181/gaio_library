@@ -56,7 +56,8 @@ class relocker {
     float read_voltages[settings.n_steps] = {};
     uint16_t set_voltages_mu[settings.n_steps];
     for (uint32_t i = 0; i < settings.n_steps; i++) {
-      set_voltages_mu[i] = getSetV(i, settings.v_max, v_step);
+      set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
+      Serial.println(set_voltages_mu[i]);
     }
 
     bool relocking = true;
@@ -71,16 +72,16 @@ class relocker {
       adc.setADCChannel(adc_ch);
 
       // sweep max to min then back up again to deal with the hysteresis
-      for (uint16_t i = 0; i < settings.n_steps; i++) {
+      for (uint32_t i = 0; i < settings.n_steps; i++) {
         dac.setDACChannelMu(dac_ch, set_voltages_mu[i]);
       }  // start high and go down
-      for (uint16_t i = 1; i <= settings.n_steps; i++) {
+      for (uint32_t i = 1; i <= settings.n_steps; i++) {
         dac.setDACChannelMu(dac_ch, set_voltages_mu[settings.n_steps - i]);
       };
 
       // step the voltage and record adc value. we also look for the large
       // step in read voltage inside this loop
-      for (uint16_t i = 0; i < settings.n_steps; i++) {
+      for (uint32_t i = 0; i < settings.n_steps; i++) {
         dac.setDACChannelMu(dac_ch,
                             set_voltages_mu[i]);  // start high and go down
         delayMicroseconds(
@@ -123,23 +124,29 @@ class relocker {
         }
       }
       if (found_rise) {
-        settings.v_lock = getSetV(
-            rise_index + (ind_biggest_diff - rise_index) * settings.window_frac,
-            settings.v_max,
-            v_step);  // calculate the set voltage from the indeces
-                      // of the sharp and slow voltage rises
+        // settings.v_lock = getSetV(
+        //     rise_index + (ind_biggest_diff - rise_index) *
+        //     settings.window_frac, settings.v_max, v_step);  // calculate the
+        //     set voltage from the indeces
+        //               // of the sharp and slow voltage rises
+        uint32_t i_lock =
+            rise_index + (ind_biggest_diff - rise_index) * settings.window_frac;
         for (uint16_t i = 1; i <= settings.n_steps; i++) {
           dac.setDACChannelMu(dac_ch, set_voltages_mu[settings.n_steps - i]);
         };
-        dac.sweepDAC(dac_ch, settings.v_max, settings.v_lock, v_step, 0);
+        for (uint16_t i = 0; i <= i_lock; i++) {
+          dac.setDACChannelMu(dac_ch, set_voltages_mu[i]);
+        };
+        // dac.sweepDAC(dac_ch, settings.v_max, settings.v_lock, v_step, 0);
         if (adc.readADC() < settings.v_low_threshold) {  // after setting, check
                                                          // the injection worked
           relocking = false;
         }
       }
 
-      if (readSerial() ==
-          1) {  // user can turn off the autolock by sending a 1 via serial
+      if (readSerial() == 1) {
+        dac.setDACChannel(dac_ch, 0);  // user can turn off the autolock by
+                                       // sending a 1 via serial
         return;
       }
     }
