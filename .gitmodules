@@ -1,6 +1,3 @@
-[submodule "microcontroller_code/lib/MicroprocessorSCPI"]
-	path = microcontroller_code/lib/MicroprocessorSCPI
-	url = https://github.com/charlesbaynham/MicroprocessorSCPI.git
 [submodule "microcontroller_code/lib/OSFS"]
 	path = microcontroller_code/lib/OSFS
 	url = https://github.com/charlesbaynham/OSFS.git
