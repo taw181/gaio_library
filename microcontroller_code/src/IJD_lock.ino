@@ -320,6 +320,7 @@ void setUSBID(const ParameterLookup &params)
   usb_id.pid = atoi(params[2]);
   strncpy(usb_id.ser, params[3], 8);
   OSFS::newFile("USBID", usb_id, true);
+  ;
 }
 
 void getUSBID(const ParameterLookup &params)
