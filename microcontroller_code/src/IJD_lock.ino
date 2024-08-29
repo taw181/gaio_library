@@ -1,6 +1,9 @@
-#include <relocker.h>
+#include "Arduino.h"
+#include "relocker.h"
 
 #include "CommandHandler.h"
+
+using namespace std;
 
 const uint8_t CS_ADC = 2; // chip select / sync pin out channel for ADC
 const uint8_t ADC_RST = 7;
@@ -13,49 +16,62 @@ const SPISettings SPI_SETTINGS(
     50000000, MSBFIRST,
     SPI_MODE2); // settings to pass to SPI.beginTransaction
 
+struct GlobalSettings
+{
+  bool relockers_enabled[4];
+  float watcher_ch;
+};
+
+GlobalSettings settings;
+
+const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
+
+const char *SETTINGS_FILE = "global settings";
+
 ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
 DAC8564 dac(CS_DAC, DAC_ENABLE, LDAC, false, adc.VINTREF, SPI_SETTINGS);
 
-relocker relockers[4] = {relocker(0, 0, dac, adc), relocker(1, 1, dac, adc),
-                         relocker(2, 2, dac, adc), relocker(3, 3, dac, adc)};
+Relocker relockers[4] = {Relocker(0, 0, dac, adc), Relocker(1, 1, dac, adc),
+                         Relocker(2, 2, dac, adc), Relocker(3, 3, dac, adc)};
 
-CommandHandler<9> h;
+Watcher watcher = Watcher(4, adc);
+
+OSFS::result r;
+
+CommandHandler<12>
+    h;
 
 commandFunction relock;
 commandFunction calibrate;
 commandFunction setDAC;
 commandFunction readADC;
-commandFunction reset;
+commandFunction resetOutputs;
 commandFunction sweep;
 commandFunction setScanSettings;
 commandFunction setLockSettings;
 commandFunction printSettings;
+commandFunction reset;
+commandFunction setGlobalSettings;
+commandFunction printGlobalSettings;
 
 void setup()
 {
   Serial.begin(57600);
   setupChips();
+  register_commands();
 
-  // adc.setChannelRange(1, 0);
-  adc.setADCChannel(1);
-
-  resetOutputs();
-
-  h.registerCommand(COMMANDHANDLER_HASH("relock"), 1,
-                    relock); // ch
-  h.registerCommand(COMMANDHANDLER_HASH("cal"), 1, calibrate);
-  h.registerCommand(COMMANDHANDLER_HASH("read"), 1,
-                    readADC);                               // ch
-  h.registerCommand(COMMANDHANDLER_HASH("set"), 2, setDAC); // dac_ch, v
-  h.registerCommand(COMMANDHANDLER_HASH("reset"), 0, reset);
-  h.registerCommand(COMMANDHANDLER_HASH("sweep"), 5,
-                    sweep); // ch, min, max, step, delay
-  h.registerCommand(COMMANDHANDLER_HASH("setscan"), 4,
-                    setScanSettings); // ch, max, min, steps
-  h.registerCommand(
-      COMMANDHANDLER_HASH("setlock"), 4,
-      setLockSettings);                                              // ch, window_frac, min_diff, v_low_threshold
-  h.registerCommand(COMMANDHANDLER_HASH("print"), 1, printSettings); // ch
+  r = OSFS::getFile(SETTINGS_FILE, settings);
+  if (r == NOTFOUND)
+  {
+    settings = DEFAULT_SETTINGS;
+    OSFS::newFile(SETTINGS_FILE, settings, true);
+  }
+  if (r != NOERR)
+  {
+    Serial.print("getting global settings error: ");
+    Serial.println(int(r));
+  }
+  watcher.adc_ch = settings.watcher_ch;
 };
 
 void loop()
@@ -90,8 +106,7 @@ void loop()
 
   for (uint8_t i = 0; i < 4; i++)
   {
-    relocker r = relockers[i];
-    r.run();
+    relockers[i].run();
   }
 
   // Check for serial input
@@ -99,6 +114,23 @@ void loop()
   {
     // Queue input for processing
     h.addCommandChar(Serial.read());
+  }
+
+  if (settings.watcher_ch < 4 && watcher.check())
+  {
+    Serial.println("watcher saw a high voltage!");
+    Serial.println("watcher ch: ");
+    Serial.println(settings.watcher_ch);
+    Serial.println(adc.readADC());
+    for (uint8_t i = 0; i < 4; i++)
+    {
+      if (settings.relockers_enabled[i])
+      {
+        relockers[i].relock();
+        delayMicroseconds(1);
+        relockers[i].relock();
+      }
+    }
   }
 }
 
@@ -109,15 +141,17 @@ void setupChips()
   digitalWrite(CS_DAC, HIGH);
 
   dac.init();
-  resetOutputs();
+  dac.resetOutputs();
   adc.init();
 }
 
-void resetOutputs() { dac.resetOutputs(); }
+void resetOutputs(const ParameterLookup &params) { dac.resetOutputs(); }
+
+void (*resetFunc)(void) = 0; // create a standard reset function
+void reset(const ParameterLookup &params) { resetFunc(); }
 
 int readSerial()
 {
-  // Serial.print("checking for state... ");
   if (Serial.available() > 0)
   {
     return Serial.parseInt();
@@ -128,20 +162,31 @@ int readSerial()
   }
 }
 
-void reset(const ParameterLookup &params) { resetOutputs(); }
-
 void setScanSettings(const ParameterLookup &params)
 {
-  relockers[atoi(params[1])].settings.v_max = atof(params[2]);
-  relockers[atoi(params[1])].settings.v_min = atof(params[3]);
-  relockers[atoi(params[1])].settings.n_steps = atoi(params[4]);
+  Relocker &r = relockers[atoi(params[1])];
+  r.settings.v_max = atof(params[2]);
+  r.settings.v_min = atof(params[3]);
+  r.settings.n_steps = atoi(params[4]);
+
+  r.updateSettings();
 }
 
 void setLockSettings(const ParameterLookup &params)
 {
-  relockers[atoi(params[1])].settings.window_frac = atof(params[2]);
-  relockers[atoi(params[1])].settings.min_diff = atof(params[3]);
-  relockers[atoi(params[1])].settings.v_low_threshold = atof(params[4]);
+  Relocker &r = relockers[atoi(params[1])];
+  r.settings.window_frac = atof(params[2]);
+  r.settings.min_diff = atof(params[3]);
+  r.settings.v_low_threshold = atof(params[4]);
+  r.settings.v_rise_threshold = atof(params[5]);
+  r.settings.wait_time = atoi(params[6]);
+
+  r.updateSettings();
+}
+
+void clearSettings(const ParameterLookup &params)
+{
+  relockers[atoi(params[1])].clearSettings();
 }
 
 void setDAC(const ParameterLookup &params)
@@ -149,30 +194,6 @@ void setDAC(const ParameterLookup &params)
   // set dac channel (param 1) to voltage (param 2)
   dac.setDACChannel(atoi(params[1]), atof(params[2]));
 }
-
-// void sweep(const ParameterLookup& params) {
-//   uint8_t ch = atoi(params[1]);
-//   float v_min = atof(params[2]);
-//   float v_max = atof(params[3]);
-//   float v_step = atof(params[4]);
-//   uint32_t freq = atoi(params[5]);
-//   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-//   int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - 91;
-//   uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
-//   bool sweeping = true;
-
-//   while (sweeping) {
-//     dac.sweepDAC(ch, v_min, v_max, v_step, delay);
-//     dac.sweepDAC(ch, v_max, v_min, v_step, delay);
-//     if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
-//     only
-//                               // checks every 10 ramps
-//       sweeping = false;
-//       dac.setDACChannel(ch, 0.0);
-//       return;
-//     }
-//   }
-// }
 
 void sweep(const ParameterLookup &params)
 {
@@ -192,9 +213,10 @@ void sweep(const ParameterLookup &params)
     voltages_mu[i] = dac.voltsToMu(v_min + v_step * i);
   }
   bool sweeping = true;
-
+  int j = 0;
   while (sweeping)
   {
+
     for (uint32_t i = 0; i < n_steps; i++)
     {
       dac.setDACChannelMu(dac_ch, voltages_mu[i]);
@@ -205,27 +227,52 @@ void sweep(const ParameterLookup &params)
       dac.setDACChannelMu(dac_ch, voltages_mu[n_steps - i]);
       delayMicroseconds(delay);
     };
-
-    if (readSerial() == 1)
-    { // user can stop the sweeping by sending a 1.
-      // only checks every 10 ramps
-      sweeping = false;
-      dac.setDACChannel(dac_ch, 0.0);
-      return;
+    j++;
+    if (j == 10)
+    {
+      j = 0;
+      if (readSerial() == 1)
+      { // user can stop the sweeping by sending a 1.
+        // only checks every 10 ramps
+        sweeping = false;
+        dac.setDACChannel(dac_ch, 0.0);
+        return;
+      }
     }
   }
+}
+
+void setGlobalSettings(const ParameterLookup &params)
+{
+  settings.relockers_enabled[0] = atoi(params[1]);
+  settings.relockers_enabled[1] = atoi(params[2]);
+  settings.relockers_enabled[2] = atoi(params[3]);
+  settings.relockers_enabled[3] = atoi(params[4]);
+  settings.watcher_ch = atoi(params[5]);
+  watcher.adc_ch = settings.watcher_ch;
+  OSFS::newFile(SETTINGS_FILE, settings, true);
+}
+
+void printGlobalSettings(const ParameterLookup &params)
+{
+  Serial.print("relockers enabled: ");
+  for (int i = 0; i < 4; i++)
+  {
+    Serial.print(settings.relockers_enabled[i]);
+    Serial.println(" ");
+  }
+  Serial.print("watcher ch: ");
+  Serial.println(settings.watcher_ch);
 }
 
 void printSettings(const ParameterLookup &params)
 {
   relockers[atoi(params[1])].printSettings();
-  // r.printSettings();
 }
 
 void calibrate(const ParameterLookup &params)
 {
   relockers[atoi(params[1])].calibrate();
-  // r.calibrate();
 }
 
 void readADC(const ParameterLookup &params)
@@ -237,5 +284,26 @@ void readADC(const ParameterLookup &params)
 void relock(const ParameterLookup &params)
 {
   relockers[atoi(params[1])].relock();
-  // r.relock();
+}
+
+void register_commands()
+{
+  h.registerCommand(COMMANDHANDLER_HASH("relock"), 1,
+                    relock); // ch
+  h.registerCommand(COMMANDHANDLER_HASH("cal"), 1, calibrate);
+  h.registerCommand(COMMANDHANDLER_HASH("read"), 1,
+                    readADC);                               // ch
+  h.registerCommand(COMMANDHANDLER_HASH("set"), 2, setDAC); // dac_ch, v
+  h.registerCommand(COMMANDHANDLER_HASH("resetoutputs"), 0, resetOutputs);
+  h.registerCommand(COMMANDHANDLER_HASH("sweep"), 5,
+                    sweep); // ch, min, max, step, delay
+  h.registerCommand(COMMANDHANDLER_HASH("setscan"), 4,
+                    setScanSettings); // ch, max, min, steps
+  h.registerCommand(
+      COMMANDHANDLER_HASH("setlock"), 6,
+      setLockSettings);                                              // ch, window_frac, min_diff, v_lock_threshold, v_rise_threshold, wait_time
+  h.registerCommand(COMMANDHANDLER_HASH("print"), 1, printSettings); // ch
+  h.registerCommand(COMMANDHANDLER_HASH("reset"), 0, reset);
+  h.registerCommand(COMMANDHANDLER_HASH("setglob"), 5, setGlobalSettings);     // relockers_enabled, watcher_ch
+  h.registerCommand(COMMANDHANDLER_HASH("printglob"), 0, printGlobalSettings); // relockers_enabled, watcher_ch
 }
