@@ -1,9 +1,12 @@
 #include "Arduino.h"
 #include "relocker.h"
+#include "latest_hash.h"
 
 #include "CommandHandler.h"
 
-using namespace std;
+#define HW_ID "Arduino Nano Clone Relocker Board"
+#define REV_VERSION "v1.0"
+#define SW_ID "IJD Relocker"
 
 const uint8_t CS_ADC = 2; // chip select / sync pin out channel for ADC
 const uint8_t ADC_RST = 7;
@@ -28,6 +31,17 @@ const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
 
 const char *SETTINGS_FILE = "global settings";
 
+struct USB_ID
+{
+  uint16_t vid = 0; // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
+  uint16_t pid = 0;
+  char ser[8] = "AAXXXXX";
+};
+
+USB_ID usb_id;
+
+char name[10] = "unnamed";
+
 ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
 DAC8564 dac(CS_DAC, DAC_ENABLE, LDAC, false, adc.VINTREF, SPI_SETTINGS);
 
@@ -38,7 +52,7 @@ Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
-CommandHandler<12>
+CommandHandler<19>
     h;
 
 commandFunction relock;
@@ -53,6 +67,13 @@ commandFunction printSettings;
 commandFunction reset;
 commandFunction setGlobalSettings;
 commandFunction printGlobalSettings;
+commandFunction getUSBID;
+commandFunction setUSBID;
+commandFunction identity;
+commandFunction version;
+commandFunction gitVersion;
+commandFunction setName;
+commandFunction getName;
 
 void setup()
 {
@@ -72,6 +93,18 @@ void setup()
     Serial.println(int(r));
   }
   watcher.adc_ch = settings.watcher_ch;
+
+  getUSBID(0);
+  Serial.print("Hello! My name is ");
+  getName(0);
+  Serial.print("I'm a ");
+  Serial.print(HW_ID);
+  Serial.print(", revision ");
+  Serial.println(REV_VERSION);
+  Serial.print("I've been flashed as a ");
+  Serial.print(SW_ID);
+  Serial.print(", git hash ");
+  Serial.println(LATEST_HASH);
 };
 
 void loop()
@@ -278,6 +311,79 @@ void relock(const ParameterLookup &params)
   relockers[atoi(params[1])].relock();
 }
 
+using namespace std;
+
+void setUSBID(const ParameterLookup &params)
+{
+
+  usb_id.vid = atoi(params[1]);
+  usb_id.pid = atoi(params[2]);
+  strncpy(usb_id.ser, params[3], 8);
+  OSFS::newFile("USBID", usb_id, true);
+}
+
+void getUSBID(const ParameterLookup &params)
+{
+  r = OSFS::getFile("USBID", usb_id);
+  if (r != NOERR)
+  {
+    Serial.print("Error reading USB ID: ");
+    Serial.println(int(r));
+  }
+  printUSBIdedntifier();
+}
+
+void setName(const ParameterLookup &params)
+{
+
+  strncpy(name, params[1], 10);
+  OSFS::newFile("name", name, true);
+}
+
+void getName(const ParameterLookup &params)
+{
+  r = OSFS::getFile("name", name);
+  if (r != NOERR)
+  {
+    Serial.print("Error getting name: ");
+    Serial.println(int(r));
+  }
+  Serial.println(name);
+}
+
+String printUSBIdedntifier()
+{
+  Serial.print("USB VID:PID=");
+  Serial.print(usb_id.vid);
+  Serial.print(":");
+  Serial.print(usb_id.pid);
+  Serial.print(" SER=");
+  Serial.println(usb_id.ser);
+}
+
+void identity(const ParameterLookup &)
+{
+  Serial.print("Hardware: ");
+  Serial.println(F(HW_ID));
+  Serial.print("Software: ");
+  Serial.println(F(SW_ID));
+}
+
+// Return the version string
+// Expects 0 params
+void version(const ParameterLookup &)
+{
+  Serial.print("Hardware revision: ");
+  Serial.println(F(REV_VERSION));
+}
+
+// Return the git version string
+// Expects 0 params
+void gitVersion(const ParameterLookup &)
+{
+  Serial.println(F(LATEST_HASH));
+}
+
 void register_commands()
 {
   h.registerCommand(COMMANDHANDLER_HASH("relock"), 1,
@@ -298,4 +404,11 @@ void register_commands()
   h.registerCommand(COMMANDHANDLER_HASH("reset"), 0, reset);
   h.registerCommand(COMMANDHANDLER_HASH("setglob"), 5, setGlobalSettings);     // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("printglob"), 0, printGlobalSettings); // relockers_enabled, watcher_ch
+  h.registerCommand(COMMANDHANDLER_HASH("USBID?"), 0, getUSBID);
+  h.registerCommand(COMMANDHANDLER_HASH("USBID"), 3, setUSBID);
+  h.registerCommand(COMMANDHANDLER_HASH("VER?"), 0, version);
+  h.registerCommand(COMMANDHANDLER_HASH("ID?"), 0, identity);
+  h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
+  h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);
+  h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
 }
