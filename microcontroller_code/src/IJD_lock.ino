@@ -201,43 +201,35 @@ void sweep(const ParameterLookup &params)
   float v_min = atof(params[2]);
   float v_max = atof(params[3]);
   float v_step = atof(params[4]);
-  uint32_t freq = atoi(params[5]);
+  uint32_t delay = atoi(params[5]);
   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-  int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2));
-  uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
-  uint16_t voltages_mu[n_steps];
+  // int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2));
+  // uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
   uint16_t v_min_mu = dac.voltsToMu(v_min);
   uint16_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
-  for (uint32_t i = 0; i < n_steps; i++)
-  {
-    voltages_mu[i] = dac.voltsToMu(v_min + v_step * i);
-  }
+  uint16_t v_act = v_min_mu;
+
   bool sweeping = true;
-  int j = 0;
   while (sweeping)
   {
-
     for (uint32_t i = 0; i < n_steps; i++)
     {
-      dac.setDACChannelMu(dac_ch, voltages_mu[i]);
+      dac.setDACChannelMu(dac_ch, v_act);
+      v_act += v_step_mu;
       delayMicroseconds(delay);
     };
-    for (uint32_t i = 1; i <= n_steps; i++)
+    for (uint32_t i = 0; i < n_steps; i++)
     {
-      dac.setDACChannelMu(dac_ch, voltages_mu[n_steps - i]);
+      dac.setDACChannelMu(dac_ch, v_act);
+      v_act -= v_step_mu;
       delayMicroseconds(delay);
     };
-    j++;
-    if (j == 10)
-    {
-      j = 0;
-      if (readSerial() == 1)
-      { // user can stop the sweeping by sending a 1.
-        // only checks every 10 ramps
-        sweeping = false;
-        dac.setDACChannel(dac_ch, 0.0);
-        return;
-      }
+    if (readSerial() == 1)
+    { // user can stop the sweeping by sending a 1.
+      // only checks every 10 ramps
+      sweeping = false;
+      dac.setDACChannel(dac_ch, 0.0);
+      return;
     }
   }
 }
