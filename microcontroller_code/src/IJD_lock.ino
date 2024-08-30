@@ -40,6 +40,8 @@ struct USB_ID
 
 USB_ID usb_id;
 
+int x;
+
 char name[10] = "unnamed";
 
 ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
