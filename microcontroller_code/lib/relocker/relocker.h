@@ -8,30 +8,6 @@
 
 #include "CommandHandler.h"
 
-// Useful consts
-const OSFS::result NOERR = OSFS::result::NO_ERROR;
-const OSFS::result NOTFOUND = OSFS::result::FILE_NOT_FOUND;
-
-uint16_t OSFS::startOfEEPROM = 1;
-uint16_t OSFS::endOfEEPROM = 1024;
-
-void OSFS::readNBytes(uint16_t address, unsigned int num, byte *output)
-{
-  for (uint16_t i = address; i < address + num; i++)
-  {
-    *output = EEPROM.read(i);
-    output++;
-  }
-}
-void OSFS::writeNBytes(uint16_t address, unsigned int num, const byte *input)
-{
-  for (uint16_t i = address; i < address + num; i++)
-  {
-    EEPROM.update(i, *input);
-    input++;
-  }
-}
-
 struct LockSettings
 {
   float v_max; // max voltage to apply
@@ -60,7 +36,11 @@ public:
   // Relocker(const Relocker &obj) = delete;
 
   Relocker(uint8_t dac_ch, uint8_t adc_ch, DAC8564 dac, ADS8684 adc)
-      : DAC_CH(dac_ch), ADC_CH(adc_ch), dac(dac), adc(adc)
+      : DAC_CH(dac_ch), ADC_CH(adc_ch), dac(dac), adc(adc) {
+
+        };
+
+  void init()
   {
     itoa(DAC_CH, file_name, 10);
     r = OSFS::getFile(file_name, settings);
@@ -69,13 +49,11 @@ public:
       OSFS::format();
       defaultSettings();
     };
-    if (r == NOTFOUND)
+    if (r == OSFS::result::FILE_NOT_FOUND)
     {
       defaultSettings();
     }
   };
-
-  void init() {};
 
   void defaultSettings()
   {
@@ -112,8 +90,8 @@ public:
     uint16_t ind_biggest_diff = settings.n_steps;
     uint16_t v_read;
     int32_t diff;
-    uint16_t read_voltages[settings.n_steps] = {};
-    uint16_t set_voltages_mu[settings.n_steps];
+    uint16_t read_voltages[500] = {};
+    uint16_t set_voltages_mu[500];
     for (uint16_t i = 0; i < settings.n_steps; i++)
     {
       set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
@@ -132,16 +110,6 @@ public:
       uint16_t v_low = adc.MAX_BITS;
 
       adc.setADCChannel(ADC_CH);
-
-      // sweep max to min then back up again to deal with the hysteresis
-      // for (uint32_t i = 0; i < settings.n_steps; i++)
-      // {
-      //   dac.setDACChannelMu(DAC_CH, set_voltages_mu[i]);
-      // } // start high and go down
-      // for (uint32_t i = 1; i <= settings.n_steps; i++)
-      // {
-      //   dac.setDACChannelMu(DAC_CH, set_voltages_mu[settings.n_steps - i]);
-      // };
 
       dac.setDACChannelMu(DAC_CH, set_voltages_mu[0]);
       delayMicroseconds(settings.wait_time);
@@ -191,7 +159,6 @@ public:
       }
       if (found_rise)
       {
-        Serial.println("lock");
         uint16_t i_lock =
             rise_index + (ind_biggest_diff - rise_index) * settings.window_frac;
         settings.v_lock = getSetV(
@@ -199,11 +166,6 @@ public:
             settings.v_max, v_step); // calculate the
         //     set voltage from the indeces
         //               // of the sharp and slow voltage rises
-        // dac.setDACChannel(DAC_CH, settings.v_lock);
-        // for (uint16_t i = 1; i <= settings.n_steps; i++)
-        // {
-        //   dac.setDACChannelMu(DAC_CH, set_voltages_mu[settings.n_steps - i]);
-        // };
         dac.setDACChannel(DAC_CH, settings.v_max);
         delayMicroseconds(settings.wait_time);
         dac.setDACChannel(DAC_CH, settings.v_lock);
@@ -211,39 +173,29 @@ public:
         // dac.sweepDAC(DAC_CH, settings.v_max, settings.v_lock, v_step, 0);
         if (adc.readADCMu() < mu_low_threshold)
         { // after setting, check
-          // the injection workdac.voltsToMu(v_step) - dac.voltsToMu(0)cked");
+          // the injection worked");
           relocking = false;
-          for (uint16_t i = 0; i < settings.n_steps; i++)
-          {
-            Serial.print(adc.muToVolts(read_voltages[i]));
-            Serial.print(", ");
-          }
-          Serial.println(" ");
-          for (uint16_t i = 0; i < settings.n_steps; i++)
-          {
-            Serial.print(read_voltages[i]);
-            Serial.print(", ");
-          }
-          Serial.println(" ");
-          Serial.print("lock index: ");
-          Serial.println(i_lock);
-          Serial.print("lock voltage: ");
-          Serial.println(settings.v_lock);
-          Serial.print("read voltage at lock point: ");
-          Serial.println(adc.voltsToMu(read_voltages[i_lock]));
-          Serial.print("rise index: ");
-          Serial.println(rise_index);
+          // for (uint16_t i = 0; i < settings.n_steps; i++)
+          // {
+          //   Serial.print(adc.muToVolts(read_voltages[i]));
+          //   Serial.print(", ");
+          // }
+          // Serial.println(" ");
+          // for (uint16_t i = 0; i < settings.n_steps; i++)
+          // {
+          //   Serial.print(read_voltages[i]);
+          //   Serial.print(", ");
+          // }
+          // Serial.println(" ");
+          // Serial.print("lock index: ");
+          // Serial.println(i_lock);
+          // Serial.print("lock voltage: ");
+          // Serial.println(settings.v_lock);
+          // Serial.print("read voltage at lock point: ");
+          // Serial.println(adc.voltsToMu(read_voltages[i_lock]));
+          // Serial.print("rise index: ");
+          // Serial.println(rise_index);
         }
-        // else
-        // {
-        //   Serial.println("not locked");
-        //   Serial.print("reading: ");
-        //   Serial.println(adc.readADC());
-        //   Serial.print("threshold: ");
-        //   Serial.println(adc.muToVolts(mu_low_threshold));
-        //   Serial.print("set voltage: ");
-        //   Serial.println(settings.v_lock);
-        // }
       }
 
       if (readSerial() == 1)

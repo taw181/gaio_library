@@ -8,6 +8,30 @@
 #define REV_VERSION "v1.0"
 #define SW_ID "IJD Relocker"
 
+// Useful consts
+const OSFS::result NOERR = OSFS::result::NO_ERROR;
+const OSFS::result NOTFOUND = OSFS::result::FILE_NOT_FOUND;
+
+uint16_t OSFS::startOfEEPROM = 1;
+uint16_t OSFS::endOfEEPROM = 1024;
+
+void OSFS::readNBytes(uint16_t address, unsigned int num, byte *output)
+{
+  for (uint16_t i = address; i < address + num; i++)
+  {
+    *output = EEPROM.read(i);
+    output++;
+  }
+}
+void OSFS::writeNBytes(uint16_t address, unsigned int num, const byte *input)
+{
+  for (uint16_t i = address; i < address + num; i++)
+  {
+    EEPROM.update(i, *input);
+    input++;
+  }
+}
+
 const uint8_t CS_ADC = 2; // chip select / sync pin out channel for ADC
 const uint8_t ADC_RST = 7;
 
@@ -95,6 +119,11 @@ void setup()
     Serial.println(int(r));
   }
   watcher.adc_ch = settings.watcher_ch;
+
+  for (uint8_t i = 0; i < 4; i++)
+  {
+    relockers[i].init(); // load settings from memory
+  }
 };
 
 void loop()
@@ -150,7 +179,7 @@ void loop()
       if (settings.relockers_enabled[i])
       {
         relockers[i].relock();
-        delayMicroseconds(1);
+        delayMicroseconds(100);
         relockers[i].relock();
       }
     }
