@@ -69,7 +69,7 @@ commandFunction setGlobalSettings;
 commandFunction printGlobalSettings;
 commandFunction getUSBID;
 commandFunction setUSBID;
-commandFunction identity;
+commandFunction identify;
 commandFunction version;
 commandFunction gitVersion;
 commandFunction setName;
@@ -93,18 +93,6 @@ void setup()
     Serial.println(int(r));
   }
   watcher.adc_ch = settings.watcher_ch;
-
-  getUSBID(0);
-  Serial.print("Hello! My name is ");
-  getName(0);
-  Serial.print("I'm a ");
-  Serial.print(HW_ID);
-  Serial.print(", revision ");
-  Serial.println(REV_VERSION);
-  Serial.print("I've been flashed as a ");
-  Serial.print(SW_ID);
-  Serial.print(", git hash ");
-  Serial.println(LATEST_HASH);
 };
 
 void loop()
@@ -362,12 +350,19 @@ String printUSBIdedntifier()
   Serial.println(usb_id.ser);
 }
 
-void identity(const ParameterLookup &)
+void identify(const ParameterLookup &)
 {
-  Serial.print("Hardware: ");
-  Serial.println(F(HW_ID));
-  Serial.print("Software: ");
-  Serial.println(F(SW_ID));
+  getUSBID(0);
+  Serial.print("Hello! My name is ");
+  getName(0);
+  Serial.print("I'm a ");
+  Serial.print(HW_ID);
+  Serial.print(", revision ");
+  Serial.println(REV_VERSION);
+  Serial.print("I've been flashed as a ");
+  Serial.print(SW_ID);
+  Serial.print(", git hash ");
+  Serial.println(LATEST_HASH);
 }
 
 // Return the version string
@@ -408,7 +403,7 @@ void register_commands()
   h.registerCommand(COMMANDHANDLER_HASH("USBID?"), 0, getUSBID);
   h.registerCommand(COMMANDHANDLER_HASH("USBID"), 3, setUSBID);
   h.registerCommand(COMMANDHANDLER_HASH("VER?"), 0, version);
-  h.registerCommand(COMMANDHANDLER_HASH("ID?"), 0, identity);
+  h.registerCommand(COMMANDHANDLER_HASH("ID?"), 0, identify);
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
   h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
