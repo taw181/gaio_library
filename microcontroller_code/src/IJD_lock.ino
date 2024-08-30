@@ -220,14 +220,15 @@ void setDAC(const ParameterLookup &params)
 
 void sweep(const ParameterLookup &params)
 {
+  uint8_t t_min = 20; // microseconds
   uint8_t dac_ch = atoi(params[1]);
   float v_min = atof(params[2]);
   float v_max = atof(params[3]);
   float v_step = atof(params[4]);
-  uint32_t delay = atoi(params[5]);
+  float freq = atoi(params[5]);
   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-  // int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2));
-  // uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - t_min;
+  uint32_t delay = (delay_0 > 0) ? delay_0 : 0;
   uint16_t v_min_mu = dac.voltsToMu(v_min);
   uint16_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
   uint16_t v_act = v_min_mu;
