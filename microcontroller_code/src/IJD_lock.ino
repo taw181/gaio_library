@@ -154,10 +154,10 @@ void loop() {
   }
 
   if (settings.watcher_ch < 4 && watcher.check()) {
-    Serial.println("watcher saw a high voltage!");
-    Serial.println("watcher ch: ");
-    Serial.println(settings.watcher_ch);
-    Serial.println(adc.readADC());
+    // Serial.println("watcher saw a high voltage!");
+    // Serial.println("watcher ch: ");
+    // Serial.println(settings.watcher_ch);
+    // Serial.println(adc.readADC());
     for (uint8_t i = 0; i < 4; i++) {
       if (settings.relockers_enabled[i]) {
         relockers[i].relock();
@@ -291,8 +291,6 @@ void readADC(const ParameterLookup &params) {
 void relock(const ParameterLookup &params) {
   relockers[atoi(params[1])].relock();
 }
-
-using namespace std;
 
 void setUSBID(const ParameterLookup &params) {
   usb_id.vid = atoi(params[1]);
