@@ -19,7 +19,7 @@ struct LockSettings
   float v_rise_threshold;
   float v_lock;
   bool auto_relock;
-  float wait_time;
+  uint32_t wait_time;
 };
 
 class Relocker
@@ -53,6 +53,7 @@ public:
     {
       defaultSettings();
     }
+    settings.auto_relock = false;
   };
 
   void defaultSettings()
@@ -76,52 +77,58 @@ public:
 
   void auto_relock()
   {
-    if (adc.readADC() < settings.v_low_threshold)
-    { // after setting, check
-      // the injection worked
+    if (adc.setAndReadADC(ADC_CH) > settings.v_low_threshold)
+    {
+      delay(1000);
+      Serial.println("autorelocking!");
       relock();
     };
   }
 
   void relock()
   {
-    float v_step = (settings.v_max - settings.v_min) /
-                   float(settings.n_steps); // voltage step
     uint16_t ind_biggest_diff = settings.n_steps;
     uint16_t v_read;
     int32_t diff;
-    uint16_t read_voltages[500] = {};
-    uint16_t set_voltages_mu[500];
-    for (uint16_t i = 0; i < settings.n_steps; i++)
-    {
-      set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
-    }
+    uint16_t read_voltages[100] = {0};
+    // uint16_t set_voltages_mu[101] = {0};
+    // for (uint16_t i = 0; i < settings.n_steps; i++)
+    // {
+    //   set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
+    // }
+    uint32_t v_min_mu = dac.voltsToMu(settings.v_min);
+    uint32_t v_max_mu = dac.voltsToMu(settings.v_max);
+    uint32_t v_step_mu = (v_max_mu - v_min_mu) / settings.n_steps;
     uint16_t mu_low_threshold = adc.voltsToMu(settings.v_low_threshold);
     uint16_t mu_rise_threshold = adc.voltsDiffToMu(settings.v_rise_threshold);
 
     bool relocking = true;
 
+    adc.setADCChannel(ADC_CH);
+    // Serial.println("relocking");
     while (relocking)
     {
+      // uint32_t t_start = micros();
       // reset everything at the start of the loop
-      int32_t biggest_diff = int16_t(adc.voltsToMu(settings.min_diff));
+      int16_t biggest_diff = int16_t(adc.voltsToMu(settings.min_diff));
       bool found_rise = false;
       uint16_t rise_index = 0;
       uint16_t v_low = adc.MAX_BITS;
 
-      adc.setADCChannel(ADC_CH);
-
-      dac.setDACChannelMu(DAC_CH, set_voltages_mu[0]);
-      delayMicroseconds(settings.wait_time);
+      dac.setDACChannelMu(DAC_CH, v_max_mu);
+      // delayMicroseconds(settings.wait_time);
+      // delay(settings.wait_time / 1000);
+      uint16_t v_act_mu = v_max_mu;
 
       // step the voltage and record adc value. we also look for the large
       // step in read voltage inside this loop
       for (uint32_t i = 0; i < settings.n_steps; i++)
       {
         dac.setDACChannelMu(DAC_CH,
-                            set_voltages_mu[i]); // start high and go down
+                            v_act_mu); // start high and go down
         delayMicroseconds(
-            20); // brief delay to make sure the controller/diode can keep up
+            0); // brief delay to make sure the controller/diode can keep up
+        v_act_mu -= v_step_mu;
         v_read = adc.readADCMu();
         read_voltages[i] = v_read;
         v_low = (v_read < v_low)
@@ -153,6 +160,7 @@ public:
 
         {
           found_rise = true;
+          // Serial.println("found rise");
           rise_index = i;
           break; // once we've passed the threshold we can stop looking
         }
@@ -161,17 +169,28 @@ public:
       {
         uint16_t i_lock =
             rise_index + (ind_biggest_diff - rise_index) * settings.window_frac;
-        settings.v_lock = getSetV(
-            i_lock,
-            settings.v_max, v_step); // calculate the
-        //     set voltage from the indeces
-        //               // of the sharp and slow voltage rises
-        dac.setDACChannel(DAC_CH, settings.v_max);
+        settings.v_lock = v_max_mu - i_lock * v_step_mu;
+        // calculate the
+        // set voltage from the indeces
+        // of the sharp and slow voltage rises
+
+        dac.setDACChannelMu(DAC_CH, v_max_mu);
         delayMicroseconds(settings.wait_time);
-        dac.setDACChannel(DAC_CH, settings.v_lock);
+        dac.setDACChannelMu(DAC_CH, settings.v_lock);
         delayMicroseconds(settings.wait_time);
-        // dac.sweepDAC(DAC_CH, settings.v_max, settings.v_lock, v_step, 0);
-        if (adc.readADCMu() < mu_low_threshold)
+
+        // step the voltage and record adc value. we also look for the large
+        // step in read voltage inside this loop
+        // for (uint32_t i = 0; i <= i_lock; i++)
+        // {
+        //   dac.setDACChannelMu(DAC_CH,
+        //                       v_act_mu); // start high and go down
+        //   // dac.sweepDAC(DAC_CH, settings.v_max, settings.v_lock, v_step, 0);
+        //   v_act_mu -= v_step_mu;
+        //   delayMicroseconds(0);
+        // }
+        uint16_t v_check = adc.readADCMu();
+        if (v_check < v_low + mu_rise_threshold / 2)
         { // after setting, check
           // the injection worked");
           relocking = false;
@@ -186,20 +205,30 @@ public:
           //   Serial.print(read_voltages[i]);
           //   Serial.print(", ");
           // }
+          // Serial.print(micros() - t_start);
+          // Serial.println("  <- time taken");
           // Serial.println(" ");
           // Serial.print("lock index: ");
           // Serial.println(i_lock);
           // Serial.print("lock voltage: ");
           // Serial.println(settings.v_lock);
           // Serial.print("read voltage at lock point: ");
-          // Serial.println(adc.voltsToMu(read_voltages[i_lock]));
+          // Serial.println(adc.muToVolts(read_voltages[i_lock]));
           // Serial.print("rise index: ");
           // Serial.println(rise_index);
+        }
+        else
+        {
+          // Serial.print("v low: ");
+          // Serial.println(adc.muToVolts(v_low));
+          // Serial.print("v check ");
+          // Serial.println(adc.muToVolts(v_check));
         }
       }
 
       if (readSerial() == 1)
       {
+
         dac.setDACChannel(DAC_CH, 0); // user can turn off the autolock by
                                       // sending a 1 via serial
         return;
@@ -267,7 +296,7 @@ public:
     Serial.print("wait_time: ");
     Serial.println(settings.wait_time);
     Serial.print("v_lock: ");
-    Serial.println(settings.v_lock);
+    Serial.println(dac.muToVolts(settings.v_lock));
   }
   int readSerial()
   {

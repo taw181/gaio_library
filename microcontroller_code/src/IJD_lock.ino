@@ -87,7 +87,7 @@ commandFunction resetOutputs;
 commandFunction sweep;
 commandFunction setScanSettings;
 commandFunction setLockSettings;
-commandFunction printSettings;
+commandFunction printRelockerSettings;
 commandFunction reset;
 commandFunction setGlobalSettings;
 commandFunction printGlobalSettings;
@@ -232,7 +232,8 @@ void setLockSettings(const ParameterLookup &params)
   r.settings.min_diff = atof(params[3]);
   r.settings.v_low_threshold = atof(params[4]);
   r.settings.v_rise_threshold = atof(params[5]);
-  r.settings.wait_time = atoi(params[6]);
+  r.settings.wait_time = atol(params[6]);
+  r.settings.auto_relock = atoi(params[7]);
 
   r.updateSettings();
 }
@@ -257,21 +258,25 @@ void sweep(const ParameterLookup &params)
   float v_step = atof(params[4]);
   float freq = atoi(params[5]);
   // Serial.println("setting up");
-  uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
+  // uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
+  uint32_t v_min_mu = dac.voltsToMu(v_min);
+  uint32_t v_max_mu = dac.voltsToMu(v_max);
+  uint32_t n_steps = uint32_t(1000000 * 0.5 / freq) / t_min;
+  uint32_t v_step_mu = (v_max_mu - v_min_mu) / n_steps;
   // Serial.println();
   // Serial.println("steps");
-  int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - t_min;
+  // int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - t_min;
   // Serial.println("delay0");
-  int32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  // int32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  uint16_t delay = 0;
   // Serial.println("delay");
-  uint32_t v_min_mu = dac.voltsToMu(v_min);
-  uint32_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
+  // uint32_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
   uint32_t v_act = v_min_mu;
-
   bool sweeping = true;
   // Serial.println("sweeping");
   while (sweeping)
   {
+    uint32_t v_act = v_min_mu;
     for (uint32_t i = 0; i < n_steps; i++)
     {
       // Serial.println(i);
@@ -282,8 +287,8 @@ void sweep(const ParameterLookup &params)
     // Serial.println("up done");
     for (uint32_t i = 0; i < n_steps; i++)
     {
-      dac.setDACChannelMu(dac_ch, v_act);
       v_act -= v_step_mu;
+      dac.setDACChannelMu(dac_ch, v_act);
       delayMicroseconds(delay);
     };
     // Serial.println("down done");
@@ -321,7 +326,7 @@ void printGlobalSettings(const ParameterLookup &params)
   Serial.println(settings.watcher_ch);
 }
 
-void printSettings(const ParameterLookup &params)
+void printRelockerSettings(const ParameterLookup &params)
 {
   relockers[atoi(params[1])].printSettings();
 }
@@ -420,29 +425,29 @@ void register_commands()
 {
   h.registerCommand(COMMANDHANDLER_HASH("RLCK"), 1,
                     relock); // ch
-  h.registerCommand(COMMANDHANDLER_HASH("READ"), 1,
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1,
                     readADC);                                // ch
-  h.registerCommand(COMMANDHANDLER_HASH("*SET"), 2, setDAC); // dac_ch, v
-  h.registerCommand(COMMANDHANDLER_HASH("RSTO"), 0, resetOutputs);
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
+  h.registerCommand(COMMANDHANDLER_HASH("*RST:*DAC"), 0, resetOutputs);
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
                     sweep); // ch, min, max, step, delay
-  h.registerCommand(COMMANDHANDLER_HASH("*SET:SCAN"), 4,
+  h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
                     setScanSettings); // ch, max, min, steps
   h.registerCommand(
-      COMMANDHANDLER_HASH("SET:LOCK"), 6,
-      setLockSettings);                                             // ch, window_frac, min_diff, v_lock_threshold,
-                                                                    // v_rise_threshold, wait_time
-  h.registerCommand(COMMANDHANDLER_HASH("PRNT"), 1, printSettings); // ch
+      COMMANDHANDLER_HASH("SETT:LOCK"), 7,
+      setLockSettings);                                                      // ch, window_frac, min_diff, v_lock_threshold,
+                                                                             // v_rise_threshold, wait_time, auto_relock
+  h.registerCommand(COMMANDHANDLER_HASH("SETT?"), 1, printRelockerSettings); // ch
   h.registerCommand(COMMANDHANDLER_HASH("*RST"), 0, reset);
-  h.registerCommand(COMMANDHANDLER_HASH("*SET:GLOB"), 5,
+  h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB"), 5,
                     setGlobalSettings); // relockers_enabled, watcher_ch
-  h.registerCommand(COMMANDHANDLER_HASH("PRNT:GLOB"), 0,
+  h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB?"), 0,
                     printGlobalSettings); // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("*USB?"), 0, getUSBID);
-  h.registerCommand(COMMANDHANDLER_HASH("*USB"), 3, setUSBID);
+  h.registerCommand(COMMANDHANDLER_HASH("*USB"), 3, setUSBID); // vid, pid, serial numbrt
   h.registerCommand(COMMANDHANDLER_HASH("*VER?"), 0, version);
   h.registerCommand(COMMANDHANDLER_HASH("*IDN?"), 0, identify);
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
-  h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);
+  h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName); // name
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
 }
