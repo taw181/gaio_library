@@ -19,6 +19,7 @@ public:
   float v_ref;
   SPISettings spi_settings;
   const float VINTREF = 2.5;
+  const uint16_t MAX_BITS = 65535;
 
   DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
           bool use_int_ref_bool, float ref_voltage, SPISettings spi_settings)
@@ -64,7 +65,7 @@ public:
     uint8_t command_word = createCommandWord_(0, 0, 1);
     uint16_t data = 2 << 12;
     command_(command_word, data);
-    v_ref = 4.096;
+    v_ref = v_ext_ref;
   }
 
   void powerDownChannel(uint8_t channel, uint8_t impedence_mode)
@@ -126,7 +127,7 @@ public:
 
   inline float muToVolts(uint16_t volts)
   {
-    return float(volts * ((2 * VINTREF) / 65535.0) - VINTREF);
+    return float(volts * ((2 * v_ref) / 65535.0) - v_ref);
   }
 
   void sweepDAC(uint8_t ch, float start, float stop, float step,
