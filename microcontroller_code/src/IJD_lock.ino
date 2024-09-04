@@ -160,9 +160,15 @@ void loop()
 
   for (uint8_t i = 0; i < 4; i++)
   {
-    if (settings.relockers_enabled[i])
+    if (false && settings.relockers_enabled[i] && relockers[i].checkAuto())
     {
-      relockers[i].run();
+      for (uint8_t i = 0; i < 4; i++)
+      {
+        if (settings.relockers_enabled[i])
+        {
+          relockers[i].relock();
+        }
+      }
     }
   }
 

@@ -71,19 +71,21 @@ public:
   {
     if (settings.auto_relock)
     {
-      auto_relock();
+      autoRelock();
     };
   }
 
-  void auto_relock()
+  void autoRelock()
   {
-    if (adc.setAndReadADC(ADC_CH) > settings.v_low_threshold)
+    if (checkAuto())
     {
       // Serial.println("autorelocking!");
       relock();
       delay(100);
     };
   }
+
+  bool checkAuto() { return (adc.setAndReadADC(ADC_CH) > settings.v_low_threshold); }
 
   void relock()
   {
@@ -116,7 +118,7 @@ public:
       uint16_t v_low = adc.MAX_BITS;
 
       dac.setDACChannelMu(DAC_CH, v_max_mu);
-      // delayMicroseconds(settings.wait_time);
+      delayMicroseconds(settings.wait_time);
       // delay(settings.wait_time / 1000);
       uint16_t v_act_mu = v_max_mu;
 
@@ -293,6 +295,8 @@ public:
     Serial.println(settings.min_diff);
     Serial.print("v_low_threshold: ");
     Serial.println(settings.v_low_threshold);
+    Serial.print("v_rise_threshold: ");
+    Serial.println(settings.v_rise_threshold);
     Serial.print("wait_time: ");
     Serial.println(settings.wait_time);
     Serial.print("v_lock: ");
