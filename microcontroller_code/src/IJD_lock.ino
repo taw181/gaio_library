@@ -218,8 +218,8 @@ int readSerial()
 void setScanSettings(const ParameterLookup &params)
 {
   Relocker &r = relockers[atoi(params[1])];
-  r.settings.v_max = atof(params[2]);
-  r.settings.v_min = atof(params[3]);
+  r.settings.v_min = atof(params[2]);
+  r.settings.v_max = atof(params[3]);
   r.settings.n_steps = atoi(params[4]);
 
   r.updateSettings();
@@ -431,7 +431,7 @@ void register_commands()
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 4,
                     sweep); // ch, min, max, freq
   h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
-                    setScanSettings); // ch, max, min, steps
+                    setScanSettings); // ch, min, max, steps
   h.registerCommand(
       COMMANDHANDLER_HASH("SETT:LOCK"), 7,
       setLockSettings);                                                      // ch, window_frac, min_diff, v_lock_threshold,
