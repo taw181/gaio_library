@@ -80,7 +80,7 @@ Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
-CommandHandler<19> h;
+CommandHandler<21> h;
 
 commandFunction relock;
 commandFunction calibrate;
@@ -101,6 +101,7 @@ commandFunction version;
 commandFunction gitVersion;
 commandFunction setName;
 commandFunction getName;
+commandFunction setAuto;
 
 void setup()
 {
@@ -183,8 +184,8 @@ void loop()
       if (settings.relockers_enabled[i])
       {
         relockers[i].relock();
-        delayMicroseconds(100);
-        relockers[i].relock();
+        delayMicroseconds(relockers[i].settings.wait_time);
+        // relockers[i].relock();
       }
     }
   }
@@ -424,9 +425,14 @@ void version(const ParameterLookup &)
   Serial.println(F(REV_VERSION));
 }
 
-// Return the git version string
+// Return the git version sstring
 // Expects 0 params
 void gitVersion(const ParameterLookup &) { Serial.println(F(LATEST_HASH)); }
+
+void setAuto(const ParameterLookup &params)
+{
+  relockers[atoi(params[1])].settings.auto_relock = atoi(params[2]);
+}
 
 void register_commands()
 {
@@ -457,4 +463,5 @@ void register_commands()
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
   h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName); // name
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
+  h.registerCommand(COMMANDHANDLER_HASH("AUTO"), 2, setAuto);
 }
