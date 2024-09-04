@@ -79,9 +79,9 @@ public:
   {
     if (adc.setAndReadADC(ADC_CH) > settings.v_low_threshold)
     {
-      delay(1000);
-      Serial.println("autorelocking!");
+      // Serial.println("autorelocking!");
       relock();
+      delay(100);
     };
   }
 
@@ -297,6 +297,8 @@ public:
     Serial.println(settings.wait_time);
     Serial.print("v_lock: ");
     Serial.println(dac.muToVolts(settings.v_lock));
+    Serial.print("auto relock: ");
+    Serial.println(settings.auto_relock);
   }
   int readSerial()
   {

@@ -255,8 +255,7 @@ void sweep(const ParameterLookup &params)
   uint8_t dac_ch = atoi(params[1]);
   float v_min = atof(params[2]);
   float v_max = atof(params[3]);
-  float v_step = atof(params[4]);
-  float freq = atoi(params[5]);
+  float freq = atoi(params[4]);
   // Serial.println("setting up");
   // uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
   uint32_t v_min_mu = dac.voltsToMu(v_min);
@@ -429,8 +428,8 @@ void register_commands()
                     readADC);                                // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("*RST:*DAC"), 0, resetOutputs);
-  h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
-                    sweep); // ch, min, max, step, delay
+  h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 4,
+                    sweep); // ch, min, max, freq
   h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
                     setScanSettings); // ch, max, min, steps
   h.registerCommand(
