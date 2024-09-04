@@ -2,10 +2,13 @@
 #include "CommandHandler.h"
 #include "latest_hash.h"
 #include "relocker.h"
+#include <arduino-timer.h>
 
 #define HW_ID "Arduino Nano Clone Relocker Board"
 #define REV_VERSION "v1.0"
 #define SW_ID "IJD Relocker"
+
+Timer<1, micros, uint32_t[2]> sweep_timer;
 
 // Useful consts
 const OSFS::result NOERR = OSFS::result::NO_ERROR;
@@ -251,43 +254,48 @@ void setDAC(const ParameterLookup &params)
 
 void sweep(const ParameterLookup &params)
 {
-  uint8_t t_min = 20; // microseconds
+  int8_t t_min = 20; // microseconds
   uint8_t dac_ch = atoi(params[1]);
   float v_min = atof(params[2]);
   float v_max = atof(params[3]);
-  float freq = atoi(params[4]);
+  float v_step = atof(params[4]);
+  float freq = atof(params[5]);
   // Serial.println("setting up");
-  // uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
-  uint32_t v_min_mu = dac.voltsToMu(v_min);
-  uint32_t v_max_mu = dac.voltsToMu(v_max);
-  uint32_t n_steps = uint32_t(1000000 * 0.5 / freq) / t_min;
-  uint32_t v_step_mu = (v_max_mu - v_min_mu) / n_steps;
-  // Serial.println();
-  // Serial.println("steps");
-  // int32_t delay_0 = int32_t(1000000 / (freq * n_steps * 2)) - t_min;
+  uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
+  uint16_t v_min_mu = dac.voltsToMu(v_min);
+  uint16_t v_max_mu = dac.voltsToMu(v_max);
+  uint32_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
+  Serial.print("v_max_mu: ");
+  Serial.println(v_max_mu);
+  Serial.print("v_step_mu: ");
+  Serial.println(v_step_mu);
+  // uint32_t n_steps = uint32_t(1000000 * 0.5 / freq) / t_min;
+  // uint32_t v_step_mu = (v_max_mu - v_min_mu) / n_steps;
+  Serial.println();
+  Serial.print("steps: ");
+  Serial.println(n_steps);
+  int32_t delay_0 = int32_t((1000000 / (freq * n_steps * 2)) - t_min);
   // Serial.println("delay0");
-  // int32_t delay = (delay_0 > 0) ? delay_0 : 0;
-  uint16_t delay = 0;
-  // Serial.println("delay");
-  // uint32_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
-  uint32_t v_act = v_min_mu;
+  int32_t delay = (delay_0 > 0) ? delay_0 : 0;
+  // uint16_t delay = 0;
+  Serial.print("delay: ");
+  Serial.println(delay);
   bool sweeping = true;
   // Serial.println("sweeping");
   while (sweeping)
   {
-    uint32_t v_act = v_min_mu;
-    for (uint32_t i = 0; i < n_steps; i++)
+    for (uint32_t v_act = v_min_mu; v_act <= v_max_mu; v_act += v_step_mu)
     {
       // Serial.println(i);
       dac.setDACChannelMu(dac_ch, v_act);
-      v_act += v_step_mu;
+      // v_act += v_step_mu;
       delayMicroseconds(delay);
     };
     // Serial.println("up done");
-    for (uint32_t i = 0; i < n_steps; i++)
+    for (uint32_t v_act = v_max_mu; v_act >= v_min_mu; v_act -= v_step_mu)
     {
-      v_act -= v_step_mu;
       dac.setDACChannelMu(dac_ch, v_act);
+      // v_act -= v_step_mu;
       delayMicroseconds(delay);
     };
     // Serial.println("down done");
@@ -428,8 +436,8 @@ void register_commands()
                     readADC);                                // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("*RST:*DAC"), 0, resetOutputs);
-  h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 4,
-                    sweep); // ch, min, max, freq
+  h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
+                    sweep); // ch, min, max, step, freq
   h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
                     setScanSettings); // ch, min, max, steps
   h.registerCommand(
