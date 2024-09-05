@@ -83,7 +83,6 @@ OSFS::result r;
 CommandHandler<21> h;
 
 commandFunction relock;
-commandFunction calibrate;
 commandFunction setDAC;
 commandFunction readADC;
 commandFunction resetOutputs;
@@ -91,6 +90,7 @@ commandFunction sweep;
 commandFunction setScanSettings;
 commandFunction setLockSettings;
 commandFunction printRelockerSettings;
+commandFunction printResult;
 commandFunction reset;
 commandFunction setGlobalSettings;
 commandFunction printGlobalSettings;
@@ -152,22 +152,34 @@ void loop()
       break;
 
     default:
-
-      Serial.print(F("Error code "));
-      Serial.println(int(result));
+      if (int(result) == 0)
+      {
+        Serial.print(F("Command completed"));
+      }
+      else
+      {
+        Serial.print(F("Error code "));
+        Serial.println(int(result));
+      }
     }
   }
 
   for (uint8_t i = 0; i < 4; i++)
   {
-    if (false && settings.relockers_enabled[i] && relockers[i].checkAuto())
+    if (settings.relockers_enabled[i])
     {
-      for (uint8_t i = 0; i < 4; i++)
+      relockers[i].autoRelock();
+    }
+  }
+
+  if (settings.watcher_ch < 4 && watcher.check())
+  {
+    for (uint8_t i = 0; i < 4; i++)
+    {
+      if (settings.relockers_enabled[i])
       {
-        if (settings.relockers_enabled[i])
-        {
-          relockers[i].relock();
-        }
+        relockers[i].relock();
+        delayMicroseconds(relockers[i].settings.wait_time);
       }
     }
   }
@@ -177,23 +189,6 @@ void loop()
   {
     // Queue input for processing
     h.addCommandChar(Serial.read());
-  }
-
-  if (settings.watcher_ch < 4 && watcher.check())
-  {
-    // Serial.println("watcher saw a high voltage!");
-    // Serial.println("watcher ch: ");
-    // Serial.println(settings.watcher_ch);
-    // Serial.println(adc.readADC());
-    for (uint8_t i = 0; i < 4; i++)
-    {
-      if (settings.relockers_enabled[i])
-      {
-        relockers[i].relock();
-        delayMicroseconds(relockers[i].settings.wait_time);
-        // relockers[i].relock();
-      }
-    }
   }
 }
 
@@ -440,6 +435,8 @@ void setAuto(const ParameterLookup &params)
   relockers[atoi(params[1])].settings.auto_relock = atoi(params[2]);
 }
 
+void printResult(const ParameterLookup &params) { relockers[atoi(params[1])].printResult(); }
+
 void register_commands()
 {
   h.registerCommand(COMMANDHANDLER_HASH("RLCK"), 1,
@@ -447,7 +444,7 @@ void register_commands()
   h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1,
                     readADC);                                // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
-  h.registerCommand(COMMANDHANDLER_HASH("*RST:*DAC"), 0, resetOutputs);
+  h.registerCommand(COMMANDHANDLER_HASH("*RST:VOLT"), 0, resetOutputs);
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
                     sweep); // ch, min, max, step, freq
   h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
@@ -457,6 +454,7 @@ void register_commands()
       setLockSettings);                                                      // ch, window_frac, min_diff, v_lock_threshold,
                                                                              // v_rise_threshold, wait_time, auto_relock
   h.registerCommand(COMMANDHANDLER_HASH("SETT?"), 1, printRelockerSettings); // ch
+  h.registerCommand(COMMANDHANDLER_HASH("RSLT?"), 1, printResult);           // ch
   h.registerCommand(COMMANDHANDLER_HASH("*RST"), 0, reset);
   h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB"), 5,
                     setGlobalSettings); // relockers_enabled, watcher_ch
