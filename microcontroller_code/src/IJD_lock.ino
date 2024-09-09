@@ -168,7 +168,7 @@ void loop()
   {
     if (settings.relockers_enabled[i])
     {
-      relockers[i].autoRelock();
+      relockers[i].run();
     }
   }
 
@@ -201,6 +201,10 @@ void setupChips()
   dac.init();
   dac.resetOutputs();
   adc.init();
+  adc.setChannelRange(0, 1);
+  adc.setChannelRange(1, 1);
+  adc.setChannelRange(2, 1);
+  Serial.print(adc.muToVolts(65000));
 }
 
 void resetOutputs(const ParameterLookup &params) { dac.resetOutputs(); }

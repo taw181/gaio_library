@@ -103,11 +103,6 @@ public:
     uint16_t v_read;
     int32_t diff;
     uint16_t read_voltages[100] = {0};
-    // uint16_t set_voltages_mu[101] = {0};
-    // for (uint16_t i = 0; i < settings.n_steps; i++)
-    // {
-    //   set_voltages_mu[i] = dac.voltsToMu(getSetV(i, settings.v_max, v_step));
-    // }
     uint32_t v_min_mu = dac.voltsToMu(settings.v_min);
     uint32_t v_max_mu = dac.voltsToMu(settings.v_max);
     uint32_t v_step_mu = (v_max_mu - v_min_mu) / settings.n_steps;
@@ -115,12 +110,10 @@ public:
     uint16_t mu_rise_threshold = adc.voltsDiffToMu(settings.v_rise_threshold);
 
     adc.setADCChannel(ADC_CH);
-    // Serial.println("relocking");
-    // uint32_t t_start = micros();
+
     // reset everything at the start of the loop
     int16_t biggest_diff = int16_t(adc.voltsToMu(settings.min_diff));
     bool found_rise = false;
-    uint16_t rise_index = 0;
     uint16_t v_low = adc.MAX_BITS;
 
     dac.setDACChannelMu(DAC_CH, v_max_mu);
@@ -135,7 +128,7 @@ public:
       dac.setDACChannelMu(DAC_CH,
                           v_act_mu); // start high and go down
       delayMicroseconds(
-          0); // brief delay to make sure the controller/diode can keep up
+          20); // brief delay to make sure the controller/diode can keep up
       v_act_mu -= v_step_mu;
       v_read = adc.readADCMu();
       read_voltages[i] = v_read;
@@ -143,7 +136,7 @@ public:
                   ? v_read
                   : v_low; // keep track of the lowest value recorded
 
-      if ((uint16_t(v_read) >
+      if ((v_read >
            mu_low_threshold) && // only bother checking for the
                                 // step if above a threshold
           (i > 0))              // don't look on the first step
@@ -158,8 +151,10 @@ public:
         }
       }
     }
-
-    for (uint16_t i = i_biggest_diff - 2; i > 0;
+    lock_result.i_biggest_diff = i_biggest_diff;
+    Serial.println(adc.muToVolts(v_low));
+    Serial.println(adc.muToVolts(v_low + mu_rise_threshold));
+    for (uint16_t i = i_biggest_diff - 5; i > 0;
          i--) // find the slow rise window edge. don't need to look near
               // the sharp rise
     {
@@ -177,7 +172,7 @@ public:
     {
       lock_result.i_biggest_diff = i_biggest_diff;
       lock_result.i_lock =
-          rise_index + (i_biggest_diff - lock_result.i_rise) * settings.window_frac;
+          lock_result.i_rise + (i_biggest_diff - lock_result.i_rise) * settings.window_frac;
       lock_result.v_set_lock = v_max_mu - lock_result.i_lock * v_step_mu;
       // calculate the
       // set voltage from the indeces
@@ -185,7 +180,14 @@ public:
 
       dac.setDACChannelMu(DAC_CH, v_max_mu);
       delayMicroseconds(settings.wait_time);
-      dac.setDACChannelMu(DAC_CH, lock_result.v_set_lock);
+      if ((lock_result.v_set_lock < v_max_mu) && (lock_result.v_set_lock > v_min_mu))
+      {
+        dac.setDACChannelMu(DAC_CH, lock_result.v_set_lock);
+      }
+      else
+      {
+        dac.setDACChannelMu(DAC_CH, 0);
+      }
       delayMicroseconds(settings.wait_time);
       lock_result.v_read_lock = adc.readADCMu();
       lock_result.success = (lock_result.v_read_lock < v_low + mu_rise_threshold / 2);
@@ -268,7 +270,9 @@ public:
     Serial.print("v_read_lock: ");
     Serial.println(adc.muToVolts(lock_result.v_read_lock));
     Serial.print("v_set_lock: ");
-    Serial.println(adc.muToVolts(lock_result.v_set_lock));
+    Serial.println(dac.muToVolts(lock_result.v_set_lock));
+    Serial.print("success? ");
+    Serial.println(lock_result.success);
   }
 
   int readSerial()
