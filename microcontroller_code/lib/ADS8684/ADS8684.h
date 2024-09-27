@@ -63,6 +63,8 @@ class ADS8684 {
     Serial.print(v);
     Serial.print(", volts: ");
     Serial.println(muToVolts(v));
+    Serial.print("0 volts is: ");
+    Serial.println(voltsToMu(0));
   }
 
   uint16_t voltsToMu(float volts) {

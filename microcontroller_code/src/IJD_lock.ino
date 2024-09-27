@@ -1,8 +1,9 @@
+#include <arduino-timer.h>
+
 #include "Arduino.h"
 #include "CommandHandler.h"
 #include "latest_hash.h"
 #include "relocker.h"
-#include <arduino-timer.h>
 
 #define HW_ID "Arduino Nano Clone Relocker Board"
 #define REV_VERSION "v1.0"
@@ -17,36 +18,31 @@ const OSFS::result NOTFOUND = OSFS::result::FILE_NOT_FOUND;
 uint16_t OSFS::startOfEEPROM = 1;
 uint16_t OSFS::endOfEEPROM = 1024;
 
-void OSFS::readNBytes(uint16_t address, unsigned int num, byte *output)
-{
-  for (uint16_t i = address; i < address + num; i++)
-  {
+void OSFS::readNBytes(uint16_t address, unsigned int num, byte *output) {
+  for (uint16_t i = address; i < address + num; i++) {
     *output = EEPROM.read(i);
     output++;
   }
 }
-void OSFS::writeNBytes(uint16_t address, unsigned int num, const byte *input)
-{
-  for (uint16_t i = address; i < address + num; i++)
-  {
+void OSFS::writeNBytes(uint16_t address, unsigned int num, const byte *input) {
+  for (uint16_t i = address; i < address + num; i++) {
     EEPROM.update(i, *input);
     input++;
   }
 }
 
-const uint8_t CS_ADC = 2; // chip select / sync pin out channel for ADC
+const uint8_t CS_ADC = 2;  // chip select / sync pin out channel for ADC
 const uint8_t ADC_RST = 7;
 
-const uint8_t CS_DAC = 8; // chip select / sync pin out channel for DAC
-const uint8_t LDAC = 9;   //
+const uint8_t CS_DAC = 8;  // chip select / sync pin out channel for DAC
+const uint8_t LDAC = 9;    //
 const uint8_t DAC_ENABLE = 10;
 
 const SPISettings SPI_SETTINGS(
     50000000, MSBFIRST,
-    SPI_MODE2); // settings to pass to SPI.beginTransaction
+    SPI_MODE2);  // settings to pass to SPI.beginTransaction
 
-struct GlobalSettings
-{
+struct GlobalSettings {
   bool relockers_enabled[4];
   float watcher_ch;
 };
@@ -57,9 +53,8 @@ const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
 
 const char *SETTINGS_FILE = "global settings";
 
-struct USB_ID
-{
-  uint16_t vid = 0; // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
+struct USB_ID {
+  uint16_t vid = 0;  // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
   uint16_t pid = 0;
   char ser[10] = "AAXXXXX";
 };
@@ -80,7 +75,7 @@ Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
-CommandHandler<21> h;
+CommandHandler<22> h;
 
 commandFunction relock;
 commandFunction setDAC;
@@ -102,82 +97,68 @@ commandFunction gitVersion;
 commandFunction setName;
 commandFunction getName;
 commandFunction setAuto;
+commandFunction printReadVoltages;
 
-void setup()
-{
+void setup() {
   Serial.begin(57600);
   setupChips();
   register_commands();
 
   r = OSFS::getFile(SETTINGS_FILE, settings);
-  if (r == NOTFOUND)
-  {
+  if (r == NOTFOUND) {
     settings = DEFAULT_SETTINGS;
     OSFS::newFile(SETTINGS_FILE, settings, true);
   }
-  if (r != NOERR)
-  {
+  if (r != NOERR) {
     Serial.print("getting global settings error: ");
     Serial.println(int(r));
   }
   watcher.adc_ch = settings.watcher_ch;
 
-  for (uint8_t i = 0; i < 4; i++)
-  {
-    relockers[i].init(); // load settings from memory
+  for (uint8_t i = 0; i < 4; i++) {
+    relockers[i].init();  // load settings from memory
   }
 };
 
-void loop()
-{
+void loop() {
   // put your main code here, to run repeatedly:
 
   // Check for commands
-  if (h.commandWaiting())
-  {
+  if (h.commandWaiting()) {
     // Execute first waiting command
     CommandHandlerReturn result = h.executeCommand();
 
     // Report any errors
-    switch (result)
-    {
-    case CommandHandlerReturn::COMMAND_NOT_FOUND:
+    switch (result) {
+      case CommandHandlerReturn::COMMAND_NOT_FOUND:
 
-      Serial.println(F("Command not found"));
-      break;
+        Serial.println(F("Command not found"));
+        break;
 
-    case CommandHandlerReturn::WRONG_NUM_OF_PARAMS:
+      case CommandHandlerReturn::WRONG_NUM_OF_PARAMS:
 
-      Serial.println(F("Wrong number of params"));
-      break;
+        Serial.println(F("Wrong number of params"));
+        break;
 
-    default:
-      if (int(result) == 0)
-      {
-        Serial.print(F("Command completed"));
-      }
-      else
-      {
-        Serial.print(F("Error code "));
-        Serial.println(int(result));
-      }
+      default:
+        if (int(result) == 0) {
+          Serial.print(F("Command completed"));
+        } else {
+          Serial.print(F("Error code "));
+          Serial.println(int(result));
+        }
     }
   }
 
-  for (uint8_t i = 0; i < 4; i++)
-  {
-    if (settings.relockers_enabled[i])
-    {
+  for (uint8_t i = 0; i < 4; i++) {
+    if (settings.relockers_enabled[i]) {
       relockers[i].run();
     }
   }
 
-  if (settings.watcher_ch < 4 && watcher.check())
-  {
-    for (uint8_t i = 0; i < 4; i++)
-    {
-      if (settings.relockers_enabled[i])
-      {
+  if (settings.watcher_ch < 4 && watcher.check()) {
+    for (uint8_t i = 0; i < 4; i++) {
+      if (settings.relockers_enabled[i]) {
         relockers[i].relock();
         delayMicroseconds(relockers[i].settings.wait_time);
       }
@@ -185,23 +166,21 @@ void loop()
   }
 
   // Check for serial input
-  while (Serial.available())
-  {
+  while (Serial.available()) {
     // Queue input for processing
     h.addCommandChar(Serial.read());
   }
 }
 
-void setupChips()
-{
-  SPI.begin();                // setup SPI (set pins to in/out etc)
-  digitalWrite(CS_ADC, HIGH); // CS pins need to start high
+void setupChips() {
+  SPI.begin();                 // setup SPI (set pins to in/out etc)
+  digitalWrite(CS_ADC, HIGH);  // CS pins need to start high
   digitalWrite(CS_DAC, HIGH);
 
   dac.init();
   dac.resetOutputs();
   adc.init();
-  // adc.setChannelRange(0, 1);
+  adc.setChannelRange(0, 0);
   // adc.setChannelRange(1, 1);
   // adc.setChannelRange(2, 1);
   // Serial.print(adc.muToVolts(65000));
@@ -209,23 +188,18 @@ void setupChips()
 
 void resetOutputs(const ParameterLookup &params) { dac.resetOutputs(); }
 
-void (*resetFunc)(void) = 0; // create a standard reset function
+void (*resetFunc)(void) = 0;  // create a standard reset function
 void reset(const ParameterLookup &params) { resetFunc(); }
 
-int readSerial()
-{
-  if (Serial.available() > 0)
-  {
+int readSerial() {
+  if (Serial.available() > 0) {
     return Serial.parseInt();
-  }
-  else
-  {
+  } else {
     return 0;
   }
 }
 
-void setScanSettings(const ParameterLookup &params)
-{
+void setScanSettings(const ParameterLookup &params) {
   Relocker &r = relockers[atoi(params[1])];
   r.settings.v_min = atof(params[2]);
   r.settings.v_max = atof(params[3]);
@@ -234,8 +208,7 @@ void setScanSettings(const ParameterLookup &params)
   r.updateSettings();
 }
 
-void setLockSettings(const ParameterLookup &params)
-{
+void setLockSettings(const ParameterLookup &params) {
   Relocker &r = relockers[atoi(params[1])];
   r.settings.window_frac = atof(params[2]);
   r.settings.min_diff = atof(params[3]);
@@ -247,20 +220,17 @@ void setLockSettings(const ParameterLookup &params)
   r.updateSettings();
 }
 
-void clearSettings(const ParameterLookup &params)
-{
+void clearSettings(const ParameterLookup &params) {
   relockers[atoi(params[1])].clearSettings();
 }
 
-void setDAC(const ParameterLookup &params)
-{
+void setDAC(const ParameterLookup &params) {
   // set dac channel (param 1) to voltage (param 2)
   dac.setDACChannel(atoi(params[1]), atof(params[2]));
 }
 
-void sweep(const ParameterLookup &params)
-{
-  int8_t t_min = 20; // microseconds
+void sweep(const ParameterLookup &params) {
+  int8_t t_min = 20;  // microseconds
   uint8_t dac_ch = atoi(params[1]);
   float v_min = atof(params[2]);
   float v_max = atof(params[3]);
@@ -288,25 +258,21 @@ void sweep(const ParameterLookup &params)
   Serial.println(delay);
   bool sweeping = true;
   // Serial.println("sweeping");
-  while (sweeping)
-  {
-    for (uint32_t v_act = v_min_mu; v_act <= v_max_mu; v_act += v_step_mu)
-    {
+  while (sweeping) {
+    for (uint32_t v_act = v_min_mu; v_act <= v_max_mu; v_act += v_step_mu) {
       // Serial.println(i);
       dac.setDACChannelMu(dac_ch, v_act);
       // v_act += v_step_mu;
       delayMicroseconds(delay);
     };
     // Serial.println("up done");
-    for (uint32_t v_act = v_max_mu; v_act >= v_min_mu; v_act -= v_step_mu)
-    {
+    for (uint32_t v_act = v_max_mu; v_act >= v_min_mu; v_act -= v_step_mu) {
       dac.setDACChannelMu(dac_ch, v_act);
       // v_act -= v_step_mu;
       delayMicroseconds(delay);
     };
     // Serial.println("down done");
-    if (readSerial() == 1)
-    { // user can stop the sweeping by sending a 1.
+    if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
       // only checks every 10 ramps
       sweeping = false;
       dac.setDACChannel(dac_ch, 0.0);
@@ -316,8 +282,7 @@ void sweep(const ParameterLookup &params)
   }
 }
 
-void setGlobalSettings(const ParameterLookup &params)
-{
+void setGlobalSettings(const ParameterLookup &params) {
   settings.relockers_enabled[0] = atoi(params[1]);
   settings.relockers_enabled[1] = atoi(params[2]);
   settings.relockers_enabled[2] = atoi(params[3]);
@@ -327,11 +292,9 @@ void setGlobalSettings(const ParameterLookup &params)
   OSFS::newFile(SETTINGS_FILE, settings, true);
 }
 
-void printGlobalSettings(const ParameterLookup &params)
-{
+void printGlobalSettings(const ParameterLookup &params) {
   Serial.print("relockers enabled: ");
-  for (int i = 0; i < 4; i++)
-  {
+  for (int i = 0; i < 4; i++) {
     Serial.print(settings.relockers_enabled[i]);
     Serial.println(" ");
   }
@@ -339,29 +302,24 @@ void printGlobalSettings(const ParameterLookup &params)
   Serial.println(settings.watcher_ch);
 }
 
-void printRelockerSettings(const ParameterLookup &params)
-{
+void printRelockerSettings(const ParameterLookup &params) {
   relockers[atoi(params[1])].printSettings();
 }
 
-void calibrate(const ParameterLookup &params)
-{
+void calibrate(const ParameterLookup &params) {
   relockers[atoi(params[1])].calibrate();
 }
 
-void readADC(const ParameterLookup &params)
-{
+void readADC(const ParameterLookup &params) {
   adc.setADCChannel(atoi(params[1]));
   adc.readAndPrint(atoi(params[1]));
 }
 
-void relock(const ParameterLookup &params)
-{
+void relock(const ParameterLookup &params) {
   relockers[atoi(params[1])].relock();
 }
 
-void setUSBID(const ParameterLookup &params)
-{
+void setUSBID(const ParameterLookup &params) {
   usb_id.vid = atoi(params[1]);
   usb_id.pid = atoi(params[2]);
   strncpy(usb_id.ser, params[3], 10);
@@ -369,36 +327,30 @@ void setUSBID(const ParameterLookup &params)
   ;
 }
 
-void getUSBID(const ParameterLookup &params)
-{
+void getUSBID(const ParameterLookup &params) {
   r = OSFS::getFile("USBID", usb_id);
-  if (r != NOERR)
-  {
+  if (r != NOERR) {
     Serial.print("Error reading USB ID: ");
     Serial.println(int(r));
   }
   printUSBIdedntifier();
 }
 
-void setName(const ParameterLookup &params)
-{
+void setName(const ParameterLookup &params) {
   strncpy(name, params[1], 10);
   OSFS::newFile("name", name, true);
 }
 
-void getName(const ParameterLookup &params)
-{
+void getName(const ParameterLookup &params) {
   r = OSFS::getFile("name", name);
-  if (r != NOERR)
-  {
+  if (r != NOERR) {
     Serial.print("Error getting name: ");
     Serial.println(int(r));
   }
   Serial.println(name);
 }
 
-String printUSBIdedntifier()
-{
+String printUSBIdedntifier() {
   Serial.print("USB VID:PID=");
   Serial.print(usb_id.vid);
   Serial.print(":");
@@ -407,8 +359,7 @@ String printUSBIdedntifier()
   Serial.println(usb_id.ser);
 }
 
-void identify(const ParameterLookup &)
-{
+void identify(const ParameterLookup &) {
   getUSBID(0);
   Serial.print("Hello! My name is ");
   getName(0);
@@ -424,8 +375,7 @@ void identify(const ParameterLookup &)
 
 // Return the version string
 // Expects 0 params
-void version(const ParameterLookup &)
-{
+void version(const ParameterLookup &) {
   Serial.print("Hardware revision: ");
   Serial.println(F(REV_VERSION));
 }
@@ -434,42 +384,49 @@ void version(const ParameterLookup &)
 // Expects 0 params
 void gitVersion(const ParameterLookup &) { Serial.println(F(LATEST_HASH)); }
 
-void setAuto(const ParameterLookup &params)
-{
+void setAuto(const ParameterLookup &params) {
   relockers[atoi(params[1])].settings.auto_relock = atoi(params[2]);
 }
 
-void printResult(const ParameterLookup &params) { relockers[atoi(params[1])].printResult(); }
+void printResult(const ParameterLookup &params) {
+  relockers[atoi(params[1])].printResult();
+}
 
-void register_commands()
-{
+void printReadVoltages(const ParameterLookup &params) {
+  relockers[atoi(params[1])].printReadVoltages();
+}
+
+void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("RLCK"), 1,
-                    relock); // ch
+                    relock);  // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1,
-                    readADC);                                // ch
-  h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
+                    readADC);                                 // ch
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC);  // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("*RST:VOLT"), 0, resetOutputs);
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
-                    sweep); // ch, min, max, step, freq
+                    sweep);  // ch, min, max, step, freq
   h.registerCommand(COMMANDHANDLER_HASH("SETT:SCAN"), 4,
-                    setScanSettings); // ch, min, max, steps
+                    setScanSettings);  // ch, min, max, steps
   h.registerCommand(
       COMMANDHANDLER_HASH("SETT:LOCK"), 7,
-      setLockSettings);                                                      // ch, window_frac, min_diff, v_lock_threshold,
-                                                                             // v_rise_threshold, wait_time, auto_relock
-  h.registerCommand(COMMANDHANDLER_HASH("SETT?"), 1, printRelockerSettings); // ch
-  h.registerCommand(COMMANDHANDLER_HASH("RSLT?"), 1, printResult);           // ch
+      setLockSettings);  // ch, window_frac, min_diff, v_lock_threshold,
+                         // v_rise_threshold, wait_time, auto_relock
+  h.registerCommand(COMMANDHANDLER_HASH("SETT?"), 1,
+                    printRelockerSettings);                         // ch
+  h.registerCommand(COMMANDHANDLER_HASH("RSLT?"), 1, printResult);  // ch
   h.registerCommand(COMMANDHANDLER_HASH("*RST"), 0, reset);
   h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB"), 5,
-                    setGlobalSettings); // relockers_enabled, watcher_ch
+                    setGlobalSettings);  // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB?"), 0,
-                    printGlobalSettings); // relockers_enabled, watcher_ch
+                    printGlobalSettings);  // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("*USB?"), 0, getUSBID);
-  h.registerCommand(COMMANDHANDLER_HASH("*USB"), 3, setUSBID); // vid, pid, serial numbrt
+  h.registerCommand(COMMANDHANDLER_HASH("*USB"), 3,
+                    setUSBID);  // vid, pid, serial numbrt
   h.registerCommand(COMMANDHANDLER_HASH("*VER?"), 0, version);
   h.registerCommand(COMMANDHANDLER_HASH("*IDN?"), 0, identify);
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
-  h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName); // name
+  h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);  // name
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
   h.registerCommand(COMMANDHANDLER_HASH("AUTO"), 2, setAuto);
+  h.registerCommand(COMMANDHANDLER_HASH("RSLT?:VOLT"), 1, printReadVoltages);
 }

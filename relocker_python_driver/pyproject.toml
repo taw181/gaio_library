@@ -1,0 +1,30 @@
+[tool.poetry]
+name = "relocker_python_driver"
+version = "0.1.0"
+description = "ARTIQ driver for relocker boards"
+authors = ["Thomas Walker <thomas.a.walker27@gmail.com>"]
+readme = "README.md"
+packages = [{include = "relocker_driver"}]
+
+[tool.poetry.dependencies]
+python = ">=3.10, <3.13"
+
+# Pin pyqt versions below 5.15.11, where an incompatibility with poetry2nix appeared
+# pyqt5 = "5.15.9"
+pyqt5-qt5 = "5.15.2"
+sipyco = {git = "https://github.com/m-labs/sipyco.git"}
+generic-scpi-driver = {extras = ["artiq"], version = "^1.6"}
+numpy = "^2.1.1"
+zeroconf = "^0.135.0"
+
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^3.7.1"
+black = "^24.4.2"
+pytest = "^8.2.1"
+notebook = "^7.2.0"
+jupyterlab = "^4.2.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
