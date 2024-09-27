@@ -142,7 +142,7 @@ void loop() {
 
       default:
         if (int(result) == 0) {
-          Serial.print(F("Command completed"));
+          Serial.println(F("Command completed"));
         } else {
           Serial.print(F("Error code "));
           Serial.println(int(result));

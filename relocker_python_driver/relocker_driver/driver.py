@@ -51,7 +51,8 @@ class RelockerDriver(GenericDriver):
 
     session_factory = _RelockerSerialInstance
 
-    def __init__(self, n_relockers):
+    def __init__(self, n_relockers, **kwargs):
+        super().__init__(**kwargs)
         self.relockers = []
         for i in range(n_relockers):
             self.relockers.append(RelockerChannel(i, self.instr))
