@@ -140,8 +140,6 @@ class Relocker {
       }
     }
     lock_result.i_biggest_diff = i_biggest_diff;
-    Serial.println(adc.muToVolts(v_low));
-    Serial.println(adc.muToVolts(v_low + mu_rise_threshold));
     for (uint16_t i = i_biggest_diff - 5; i > 0;
          i--)  // find the slow rise window edge. don't need to look near
                // the sharp rise
@@ -182,89 +180,61 @@ class Relocker {
     };
   }
 
-  void calibrate()  // not necessary, leaving here in case revived
-  {
-    // // do a scan without reclocking to set sensible thresholds
-    // float v_read;
-    // adc.setADCChannel(ADC_CH);
-    // float v_step = (settings.v_max - settings.v_min) /
-    //                float(settings.n_steps); // voltage step
-
-    // float biggest = adc.range_low;
-    // float smallest = adc.range_high;
-    // float last_voltage = adc.muToVolts(adc.MAX_BITS);
-    // float min_diff;
-
-    // dac.sweepDAC(DAC_CH, settings.v_min, settings.v_max, v_step, 100);
-
-    // for (uint16_t i = 0; i < settings.n_steps; i++)
-    // {
-    //   dac.setDACChannel(DAC_CH, getSetV(i, settings.v_max, v_step));
-    //   v_read = adc.readADC();
-    //   biggest = (v_read > biggest) ? v_read : biggest;
-    //   smallest = (v_read < smallest) ? v_read : smallest;
-    //   min_diff = (v_read - last_voltage) / 2;
-    //   settings.min_diff =
-    //       (min_diff > settings.min_diff) ? min_diff : settings.min_diff;
-    //   last_voltage = v_read;
-    //   delayMicroseconds(100);
-    // }
-    // dac.setDACChannel(DAC_CH, settings.v_lock);
-    // // settings.min_diff = (biggest - smallest) / 5.0;
-    // settings.v_low_threshold = smallest * 1.05;
-    // settings.v_rise_threshold = smallest + 0.008;
-    // Serial.print("biggest: ");
-    // Serial.println(biggest);
-    // Serial.print("smallest: ");
-    // Serial.println(smallest);
-    // Serial.print("min_diff: ");
-    // Serial.println(settings.min_diff);
-    // Serial.print("v_low_threshold: ");
-    // Serial.println(settings.v_low_threshold);
-    // Serial.print("v_rise_threshold: ");
-    // Serial.println(settings.v_rise_threshold);
-  }
-
   void printSettings() {
-    Serial.print("v_max: ");
-    Serial.println(settings.v_max);
-    Serial.print("v_min: ");
-    Serial.println(settings.v_min);
-    Serial.print("n_steps: ");
-    Serial.println(settings.n_steps);
-    Serial.print("window_frac: ");
-    Serial.println(settings.window_frac);
-    Serial.print("min_diff: ");
-    Serial.println(settings.min_diff);
-    Serial.print("v_low_threshold: ");
-    Serial.println(settings.v_low_threshold);
-    Serial.print("v_rise_threshold: ");
-    Serial.println(settings.v_rise_threshold);
-    Serial.print("wait_time: ");
-    Serial.println(settings.wait_time);
-    Serial.print("auto relock: ");
+    // Serial.print("v_max: ");
+    Serial.print(settings.v_max);
+    Serial.print(',');
+    // Serial.print("v_min: ");
+    Serial.print(settings.v_min);
+    Serial.print(',');
+    // Serial.print("n_steps: ");
+    Serial.print(settings.n_steps);
+    Serial.print(',');
+    // Serial.print("window_frac: ");
+    Serial.print(settings.window_frac);
+    Serial.print(',');
+    // Serial.print("min_diff: ");
+    Serial.print(settings.min_diff);
+    Serial.print(',');
+    // Serial.print("v_low_threshold: ");
+    Serial.print(settings.v_low_threshold);
+    Serial.print(',');
+    // Serial.print("v_rise_threshold: ");
+    Serial.print(settings.v_rise_threshold);
+    Serial.print(',');
+    // Serial.print("wait_time: ");
+    Serial.print(settings.wait_time);
+    Serial.print(',');
+    // Serial.print("auto relock: ");
     Serial.println(settings.auto_relock);
   }
 
   void printResult() {
-    Serial.print("i_biggest_diff: ");
-    Serial.println(lock_result.i_biggest_diff);
-    Serial.print("i_rise: ");
-    Serial.println(lock_result.i_rise);
-    Serial.print("i_lock: ");
-    Serial.println(lock_result.i_lock);
-    Serial.print("v_read_lock: ");
-    Serial.println(adc.muToVolts(lock_result.v_read_lock));
-    Serial.print("v_set_lock: ");
-    Serial.println(dac.muToVolts(lock_result.v_set_lock));
-    Serial.print("success? ");
+    // Serial.print("i_biggest_diff: ");
+    Serial.print(lock_result.i_biggest_diff);
+    Serial.print(',');
+    // Serial.print("i_rise: ");
+    Serial.print(lock_result.i_rise);
+    Serial.print(',');
+    // Serial.print("i_lock: ");
+    Serial.print(lock_result.i_lock);
+    Serial.print(',');
+    // Serial.print("v_read_lock: ");
+    Serial.print(adc.muToVolts(lock_result.v_read_lock));
+    Serial.print(',');
+    // Serial.print("v_set_lock: ");
+    Serial.print(dac.muToVolts(lock_result.v_set_lock));
+    Serial.print(',');
+    // Serial.print("success? ");
     Serial.println(lock_result.success);
   }
 
   void printReadVoltages() {
     for (uint8_t i = 0; i < 100; i++) {
-      Serial.println(adc.muToVolts(lock_result.read_voltages[i]));
+      Serial.print(lock_result.read_voltages[i]);
+      Serial.print(",");
     }
+    Serial.println("");
   }
 
   int readSerial() {

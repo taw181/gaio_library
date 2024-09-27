@@ -9,8 +9,6 @@
 #define REV_VERSION "v1.0"
 #define SW_ID "IJD Relocker"
 
-Timer<1, micros, uint32_t[2]> sweep_timer;
-
 // Useful consts
 const OSFS::result NOERR = OSFS::result::NO_ERROR;
 const OSFS::result NOTFOUND = OSFS::result::FILE_NOT_FOUND;
@@ -54,14 +52,12 @@ const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
 const char *SETTINGS_FILE = "global settings";
 
 struct USB_ID {
-  uint16_t vid = 0;  // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
-  uint16_t pid = 0;
-  char ser[10] = "AAXXXXX";
+  char vid[5] = "XXXX";  // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
+  char pid[5] = "XXXX";
+  char ser[10] = "AAAAAAA";
 };
 
 USB_ID usb_id;
-
-int x;
 
 char name[10] = "unnamed";
 
@@ -180,7 +176,7 @@ void setupChips() {
   dac.init();
   dac.resetOutputs();
   adc.init();
-  adc.setChannelRange(0, 0);
+  adc.setChannelRange(1, 2);
   // adc.setChannelRange(1, 1);
   // adc.setChannelRange(2, 1);
   // Serial.print(adc.muToVolts(65000));
@@ -236,47 +232,25 @@ void sweep(const ParameterLookup &params) {
   float v_max = atof(params[3]);
   float v_step = atof(params[4]);
   float freq = atof(params[5]);
-  // Serial.println("setting up");
   uint32_t n_steps = uint32_t((v_max - v_min) / v_step);
   uint16_t v_min_mu = dac.voltsToMu(v_min);
   uint16_t v_max_mu = dac.voltsToMu(v_max);
   uint32_t v_step_mu = dac.voltsToMu(v_step) - dac.voltsToMu(0);
-  Serial.print("v_max_mu: ");
-  Serial.println(v_max_mu);
-  Serial.print("v_step_mu: ");
-  Serial.println(v_step_mu);
-  // uint32_t n_steps = uint32_t(1000000 * 0.5 / freq) / t_min;
-  // uint32_t v_step_mu = (v_max_mu - v_min_mu) / n_steps;
-  Serial.println();
-  Serial.print("steps: ");
-  Serial.println(n_steps);
   int32_t delay_0 = int32_t((1000000 / (freq * n_steps * 2)) - t_min);
-  // Serial.println("delay0");
   int32_t delay = (delay_0 > 0) ? delay_0 : 0;
-  // uint16_t delay = 0;
-  Serial.print("delay: ");
-  Serial.println(delay);
   bool sweeping = true;
-  // Serial.println("sweeping");
   while (sweeping) {
     for (uint32_t v_act = v_min_mu; v_act <= v_max_mu; v_act += v_step_mu) {
-      // Serial.println(i);
       dac.setDACChannelMu(dac_ch, v_act);
-      // v_act += v_step_mu;
       delayMicroseconds(delay);
     };
-    // Serial.println("up done");
     for (uint32_t v_act = v_max_mu; v_act >= v_min_mu; v_act -= v_step_mu) {
       dac.setDACChannelMu(dac_ch, v_act);
-      // v_act -= v_step_mu;
       delayMicroseconds(delay);
     };
-    // Serial.println("down done");
     if (readSerial() == 1) {  // user can stop the sweeping by sending a 1.
-      // only checks every 10 ramps
       sweeping = false;
       dac.setDACChannel(dac_ch, 0.0);
-      Serial.println("Finished sweeping");
       return;
     }
   }
@@ -306,13 +280,12 @@ void printRelockerSettings(const ParameterLookup &params) {
   relockers[atoi(params[1])].printSettings();
 }
 
-void calibrate(const ParameterLookup &params) {
-  relockers[atoi(params[1])].calibrate();
+void readADC(const ParameterLookup &params) {
+  Serial.println(adc.setAndReadADC(atoi(params[1])));
 }
 
-void readADC(const ParameterLookup &params) {
-  adc.setADCChannel(atoi(params[1]));
-  adc.readAndPrint(atoi(params[1]));
+void readADCMu(const ParameterLookup &params) {
+  Serial.println(adc.setAndReadADCMu(atoi(params[1])));
 }
 
 void relock(const ParameterLookup &params) {
@@ -320,8 +293,8 @@ void relock(const ParameterLookup &params) {
 }
 
 void setUSBID(const ParameterLookup &params) {
-  usb_id.vid = atoi(params[1]);
-  usb_id.pid = atoi(params[2]);
+  strncpy(usb_id.vid, params[1], 5);
+  strncpy(usb_id.pid, params[2], 5);
   strncpy(usb_id.ser, params[3], 10);
   OSFS::newFile("USBID", usb_id, true);
   ;
@@ -359,26 +332,9 @@ String printUSBIdedntifier() {
   Serial.println(usb_id.ser);
 }
 
-void identify(const ParameterLookup &) {
-  getUSBID(0);
-  Serial.print("Hello! My name is ");
-  getName(0);
-  Serial.print("I'm a ");
-  Serial.print(HW_ID);
-  Serial.print(", revision ");
-  Serial.println(REV_VERSION);
-  Serial.print("I've been flashed as a ");
-  Serial.print(SW_ID);
-  Serial.print(", git hash ");
-  Serial.println(LATEST_HASH);
-}
+void identify(const ParameterLookup &) { printUSBIdedntifier(); }
 
-// Return the version string
-// Expects 0 params
-void version(const ParameterLookup &) {
-  Serial.print("Hardware revision: ");
-  Serial.println(F(REV_VERSION));
-}
+void version(const ParameterLookup &) { Serial.println(F(REV_VERSION)); }
 
 // Return the git version sstring
 // Expects 0 params
@@ -419,10 +375,9 @@ void register_commands() {
                     setGlobalSettings);  // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB?"), 0,
                     printGlobalSettings);  // relockers_enabled, watcher_ch
-  h.registerCommand(COMMANDHANDLER_HASH("*USB?"), 0, getUSBID);
-  h.registerCommand(COMMANDHANDLER_HASH("*USB"), 3,
-                    setUSBID);  // vid, pid, serial numbrt
   h.registerCommand(COMMANDHANDLER_HASH("*VER?"), 0, version);
+  h.registerCommand(COMMANDHANDLER_HASH("*IDN"), 3,
+                    setUSBID);  // vid, pid, serial numbrt
   h.registerCommand(COMMANDHANDLER_HASH("*IDN?"), 0, identify);
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
   h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);  // name

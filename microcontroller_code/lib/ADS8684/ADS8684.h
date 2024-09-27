@@ -55,18 +55,6 @@ class ADS8684 {
 
   // void pwrDnChannel(int ch) { program_(getPwrDnWord(ch)); }
 
-  void readAndPrint(uint8_t ch) {
-    uint16_t v = setAndReadADCMu(ch);
-    Serial.print("read adc ch ");
-    Serial.print(ch);
-    Serial.print(": ");
-    Serial.print(v);
-    Serial.print(", volts: ");
-    Serial.println(muToVolts(v));
-    Serial.print("0 volts is: ");
-    Serial.println(voltsToMu(0));
-  }
-
   uint16_t voltsToMu(float volts) {
     return uint16_t(MAX_BITS * (volts - range_low) / (range_high - range_low));
   }
@@ -142,8 +130,6 @@ class ADS8684 {
   // wrong
 
   uint16_t getRangeWord(uint8_t ch, uint8_t range) {
-    Serial.print("Range word: ");
-    Serial.println(((ch + 5) << 9) + range);
     return ((ch + 5) << 9) + (1 << 8) + range;
   }
 

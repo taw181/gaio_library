@@ -8,7 +8,7 @@ class _RelockerSerialInstance(Session):
     def __init__(self, id, **kwargs):
         print("serial instance started")
         if id == "test":
-            id = "USB VID:PID=0403:6001 SER=AQ01QRN0"
+            id = "USB VID:PID=0403:6001 SER=AQ01QRN2"
         id_resolved = get_com_port_by_hwid(id)
         self.ser = Serial(id_resolved, 57600, timeout=1)
 
@@ -32,18 +32,10 @@ class _RelockerSerialInstance(Session):
 
         # This device repeats the command before it replies for some reason,
         # so ignore the first line
-        _ = self.ser.readline()
+        # _ = self.ser.readline()
         line = self.ser.readline()
 
         return line.decode()[:-2]
-
-    def query_multiline(self, msg, lines=-1):
-        """Send a message and return a multiline reply
-        returns 'lines' lines"""
-        self.write(msg)
-        lines = self.ser.readlines(lines)
-        lines_decoded = [line.decode()[:-2] for line in lines]
-        return lines_decoded
 
 
 class RelockerDriver(GenericDriver):
@@ -51,11 +43,11 @@ class RelockerDriver(GenericDriver):
 
     session_factory = _RelockerSerialInstance
 
-    def __init__(self, n_relockers, **kwargs):
-        super().__init__(**kwargs)
-        self.relockers = []
-        for i in range(n_relockers):
-            self.relockers.append(RelockerChannel(i, self.instr))
+    def __init__(self, n_relockers, id, **kwargs):
+        super().__init__(id=id)
+        # self.relockers = []
+        # for i in range(n_relockers):
+        #     self.relockers.append(RelockerChannel(i, self.instr))
 
     def ping(self):
         return True
@@ -93,6 +85,7 @@ RelockerDriver._register_query(
         GenericDriver.Arg(name="channel", validator=str),
         GenericDriver.Arg(name="voltage", validator=str),
     ],
+    response_parser=None,
 )
 
 RelockerDriver._register_query(
