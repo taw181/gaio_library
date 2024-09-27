@@ -1,11 +1,11 @@
 #!/bin/sh
-## This code should be copied into .git/hooks/post-commit
-## It will run automatically after every new commit, and will copy the newest GIT hash
+## This code should be copied into .git/hooks/post-merge
+## It will run automatically after every merge (including pulls), and will copy the newest GIT hash
 ## into a file to be included by the c code. 
 
 version_str=`git describe --always --dirty=-D`
 top_level_dir=$(git rev-parse --show-toplevel)
-filename=microcontronller_code/include/latest_hash.h
+filename=microcontroller_code/include/latest_hash.h
 
 echo Writing latest version value = $version_str
 echo to "$top_level_dir/$filename"
