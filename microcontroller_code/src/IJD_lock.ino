@@ -391,6 +391,5 @@ void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
   h.registerCommand(COMMANDHANDLER_HASH("AUTO"), 2, setAuto);
   h.registerCommand(COMMANDHANDLER_HASH("RSLT:VOLT?"), 1, printReadVoltages);
-  h.registerCommand(COMMANDHANDLER_HASH("RSLT:VOLT?"), 1, printReadVoltages);
   h.registerCommand(COMMANDHANDLER_HASH("RNGE"), 1, setADCRange);
 }

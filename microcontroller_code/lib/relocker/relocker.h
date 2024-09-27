@@ -231,7 +231,7 @@ class Relocker {
 
   void printReadVoltages() {
     for (uint8_t i = 0; i < 100; i++) {
-      Serial.print(lock_result.read_voltages[i]);
+      Serial.print(adc.muToVolts(lock_result.read_voltages[i]));
       Serial.print(",");
     }
     Serial.println("");

@@ -16,6 +16,7 @@ sipyco = {git = "https://github.com/m-labs/sipyco.git"}
 generic-scpi-driver = {extras = ["artiq"], version = "^1.6"}
 numpy = "^2.1.1"
 zeroconf = "^0.135.0"
+matplotlib = "^3.9.2"
 
 
 [tool.poetry.group.dev.dependencies]

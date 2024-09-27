@@ -52,8 +52,13 @@ class RelockerDriver(GenericDriver):
     def ping(self):
         return True
 
-    def identify(self):
-        return self.instr.query_multiline("*IDN?")
+    def get_read_voltages(self, channel):
+        voltages = self.query_read_voltages(str(channel))
+        return [float(v) for v in voltages.split(",")[:-1]]
+
+    def get_result(self, channel):
+        result = self.query_result(str(channel))
+        return [float(r) for r in result.split(",")]
 
     def _register_channel_query(
         self, channel: int, method_name: str, device_command: str, **kwargs
@@ -63,27 +68,26 @@ class RelockerDriver(GenericDriver):
         )
 
 
-class RelockerChannel:
-    def __init__(self, channel: int, session: _RelockerSerialInstance):
-        self.channel = channel
-        self.session = session
+# class RelockerChannel:
+#     def __init__(self, channel: int, session: _RelockerSerialInstance):
+#         self.channel = channel
+#         self.session = session
 
-    def get_read_voltages(self):
-        voltages = self.session.query_multiline(f"RSLT?:VOLT {self.channel}")
-        voltages = voltages[:-2]  # remove error code
+#     def get_read_voltages(self):
+#         voltages = self.session.query_multiline(f"RSLT?:VOLT {self.channel}")
+#         voltages = voltages[:-2]  # remove error code
 
-    def get_result(self):
-        return self.session.query_multiline(f"RSLT? {self.channel}")
+#     def get_result(self):
+#         return self.session.query_multiline(f"RSLT? {self.channel}")
 
 
 # RelockerDriver._register_query("identify", "*IDN?")
 
 RelockerDriver._register_query(
-    "set_dac_ch",
-    "VOLT",
+    "relock",
+    "RLCK",
     args=[
         GenericDriver.Arg(name="channel", validator=str),
-        GenericDriver.Arg(name="voltage", validator=str),
     ],
     response_parser=None,
 )
@@ -96,22 +100,44 @@ RelockerDriver._register_query(
     ],
 )
 
+
 RelockerDriver._register_query(
-    "set_auto",
-    "AUTO",
+    "read_adc_ch_mu",
+    "VOLT:BITS?",
     args=[
         GenericDriver.Arg(name="channel", validator=str),
-        GenericDriver.Arg(name="bool", validator=str),
     ],
 )
 
 RelockerDriver._register_query(
-    "relock",
-    "RLCK",
+    "set_dac_ch",
+    "VOLT",
     args=[
         GenericDriver.Arg(name="channel", validator=str),
+        GenericDriver.Arg(name="voltage", validator=str),
     ],
+    response_parser=None,
 )
+
+RelockerDriver._register_query(
+    "reset_outputs",
+    "*RST:VOLT",
+    response_parser=None,
+)
+
+RelockerDriver._register_query(
+    "scan",
+    "SCAN",
+    args=[
+        GenericDriver.Arg(name="channel", validator=str),
+        GenericDriver.Arg(name="v_min", validator=str),
+        GenericDriver.Arg(name="v_max", validator=str),
+        GenericDriver.Arg(name="v_step", validator=str),
+        GenericDriver.Arg(name="freq", validator=str),
+    ],
+    response_parser=None,
+)
+
 
 RelockerDriver._register_query(
     "set_scan_settings",
@@ -122,6 +148,7 @@ RelockerDriver._register_query(
         GenericDriver.Arg(name="v_max", validator=str),
         GenericDriver.Arg(name="n_steps", validator=str),
     ],
+    response_parser=None,
 )
 
 RelockerDriver._register_query(
@@ -136,29 +163,24 @@ RelockerDriver._register_query(
         GenericDriver.Arg(name="wait_time", validator=str),
         GenericDriver.Arg(name="auto_relock", validator=str),
     ],
+    response_parser=None,
 )
 
 RelockerDriver._register_query(
-    "scan",
-    "SCAN",
+    "query_result",
+    "RSLT?",
     args=[
         GenericDriver.Arg(name="channel", validator=str),
-        GenericDriver.Arg(name="v_min", validator=str),
-        GenericDriver.Arg(name="v_max", validator=str),
-        GenericDriver.Arg(name="v_step", validator=str),
-        GenericDriver.Arg(name="freq", validator=str),
     ],
 )
+
 
 RelockerDriver._register_query(
     "reset_board",
     "*RST",
+    response_parser=None,
 )
 
-RelockerDriver._register_query(
-    "reset_outputs",
-    "*RST:VOLT",
-)
 
 RelockerDriver._register_query(
     "set_global_settings",
@@ -169,5 +191,24 @@ RelockerDriver._register_query(
         GenericDriver.Arg(name="relocker_2", validator=str),
         GenericDriver.Arg(name="relocker_4", validator=str),
         GenericDriver.Arg(name="watcher_ch", validator=str),
+    ],
+    response_parser=None,
+)
+
+RelockerDriver._register_query(
+    "set_auto",
+    "AUTO",
+    args=[
+        GenericDriver.Arg(name="channel", validator=str),
+        GenericDriver.Arg(name="bool", validator=str),
+    ],
+    response_parser=None,
+)
+
+RelockerDriver._register_query(
+    "query_read_voltages",
+    "RSLT:VOLT?",
+    args=[
+        GenericDriver.Arg(name="channel", validator=str),
     ],
 )
