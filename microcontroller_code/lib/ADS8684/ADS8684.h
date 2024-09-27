@@ -47,6 +47,15 @@ class ADS8684 {
     return readADCMu();
   }
 
+  // range is a per-channel thing but I haven't got round to coding that yet
+  // so they all have to be the same for now FIXME
+  void setRange(uint8_t range) {
+    setChannelRange(0, range);
+    setChannelRange(1, range);
+    setChannelRange(2, range);
+    setChannelRange(3, range);
+  }
+
   void setChannelRange(uint8_t ch, uint8_t range) {
     program_(getRangeWord(ch, range));
     getRange_(range);

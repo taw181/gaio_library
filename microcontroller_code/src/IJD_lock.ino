@@ -71,11 +71,12 @@ Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
-CommandHandler<22> h;
+CommandHandler<23> h;
 
 commandFunction relock;
 commandFunction setDAC;
 commandFunction readADC;
+commandFunction readADCMu;
 commandFunction resetOutputs;
 commandFunction sweep;
 commandFunction setScanSettings;
@@ -87,13 +88,13 @@ commandFunction setGlobalSettings;
 commandFunction printGlobalSettings;
 commandFunction getUSBID;
 commandFunction setUSBID;
-commandFunction identify;
 commandFunction version;
 commandFunction gitVersion;
 commandFunction setName;
 commandFunction getName;
 commandFunction setAuto;
 commandFunction printReadVoltages;
+commandFunction setADCRange;
 
 void setup() {
   Serial.begin(57600);
@@ -138,7 +139,8 @@ void loop() {
 
       default:
         if (int(result) == 0) {
-          Serial.println(F("Command completed"));
+          // Serial.println(F("Command completed"));
+
         } else {
           Serial.print(F("Error code "));
           Serial.println(int(result));
@@ -176,10 +178,7 @@ void setupChips() {
   dac.init();
   dac.resetOutputs();
   adc.init();
-  adc.setChannelRange(1, 2);
-  // adc.setChannelRange(1, 1);
-  // adc.setChannelRange(2, 1);
-  // Serial.print(adc.muToVolts(65000));
+  adc.setRange(1);
 }
 
 void resetOutputs(const ParameterLookup &params) { dac.resetOutputs(); }
@@ -288,6 +287,13 @@ void readADCMu(const ParameterLookup &params) {
   Serial.println(adc.setAndReadADCMu(atoi(params[1])));
 }
 
+void setADCRange(const ParameterLookup &params) {
+  adc.setRange(atoi(params[1]));
+  Serial.print(adc.range_low);
+  Serial.print(',');
+  Serial.println(adc.range_high);
+}
+
 void relock(const ParameterLookup &params) {
   relockers[atoi(params[1])].relock();
 }
@@ -355,8 +361,9 @@ void printReadVoltages(const ParameterLookup &params) {
 void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("RLCK"), 1,
                     relock);  // ch
-  h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1,
-                    readADC);                                 // ch
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1, readADC);
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT:BITS?"), 1,
+                    readADCMu);                               // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC);  // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("*RST:VOLT"), 0, resetOutputs);
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,
@@ -378,10 +385,12 @@ void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("*VER?"), 0, version);
   h.registerCommand(COMMANDHANDLER_HASH("*IDN"), 3,
                     setUSBID);  // vid, pid, serial numbrt
-  h.registerCommand(COMMANDHANDLER_HASH("*IDN?"), 0, identify);
+  h.registerCommand(COMMANDHANDLER_HASH("*IDN?"), 0, getUSBID);
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
   h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);  // name
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
   h.registerCommand(COMMANDHANDLER_HASH("AUTO"), 2, setAuto);
-  h.registerCommand(COMMANDHANDLER_HASH("RSLT?:VOLT"), 1, printReadVoltages);
+  h.registerCommand(COMMANDHANDLER_HASH("RSLT:VOLT?"), 1, printReadVoltages);
+  h.registerCommand(COMMANDHANDLER_HASH("RSLT:VOLT?"), 1, printReadVoltages);
+  h.registerCommand(COMMANDHANDLER_HASH("RNGE"), 1, setADCRange);
 }
