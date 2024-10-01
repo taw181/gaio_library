@@ -11,7 +11,7 @@ python = ">=3.10, <3.13"
 
 # Pin pyqt versions below 5.15.11, where an incompatibility with poetry2nix appeared
 # pyqt5 = "5.15.9"
-pyqt5-qt5 = "5.15.2"
+# pyqt5-qt5 = "5.15.2"
 sipyco = {git = "https://github.com/m-labs/sipyco.git"}
 generic-scpi-driver = {extras = ["artiq"], version = "^1.6"}
 # numpy = "^2.1.1"
