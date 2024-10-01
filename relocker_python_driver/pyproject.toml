@@ -14,7 +14,7 @@ python = ">=3.10, <3.13"
 pyqt5-qt5 = "5.15.2"
 sipyco = {git = "https://github.com/m-labs/sipyco.git"}
 generic-scpi-driver = {extras = ["artiq"], version = "^1.6"}
-numpy = "^2.1.1"
+# numpy = "^2.1.1"
 zeroconf = "^0.135.0"
 matplotlib = "^3.9.2"
 
