@@ -178,7 +178,7 @@ void setupChips() {
   dac.init();
   dac.resetOutputs();
   adc.init();
-  adc.setRange(1);
+  // adc.setRange(1);
 }
 
 void resetOutputs(const ParameterLookup &params) { dac.resetOutputs(); }
