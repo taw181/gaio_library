@@ -158,7 +158,7 @@ RelockerDriver._register_query(
         GenericDriver.Arg(name="channel", validator=str),
         GenericDriver.Arg(name="window_frac", validator=str),
         GenericDriver.Arg(name="min_diff", validator=str),
-        GenericDriver.Arg(name="v_lock_threshold", validator=str),
+        GenericDriver.Arg(name="v_low_threshold", validator=str),
         GenericDriver.Arg(name="v_rise_threshold", validator=str),
         GenericDriver.Arg(name="wait_time", validator=str),
         GenericDriver.Arg(name="auto_relock", validator=str),

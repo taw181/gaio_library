@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "relocker_python_driver"
+name = "relocker-driver"
 version = "0.1.0"
 description = "ARTIQ driver for relocker boards"
 authors = ["Thomas Walker <thomas.a.walker27@gmail.com>"]
