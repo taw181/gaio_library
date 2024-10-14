@@ -206,7 +206,7 @@ class Relocker {
     Serial.print(settings.wait_time);
     Serial.print(',');
     // Serial.print("auto relock: ");
-    Serial.println(settings.auto_relock);
+    Serial.print(settings.auto_relock);
   }
 
   void printResult() {
@@ -226,7 +226,7 @@ class Relocker {
     Serial.print(dac.muToVolts(lock_result.v_set_lock));
     Serial.print(',');
     // Serial.print("success? ");
-    Serial.println(lock_result.success);
+    Serial.print(lock_result.success);
   }
 
   void printReadVoltages() {
@@ -234,7 +234,6 @@ class Relocker {
       Serial.print(adc.muToVolts(lock_result.read_voltages[i]));
       Serial.print(",");
     }
-    Serial.println("");
   }
 
   int readSerial() {

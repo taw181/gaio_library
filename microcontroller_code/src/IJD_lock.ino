@@ -124,11 +124,10 @@ void loop() {
   if (h.commandWaiting()) {
     // Execute first waiting command
     CommandHandlerReturn result = h.executeCommand();
-
+    Serial.print(',');
     // Report any errors
     switch (result) {
       case CommandHandlerReturn::COMMAND_NOT_FOUND:
-
         Serial.println(F("Command not found"));
         break;
 
@@ -138,13 +137,9 @@ void loop() {
         break;
 
       default:
-        if (int(result) == 0) {
-          // Serial.println(F("Command completed"));
-
-        } else {
-          Serial.print(F("Error code "));
-          Serial.println(int(result));
-        }
+        // Serial.println(F("Command completed"));
+        Serial.print(F("Error code "));
+        Serial.println(int(result));
     }
   }
 
@@ -266,13 +261,10 @@ void setGlobalSettings(const ParameterLookup &params) {
 }
 
 void printGlobalSettings(const ParameterLookup &params) {
-  Serial.print("relockers enabled: ");
   for (int i = 0; i < 4; i++) {
     Serial.print(settings.relockers_enabled[i]);
-    Serial.println(" ");
   }
-  Serial.print("watcher ch: ");
-  Serial.println(settings.watcher_ch);
+  Serial.print(settings.watcher_ch);
 }
 
 void printRelockerSettings(const ParameterLookup &params) {
@@ -280,18 +272,18 @@ void printRelockerSettings(const ParameterLookup &params) {
 }
 
 void readADC(const ParameterLookup &params) {
-  Serial.println(adc.setAndReadADC(atoi(params[1])));
+  Serial.print(adc.setAndReadADC(atoi(params[1])));
 }
 
 void readADCMu(const ParameterLookup &params) {
-  Serial.println(adc.setAndReadADCMu(atoi(params[1])));
+  Serial.print(adc.setAndReadADCMu(atoi(params[1])));
 }
 
 void setADCRange(const ParameterLookup &params) {
   adc.setRange(atoi(params[1]));
   Serial.print(adc.range_low);
   Serial.print(',');
-  Serial.println(adc.range_high);
+  Serial.print(adc.range_high);
 }
 
 void relock(const ParameterLookup &params) {
@@ -310,7 +302,7 @@ void getUSBID(const ParameterLookup &params) {
   r = OSFS::getFile("USBID", usb_id);
   if (r != NOERR) {
     Serial.print("Error reading USB ID: ");
-    Serial.println(int(r));
+    Serial.print(int(r));
   }
   printUSBIdedntifier();
 }
@@ -324,9 +316,9 @@ void getName(const ParameterLookup &params) {
   r = OSFS::getFile("name", name);
   if (r != NOERR) {
     Serial.print("Error getting name: ");
-    Serial.println(int(r));
+    Serial.print(int(r));
   }
-  Serial.println(name);
+  Serial.print(name);
 }
 
 String printUSBIdedntifier() {
@@ -335,16 +327,16 @@ String printUSBIdedntifier() {
   Serial.print(":");
   Serial.print(usb_id.pid);
   Serial.print(" SER=");
-  Serial.println(usb_id.ser);
+  Serial.print(usb_id.ser);
 }
 
 void identify(const ParameterLookup &) { printUSBIdedntifier(); }
 
-void version(const ParameterLookup &) { Serial.println(F(REV_VERSION)); }
+void version(const ParameterLookup &) { Serial.print(F(REV_VERSION)); }
 
 // Return the git version sstring
 // Expects 0 params
-void gitVersion(const ParameterLookup &) { Serial.println(F(LATEST_HASH)); }
+void gitVersion(const ParameterLookup &) { Serial.print(F(LATEST_HASH)); }
 
 void setAuto(const ParameterLookup &params) {
   relockers[atoi(params[1])].settings.auto_relock = atoi(params[2]);
