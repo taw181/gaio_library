@@ -40,6 +40,8 @@ const SPISettings SPI_SETTINGS(
     50000000, MSBFIRST,
     SPI_MODE2);  // settings to pass to SPI.beginTransaction
 
+const uint8_t PRINT_DIGITS = 6;
+
 struct GlobalSettings {
   bool relockers_enabled[4];
   float watcher_ch;
@@ -272,7 +274,7 @@ void printRelockerSettings(const ParameterLookup &params) {
 }
 
 void readADC(const ParameterLookup &params) {
-  Serial.print(adc.setAndReadADC(atoi(params[1])));
+  Serial.print(adc.setAndReadADC(atoi(params[1])), PRINT_DIGITS);
 }
 
 void readADCMu(const ParameterLookup &params) {

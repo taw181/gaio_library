@@ -34,6 +34,7 @@ LockResult lock_result = {0, 0, 0, 0, 0, false};
 
 class Relocker {
  public:
+  const uint8_t PRINT_DIGITS = 6;
   const uint8_t DAC_CH;
   const uint8_t ADC_CH;
   DAC8564 dac;
@@ -182,25 +183,24 @@ class Relocker {
 
   void printSettings() {
     // Serial.print("v_max: ");
-    Serial.print(settings.v_max);
     Serial.print(',');
     // Serial.print("v_min: ");
-    Serial.print(settings.v_min);
+    Serial.print(settings.v_min, PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("n_steps: ");
     Serial.print(settings.n_steps);
     Serial.print(',');
     // Serial.print("window_frac: ");
-    Serial.print(settings.window_frac);
+    Serial.print(settings.window_frac, PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("min_diff: ");
-    Serial.print(settings.min_diff);
+    Serial.print(settings.min_diff, PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("v_low_threshold: ");
-    Serial.print(settings.v_low_threshold);
+    Serial.print(settings.v_low_threshold, PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("v_rise_threshold: ");
-    Serial.print(settings.v_rise_threshold);
+    Serial.print(settings.v_rise_threshold, PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("wait_time: ");
     Serial.print(settings.wait_time);
@@ -220,10 +220,10 @@ class Relocker {
     Serial.print(lock_result.i_lock);
     Serial.print(',');
     // Serial.print("v_read_lock: ");
-    Serial.print(adc.muToVolts(lock_result.v_read_lock));
+    Serial.print(adc.muToVolts(lock_result.v_read_lock), PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("v_set_lock: ");
-    Serial.print(dac.muToVolts(lock_result.v_set_lock));
+    Serial.print(dac.muToVolts(lock_result.v_set_lock), PRINT_DIGITS);
     Serial.print(',');
     // Serial.print("success? ");
     Serial.print(lock_result.success);
@@ -233,7 +233,7 @@ class Relocker {
     Serial.print(adc.muToVolts(lock_result.read_voltages[0]));
     for (uint8_t i = 1; i < 100; i++) {
       Serial.print(',');
-      Serial.print(adc.muToVolts(lock_result.read_voltages[i]));
+      Serial.print(adc.muToVolts(lock_result.read_voltages[i]), PRINT_DIGITS);
     }
   }
 
