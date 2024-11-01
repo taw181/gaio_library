@@ -328,7 +328,7 @@ void getName(const ParameterLookup &params) {
   Serial.print(name);
 }
 
-String printUSBIdedntifier() {
+void printUSBIdedntifier() {
   Serial.print("USB VID:PID=");
   Serial.print(usb_id.vid);
   Serial.print(":");
