@@ -73,7 +73,7 @@ Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
-CommandHandler<23> h;
+CommandHandler<25> h;
 
 commandFunction relock;
 commandFunction setDAC;
@@ -97,6 +97,7 @@ commandFunction getName;
 commandFunction setAuto;
 commandFunction printReadVoltages;
 commandFunction setADCRange;
+commandFunction printAutoRelockStats;
 
 void setup() {
   Serial.begin(57600);
@@ -273,6 +274,10 @@ void printRelockerSettings(const ParameterLookup &params) {
   relockers[atoi(params[1])].printSettings();
 }
 
+void printAutoRelockStats(const ParameterLookup &params) {
+  relockers[atoi(params[1])].printAutoRelockStats();
+}
+
 void readADC(const ParameterLookup &params) {
   Serial.print(adc.setAndReadADC(atoi(params[1])), PRINT_DIGITS);
 }
@@ -323,7 +328,7 @@ void getName(const ParameterLookup &params) {
   Serial.print(name);
 }
 
-String printUSBIdedntifier() {
+void printUSBIdedntifier() {
   Serial.print("USB VID:PID=");
   Serial.print(usb_id.vid);
   Serial.print(":");
@@ -386,4 +391,5 @@ void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("AUTO"), 2, setAuto);
   h.registerCommand(COMMANDHANDLER_HASH("RSLT:VOLT?"), 1, printReadVoltages);
   h.registerCommand(COMMANDHANDLER_HASH("RNGE"), 1, setADCRange);
+  h.registerCommand(COMMANDHANDLER_HASH("AUTO:STAT?"), 1, printAutoRelockStats);
 }

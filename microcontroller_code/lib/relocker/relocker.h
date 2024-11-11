@@ -26,11 +26,13 @@ struct LockResult {
   uint16_t i_rise;
   uint16_t v_read_lock;
   uint16_t v_set_lock;
+  bool found_rise;
+  bool found_biggest_diff;
   bool success;
   uint16_t read_voltages[100];
 };
 
-LockResult lock_result = {0, 0, 0, 0, 0, false};
+LockResult lock_result = {0, 0, 0, 0, 0, false, false, false, {0}};
 
 class Relocker {
  public:
@@ -42,6 +44,8 @@ class Relocker {
   LockSettings settings;
   OSFS::result r;
   char file_name[5];
+  uint16_t auto_relock_attempt_count = 0;
+  uint16_t auto_relock_success_count = 0;
 
   // Relocker(const Relocker &obj) = delete;
 
@@ -81,6 +85,10 @@ class Relocker {
   void autoRelock() {
     if (checkAuto()) {
       relock();
+      auto_relock_attempt_count++;
+      if (lock_result.success) {
+        auto_relock_success_count++;
+      }
       delay(100);
     };
   }
@@ -104,7 +112,6 @@ class Relocker {
 
     // reset everything at the start of the loop
     int16_t biggest_diff = int16_t(adc.voltsToMu(settings.min_diff));
-    bool found_rise = false;
     uint16_t v_low = adc.MAX_BITS;
 
     dac.setDACChannelMu(DAC_CH, v_max_mu);
@@ -137,11 +144,12 @@ class Relocker {
           biggest_diff = diff;  // keep track of the largest voltage
                                 // difference seen between steps
           i_biggest_diff = i - 1;
+          lock_result.found_biggest_diff = true;
         }
       }
     }
     lock_result.i_biggest_diff = i_biggest_diff;
-    for (uint16_t i = i_biggest_diff - 5; i > 0;
+    for (uint16_t i = i_biggest_diff - 3; i > 0;
          i--)  // find the slow rise window edge. don't need to look near
                // the sharp rise
     {
@@ -150,91 +158,88 @@ class Relocker {
                                       // threshold
 
       {
-        found_rise = true;
-        // Serial.println("found rise");
+        lock_result.found_rise = true;
         lock_result.i_rise = i;
         break;  // once we've passed the threshold we can stop looking
       }
+      lock_result.i_rise = 0;
     }
-    if (found_rise) {
-      lock_result.i_biggest_diff = i_biggest_diff;
-      lock_result.i_lock =
-          lock_result.i_rise +
-          (i_biggest_diff - lock_result.i_rise) * settings.window_frac;
-      lock_result.v_set_lock = v_max_mu - lock_result.i_lock * v_step_mu;
-      // calculate the
-      // set voltage from the indeces
-      // of the sharp and slow voltage rises
 
-      dac.setDACChannelMu(DAC_CH, v_max_mu);
-      delayMicroseconds(settings.wait_time);
-      if ((lock_result.v_set_lock < v_max_mu) &&
-          (lock_result.v_set_lock > v_min_mu)) {
-        dac.setDACChannelMu(DAC_CH, lock_result.v_set_lock);
-      } else {
-        dac.setDACChannelMu(DAC_CH, 0);
-      }
-      delayMicroseconds(settings.wait_time);
-      lock_result.v_read_lock = adc.readADCMu();
-      lock_result.success =
-          (lock_result.v_read_lock < v_low + mu_rise_threshold / 2);
-    };
+    lock_result.i_biggest_diff = i_biggest_diff;
+    lock_result.i_lock =
+        lock_result.i_rise +
+        (i_biggest_diff - lock_result.i_rise) * settings.window_frac;
+    lock_result.v_set_lock = v_max_mu - lock_result.i_lock * v_step_mu;
+    // calculate the
+    // set voltage from the indeces
+    // of the sharp and slow voltage rises
+
+    dac.setDACChannelMu(DAC_CH, v_max_mu);
+    delayMicroseconds(settings.wait_time);
+    if ((lock_result.v_set_lock < v_max_mu) &&
+        (lock_result.v_set_lock > v_min_mu)) {
+      dac.setDACChannelMu(DAC_CH, lock_result.v_set_lock);
+    } else {
+      dac.setDACChannelMu(DAC_CH, 0);
+    }
+    delayMicroseconds(settings.wait_time);
+    lock_result.v_read_lock = adc.readADCMu();
+    lock_result.success =
+        (lock_result.v_read_lock < v_low + mu_rise_threshold / 2);
   }
 
   void printSettings() {
-    // Serial.print("v_max: ");
+    Serial.print(settings.v_max, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("v_min: ");
     Serial.print(settings.v_min, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("n_steps: ");
     Serial.print(settings.n_steps);
     Serial.print(',');
-    // Serial.print("window_frac: ");
     Serial.print(settings.window_frac, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("min_diff: ");
     Serial.print(settings.min_diff, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("v_low_threshold: ");
     Serial.print(settings.v_low_threshold, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("v_rise_threshold: ");
     Serial.print(settings.v_rise_threshold, PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("wait_time: ");
     Serial.print(settings.wait_time);
     Serial.print(',');
-    // Serial.print("auto relock: ");
     Serial.print(settings.auto_relock);
   }
 
   void printResult() {
-    // Serial.print("i_biggest_diff: ");
     Serial.print(lock_result.i_biggest_diff);
     Serial.print(',');
-    // Serial.print("i_rise: ");
     Serial.print(lock_result.i_rise);
     Serial.print(',');
-    // Serial.print("i_lock: ");
     Serial.print(lock_result.i_lock);
     Serial.print(',');
-    // Serial.print("v_read_lock: ");
     Serial.print(adc.muToVolts(lock_result.v_read_lock), PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("v_set_lock: ");
     Serial.print(dac.muToVolts(lock_result.v_set_lock), PRINT_DIGITS);
     Serial.print(',');
-    // Serial.print("success? ");
+    Serial.print(lock_result.found_rise);
+    Serial.print(',');
+    Serial.print(lock_result.found_biggest_diff);
+    Serial.print(',');
     Serial.print(lock_result.success);
   }
 
   void printReadVoltages() {
     Serial.print(adc.muToVolts(lock_result.read_voltages[0]));
-    for (uint8_t i = 1; i < 100; i++) {
+    for (uint8_t i = 1; i < settings.n_steps; i++) {
       Serial.print(',');
       Serial.print(adc.muToVolts(lock_result.read_voltages[i]), PRINT_DIGITS);
     }
+  }
+
+  void printAutoRelockStats() {
+    Serial.print(auto_relock_attempt_count);
+    Serial.print(',');
+    Serial.print(auto_relock_success_count);
+    auto_relock_attempt_count = 0;
+    auto_relock_success_count = 0;
   }
 
   int readSerial() {
