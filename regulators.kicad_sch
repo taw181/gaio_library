@@ -1149,7 +1149,6 @@
 	(hierarchical_label "-5VA"
 		(shape input)
 		(at 194.31 97.79 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1161,7 +1160,6 @@
 	(hierarchical_label "+5VD"
 		(shape input)
 		(at 139.7 59.69 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1173,7 +1171,6 @@
 	(hierarchical_label "+in"
 		(shape input)
 		(at 57.15 63.5 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1185,7 +1182,6 @@
 	(hierarchical_label "-in"
 		(shape input)
 		(at 58.42 97.79 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1197,7 +1193,6 @@
 	(hierarchical_label "+5VA"
 		(shape input)
 		(at 194.31 63.5 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1406,7 +1401,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 158.75 67.31 0)
 			(effects
 				(font
@@ -1415,7 +1410,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL32B226KOJNNNE"
+		(property "Manufacturer Part Number" "CL32B226KOJNNNE"
 			(at 158.75 67.31 0)
 			(effects
 				(font
@@ -1663,7 +1658,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 			(at 101.6 90.17 0)
 			(effects
 				(font
@@ -1697,7 +1692,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Texas Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 101.6 99.06 0)
 			(effects
 				(font
@@ -1706,7 +1701,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" " LM7905CT/NOPB"
+		(property "Manufacturer Part Number" " LM7905CT/NOPB"
 			(at 101.6 99.06 0)
 			(effects
 				(font
@@ -1715,7 +1710,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "LM7905CTNS/NOPB-ND"
+		(property "Supplier Part Number" "LM7905CTNS/NOPB-ND"
 			(at 101.6 99.06 0)
 			(effects
 				(font
@@ -1875,7 +1870,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Laird"
+		(property "Manufacturer" "Laird"
 			(at 76.2 97.79 0)
 			(effects
 				(font
@@ -1884,7 +1879,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "28C0236-0JW-10"
+		(property "Manufacturer Part Number" "28C0236-0JW-10"
 			(at 76.2 97.79 0)
 			(effects
 				(font
@@ -1893,7 +1888,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "240-2493-ND"
+		(property "Supplier Part Number" "240-2493-ND"
 			(at 76.2 97.79 0)
 			(effects
 				(font
@@ -2116,7 +2111,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Laird"
+		(property "Manufacturer" "Laird"
 			(at 149.86 63.5 0)
 			(effects
 				(font
@@ -2125,7 +2120,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "28C0236-0JW-10"
+		(property "Manufacturer Part Number" "28C0236-0JW-10"
 			(at 149.86 63.5 0)
 			(effects
 				(font
@@ -2134,7 +2129,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "240-2493-ND"
+		(property "Supplier Part Number" "240-2493-ND"
 			(at 149.86 63.5 0)
 			(effects
 				(font
@@ -2292,7 +2287,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 158.75 101.6 0)
 			(effects
 				(font
@@ -2301,7 +2296,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL32B226KOJNNNE"
+		(property "Manufacturer Part Number" "CL32B226KOJNNNE"
 			(at 158.75 101.6 0)
 			(effects
 				(font
@@ -2388,7 +2383,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Laird"
+		(property "Manufacturer" "Laird"
 			(at 76.2 63.5 0)
 			(effects
 				(font
@@ -2397,7 +2392,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "28C0236-0JW-10"
+		(property "Manufacturer Part Number" "28C0236-0JW-10"
 			(at 76.2 63.5 0)
 			(effects
 				(font
@@ -2406,7 +2401,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "240-2493-ND"
+		(property "Supplier Part Number" "240-2493-ND"
 			(at 76.2 63.5 0)
 			(effects
 				(font
@@ -2456,7 +2451,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 			(at 101.6 57.785 0)
 			(effects
 				(font
@@ -2493,7 +2488,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Texas Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 101.6 63.5 0)
 			(effects
 				(font
@@ -2502,7 +2497,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LM7805CT/NOPB"
+		(property "Manufacturer Part Number" "LM7805CT/NOPB"
 			(at 101.6 63.5 0)
 			(effects
 				(font
@@ -2511,7 +2506,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "296-47192-ND"
+		(property "Supplier Part Number" "296-47192-ND"
 			(at 101.6 63.5 0)
 			(effects
 				(font
@@ -2602,7 +2597,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Wurth"
+		(property "Manufacturer" "Wurth"
 			(at 66.04 101.6 0)
 			(effects
 				(font
@@ -2611,7 +2606,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "870025574002"
+		(property "Manufacturer Part Number" "870025574002"
 			(at 66.04 101.6 0)
 			(effects
 				(font
@@ -2620,7 +2615,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "732-6324-1-ND "
+		(property "Supplier Part Number" "732-6324-1-ND "
 			(at 66.04 101.6 0)
 			(effects
 				(font
@@ -2708,7 +2703,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Wurth"
+		(property "Manufacturer" "Wurth"
 			(at 64.77 67.31 0)
 			(effects
 				(font
@@ -2717,7 +2712,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "870025574002"
+		(property "Manufacturer Part Number" "870025574002"
 			(at 64.77 67.31 0)
 			(effects
 				(font
@@ -2726,7 +2721,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "732-6324-1-ND "
+		(property "Supplier Part Number" "732-6324-1-ND "
 			(at 64.77 67.31 0)
 			(effects
 				(font

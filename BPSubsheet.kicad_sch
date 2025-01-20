@@ -2603,7 +2603,6 @@
 	)
 	(label "GND7"
 		(at 119.38 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2614,7 +2613,6 @@
 	)
 	(label "GND5"
 		(at 88.9 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2625,7 +2623,6 @@
 	)
 	(label "GND2"
 		(at 43.18 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2636,7 +2633,6 @@
 	)
 	(label "GND8"
 		(at 72.39 162.56 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2647,7 +2643,6 @@
 	)
 	(label "GND5"
 		(at 72.39 154.94 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2658,7 +2653,6 @@
 	)
 	(label "GND3"
 		(at 58.42 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2669,7 +2663,6 @@
 	)
 	(label "GND6"
 		(at 72.39 157.48 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2680,7 +2673,6 @@
 	)
 	(label "GND2"
 		(at 72.39 147.32 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2691,7 +2683,6 @@
 	)
 	(label "GND4"
 		(at 73.66 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2702,7 +2693,6 @@
 	)
 	(label "GND6"
 		(at 104.14 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2713,7 +2703,6 @@
 	)
 	(label "GND8"
 		(at 134.62 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2724,7 +2713,6 @@
 	)
 	(label "GND1"
 		(at 27.94 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2735,7 +2723,6 @@
 	)
 	(label "GND1"
 		(at 72.39 144.78 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2746,7 +2733,6 @@
 	)
 	(label "GND4"
 		(at 72.39 152.4 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2757,7 +2743,6 @@
 	)
 	(label "GND3"
 		(at 72.39 149.86 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2768,7 +2753,6 @@
 	)
 	(label "GND7"
 		(at 72.39 160.02 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2780,7 +2764,6 @@
 	(hierarchical_label "29B"
 		(shape bidirectional)
 		(at 233.68 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2792,7 +2775,6 @@
 	(hierarchical_label "24C"
 		(shape bidirectional)
 		(at 198.12 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2804,7 +2786,6 @@
 	(hierarchical_label "26C"
 		(shape bidirectional)
 		(at 213.36 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2816,7 +2797,6 @@
 	(hierarchical_label "30A"
 		(shape bidirectional)
 		(at 238.76 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2828,7 +2808,6 @@
 	(hierarchical_label "23A"
 		(shape bidirectional)
 		(at 185.42 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2840,7 +2819,6 @@
 	(hierarchical_label "30C"
 		(shape bidirectional)
 		(at 243.84 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2852,7 +2830,6 @@
 	(hierarchical_label "22B"
 		(shape bidirectional)
 		(at 180.34 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2864,7 +2841,6 @@
 	(hierarchical_label "27B"
 		(shape bidirectional)
 		(at 218.44 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2876,7 +2852,6 @@
 	(hierarchical_label "RS485_+5V"
 		(shape output)
 		(at 254 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2888,7 +2863,6 @@
 	(hierarchical_label "21C"
 		(shape bidirectional)
 		(at 175.26 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2900,7 +2874,6 @@
 	(hierarchical_label "25A"
 		(shape bidirectional)
 		(at 200.66 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2912,7 +2885,6 @@
 	(hierarchical_label "22C"
 		(shape bidirectional)
 		(at 182.88 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2924,7 +2896,6 @@
 	(hierarchical_label "22A"
 		(shape bidirectional)
 		(at 177.8 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2936,7 +2907,6 @@
 	(hierarchical_label "21B"
 		(shape bidirectional)
 		(at 172.72 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2948,7 +2918,6 @@
 	(hierarchical_label "26B"
 		(shape bidirectional)
 		(at 210.82 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2960,7 +2929,6 @@
 	(hierarchical_label "29C"
 		(shape bidirectional)
 		(at 236.22 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2972,7 +2940,6 @@
 	(hierarchical_label "27C"
 		(shape bidirectional)
 		(at 220.98 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2984,7 +2951,6 @@
 	(hierarchical_label "28B"
 		(shape bidirectional)
 		(at 226.06 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2996,7 +2962,6 @@
 	(hierarchical_label "30B"
 		(shape bidirectional)
 		(at 241.3 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3008,7 +2973,6 @@
 	(hierarchical_label "21A"
 		(shape bidirectional)
 		(at 170.18 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3020,7 +2984,6 @@
 	(hierarchical_label "27A"
 		(shape bidirectional)
 		(at 215.9 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3032,7 +2995,6 @@
 	(hierarchical_label "25C"
 		(shape bidirectional)
 		(at 205.74 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3044,7 +3006,6 @@
 	(hierarchical_label "28A"
 		(shape bidirectional)
 		(at 223.52 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3056,7 +3017,6 @@
 	(hierarchical_label "RS_485_GND"
 		(shape output)
 		(at 248.92 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3068,7 +3028,6 @@
 	(hierarchical_label "29A"
 		(shape bidirectional)
 		(at 231.14 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3080,7 +3039,6 @@
 	(hierarchical_label "23B"
 		(shape bidirectional)
 		(at 187.96 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3092,7 +3050,6 @@
 	(hierarchical_label "-15V"
 		(shape output)
 		(at 35.56 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3104,7 +3061,6 @@
 	(hierarchical_label "26A"
 		(shape bidirectional)
 		(at 208.28 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3116,7 +3072,6 @@
 	(hierarchical_label "24B"
 		(shape bidirectional)
 		(at 195.58 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3128,7 +3083,6 @@
 	(hierarchical_label "24A"
 		(shape bidirectional)
 		(at 193.04 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3140,7 +3094,6 @@
 	(hierarchical_label "28C"
 		(shape bidirectional)
 		(at 228.6 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3152,7 +3105,6 @@
 	(hierarchical_label "23C"
 		(shape bidirectional)
 		(at 190.5 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3164,7 +3116,6 @@
 	(hierarchical_label "RS485_A"
 		(shape bidirectional)
 		(at 259.08 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3176,7 +3127,6 @@
 	(hierarchical_label "+7V"
 		(shape output)
 		(at 66.04 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3188,7 +3138,6 @@
 	(hierarchical_label "RS485_B"
 		(shape bidirectional)
 		(at 256.54 99.06 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3200,7 +3149,6 @@
 	(hierarchical_label "GND"
 		(shape output)
 		(at 73.66 170.18 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3212,7 +3160,6 @@
 	(hierarchical_label "25B"
 		(shape bidirectional)
 		(at 203.2 113.03 90)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3283,7 +3230,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "TE Connectivity"
+		(property "Manufacturer" "TE Connectivity"
 			(at 139.7 120.65 0)
 			(effects
 				(font
@@ -3292,7 +3239,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "  5536010-5"
+		(property "Manufacturer Part Number" "  5536010-5"
 			(at 139.7 120.65 0)
 			(effects
 				(font
@@ -3301,7 +3248,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "  A32815-ND"
+		(property "Supplier Part Number" "  A32815-ND"
 			(at 139.7 120.65 0)
 			(effects
 				(font

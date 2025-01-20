@@ -1448,7 +1448,6 @@
 	(hierarchical_label "SMA OUT1"
 		(shape input)
 		(at 135.89 175.26 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1460,7 +1459,6 @@
 	(hierarchical_label "-VCC_front"
 		(shape input)
 		(at 116.84 53.34 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1472,7 +1470,6 @@
 	(hierarchical_label "GND_front"
 		(shape input)
 		(at 116.84 55.88 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1484,7 +1481,6 @@
 	(hierarchical_label "SMA OUT0"
 		(shape input)
 		(at 135.89 147.32 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1496,7 +1492,6 @@
 	(hierarchical_label "SMA IN0"
 		(shape input)
 		(at 135.89 76.2 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1508,7 +1503,6 @@
 	(hierarchical_label "+Vcc_front"
 		(shape input)
 		(at 116.84 50.8 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1520,7 +1514,6 @@
 	(hierarchical_label "SMA INGND0"
 		(shape input)
 		(at 135.89 86.36 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1532,7 +1525,6 @@
 	(hierarchical_label "SMA IN1"
 		(shape input)
 		(at 135.89 113.03 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1544,7 +1536,6 @@
 	(hierarchical_label "SMA INGND1"
 		(shape input)
 		(at 135.89 123.19 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2048,7 +2039,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "500"
 			(at 120.65 171.45 90)
 			(effects
 				(font
@@ -2207,7 +2198,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" " ~"
+		(property "Datasheet" "~"
 			(at 102.87 76.2 0)
 			(effects
 				(font
@@ -2234,7 +2225,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Molex"
+		(property "Manufacturer" "Molex"
 			(at 102.87 76.2 0)
 			(effects
 				(font
@@ -2243,7 +2234,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "73100-0114"
+		(property "Manufacturer Part Number" "73100-0114"
 			(at 102.87 76.2 0)
 			(effects
 				(font
@@ -2252,7 +2243,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "WM23543-ND"
+		(property "Supplier Part Number" "WM23543-ND"
 			(at 102.87 76.2 0)
 			(effects
 				(font
@@ -2361,7 +2352,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "500"
 			(at 120.65 143.51 90)
 			(effects
 				(font
@@ -2516,7 +2507,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" " ~"
+		(property "Datasheet" "~"
 			(at 102.87 113.03 0)
 			(effects
 				(font
@@ -2543,7 +2534,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Molex"
+		(property "Manufacturer" "Molex"
 			(at 102.87 113.03 0)
 			(effects
 				(font
@@ -2552,7 +2543,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "73100-0114"
+		(property "Manufacturer Part Number" "73100-0114"
 			(at 102.87 113.03 0)
 			(effects
 				(font
@@ -2561,7 +2552,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "WM23543-ND"
+		(property "Supplier Part Number" "WM23543-ND"
 			(at 102.87 113.03 0)
 			(effects
 				(font
@@ -2699,7 +2690,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Conn Wire to Board HDR 4 POS 3mm Solder RA Side Entry Thru-Hole Micro-Fit 3.0â„¢ Tray"
+		(property "Description" "Connector Header Through Hole, Right Angle 4 position 0.118\" (3.00mm)"
 			(at 93.98 53.34 0)
 			(effects
 				(font
@@ -2717,7 +2708,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Molex"
+		(property "Manufacturer" "Molex"
 			(at 93.98 53.34 0)
 			(effects
 				(font
@@ -2726,7 +2717,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "43045-0422"
+		(property "Manufacturer Part Number" "0430450401"
 			(at 93.98 53.34 0)
 			(effects
 				(font
@@ -2735,7 +2726,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "WM2679-ND"
+		(property "Supplier Part Number" "WM3248-ND"
 			(at 93.98 53.34 0)
 			(effects
 				(font
@@ -3009,7 +3000,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" " ~"
+		(property "Datasheet" "~"
 			(at 102.87 147.32 0)
 			(effects
 				(font
@@ -3036,7 +3027,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Molex"
+		(property "Manufacturer" "Molex"
 			(at 102.87 147.32 0)
 			(effects
 				(font
@@ -3045,7 +3036,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "73100-0114"
+		(property "Manufacturer Part Number" "73100-0114"
 			(at 102.87 147.32 0)
 			(effects
 				(font
@@ -3054,7 +3045,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "WM23543-ND"
+		(property "Supplier Part Number" "WM23543-ND"
 			(at 102.87 147.32 0)
 			(effects
 				(font
@@ -3249,7 +3240,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" " ~"
+		(property "Datasheet" "~"
 			(at 102.87 175.26 0)
 			(effects
 				(font
@@ -3276,7 +3267,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Molex"
+		(property "Manufacturer" "Molex"
 			(at 102.87 175.26 0)
 			(effects
 				(font
@@ -3285,7 +3276,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "73100-0114"
+		(property "Manufacturer Part Number" "73100-0114"
 			(at 102.87 175.26 0)
 			(effects
 				(font
@@ -3294,7 +3285,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "WM23543-ND"
+		(property "Supplier Part Number" "WM23543-ND"
 			(at 102.87 175.26 0)
 			(effects
 				(font

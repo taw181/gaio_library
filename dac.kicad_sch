@@ -2177,7 +2177,6 @@
 	(hierarchical_label "LDAC"
 		(shape input)
 		(at 62.23 87.63 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2189,7 +2188,6 @@
 	(hierarchical_label "OUT2"
 		(shape input)
 		(at 87.63 83.82 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2201,7 +2199,6 @@
 	(hierarchical_label "DAC ENABLE"
 		(shape input)
 		(at 62.23 83.82 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2213,7 +2210,6 @@
 	(hierarchical_label "VrefIn"
 		(shape input)
 		(at 144.78 91.44 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2225,7 +2221,6 @@
 	(hierarchical_label "DAC CS"
 		(shape input)
 		(at 62.23 93.98 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2237,7 +2232,6 @@
 	(hierarchical_label "OPA OUT0"
 		(shape input)
 		(at 200.66 64.77 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2249,7 +2243,6 @@
 	(hierarchical_label "OUT1"
 		(shape input)
 		(at 101.6 81.28 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2261,7 +2254,6 @@
 	(hierarchical_label "DAC SCLK"
 		(shape input)
 		(at 62.23 96.52 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2273,7 +2265,6 @@
 	(hierarchical_label "DAC IN"
 		(shape input)
 		(at 62.23 99.06 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2285,7 +2276,6 @@
 	(hierarchical_label "OUT0"
 		(shape input)
 		(at 101.6 78.74 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2297,7 +2287,6 @@
 	(hierarchical_label "OPA OUT1"
 		(shape input)
 		(at 195.58 110.49 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2309,7 +2298,6 @@
 	(hierarchical_label "OUT3"
 		(shape input)
 		(at 87.63 86.36 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2581,7 +2569,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Texas Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 163.83 110.49 0)
 			(effects
 				(font
@@ -2590,7 +2578,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "OPA2328DR"
+		(property "Manufacturer Part Number" "OPA2328DR"
 			(at 163.83 110.49 0)
 			(effects
 				(font
@@ -2599,7 +2587,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "296-OPA2328DRCT-ND"
+		(property "Supplier Part Number" "296-OPA2328DRCT-ND"
 			(at 163.83 110.49 0)
 			(effects
 				(font
@@ -2837,7 +2825,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 66.04 55.88 0)
 			(effects
 				(font
@@ -2846,7 +2834,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B104KO8NNNC"
+		(property "Manufacturer Part Number" "CL10B104KO8NNNC"
 			(at 66.04 55.88 0)
 			(effects
 				(font
@@ -2931,7 +2919,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Texas Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 74.93 91.44 0)
 			(effects
 				(font
@@ -2940,7 +2928,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "DAC8564IDPW"
+		(property "Manufacturer Part Number" "DAC8564IDPW"
 			(at 74.93 91.44 0)
 			(effects
 				(font
@@ -2949,7 +2937,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "296-22923-5-ND"
+		(property "Supplier Part Number" "296-22923-5-ND"
 			(at 74.93 91.44 0)
 			(effects
 				(font
@@ -3617,7 +3605,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 166.37 58.42 0)
 			(effects
 				(font
@@ -3626,7 +3614,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B104KO8NNNC"
+		(property "Manufacturer Part Number" "CL10B104KO8NNNC"
 			(at 166.37 58.42 0)
 			(effects
 				(font
@@ -3782,7 +3770,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Texas Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 163.83 64.77 0)
 			(effects
 				(font
@@ -3791,7 +3779,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "OPA2328DR"
+		(property "Manufacturer Part Number" "OPA2328DR"
 			(at 163.83 64.77 0)
 			(effects
 				(font
@@ -3800,7 +3788,7 @@
 				(hide yes)
 			)
 		)
-		(property "SKU" "296-OPA2328DRCT-ND"
+		(property "Supplier Part Number" "296-OPA2328DRCT-ND"
 			(at 163.83 64.77 0)
 			(effects
 				(font
@@ -3973,7 +3961,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 81.28 55.88 0)
 			(effects
 				(font
@@ -3982,7 +3970,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B104KO8NNNC"
+		(property "Manufacturer Part Number" "CL10B104KO8NNNC"
 			(at 81.28 55.88 0)
 			(effects
 				(font
@@ -4069,7 +4057,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 166.37 71.12 0)
 			(effects
 				(font
@@ -4078,7 +4066,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B104KO8NNNC"
+		(property "Manufacturer Part Number" "CL10B104KO8NNNC"
 			(at 166.37 71.12 0)
 			(effects
 				(font
@@ -4299,7 +4287,7 @@
 				(hide yes)
 			)
 		)
-		(property "M" "Samsung"
+		(property "Manufacturer" "Samsung"
 			(at 114.3 95.25 0)
 			(effects
 				(font
@@ -4308,7 +4296,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10B104KO8NNNC"
+		(property "Manufacturer Part Number" "CL10B104KO8NNNC"
 			(at 114.3 95.25 0)
 			(effects
 				(font
