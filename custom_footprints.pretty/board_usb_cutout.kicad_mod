@@ -69,58 +69,6 @@
 		)
 	)
 	(property "Distributor" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "5162099c-b62d-4bcf-9929-97dff31510b8")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Manufacturer" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "88481b73-a681-4810-a865-dc2f0d93c1f5")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Manufacturer Part Number" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "18719efa-9381-47e7-9405-6d0b248c2757")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Supplier Part Number" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "214d2a8d-f2f6-4aa8-8460-03ed0eb87f06")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Distributor" ""
 		(at 1.0745 -15.031 -90)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -139,6 +87,19 @@
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "83c0530a-ec1e-45f0-bb3f-875db980a10d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "18719efa-9381-47e7-9405-6d0b248c2757")
 		(effects
 			(font
 				(size 1 1)
@@ -201,36 +162,6 @@
 		(uuid "a1fa94f9-ff9d-4c75-8de4-12f08a27152d")
 	)
 	(fp_line
-		(start -0.0255 -18.781)
-		(end -0.0255 -17.831)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "1f65e2ae-d550-44bb-b024-72e884d40a50")
-	)
-	(fp_line
-		(start -0.0255 -16.981)
-		(end -0.0255 -13.081)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7988e5ba-6c2e-4efd-8fa1-5eacbe658665")
-	)
-	(fp_line
-		(start -0.0255 -12.231)
-		(end -0.0255 -11.281)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "c17f966f-f340-4d61-9824-a6039fba20a0")
-	)
-	(fp_line
 		(start 0 -100)
 		(end 160 -100)
 		(stroke
@@ -241,7 +172,7 @@
 		(uuid "54c4fc09-6177-42d9-af85-241962c71e57")
 	)
 	(fp_line
-		(start 0 -17.907)
+		(start 0 -19.4818)
 		(end 0 -100)
 		(stroke
 			(width 0.381)
@@ -251,84 +182,14 @@
 		(uuid "3c6f0ced-0167-4632-b7b8-351486d76093")
 	)
 	(fp_line
-		(start 0 -17.849)
-		(end 0 -99.949)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "61c3e610-4086-42c0-b7ca-384f93cedbb4")
-	)
-	(fp_line
-		(start 0 -13.208)
-		(end 0 -16.891)
-		(stroke
-			(width 0.381)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "ee26edda-4d15-4aba-955c-125ce58dd848")
-	)
-	(fp_line
 		(start 0 0)
-		(end 0 -12.192)
+		(end 0 -11.5062)
 		(stroke
 			(width 0.381)
 			(type solid)
 		)
 		(layer "Edge.Cuts")
 		(uuid "e5c1e521-2747-420e-88e0-fa63074aed8f")
-	)
-	(fp_line
-		(start 0 0.068)
-		(end 0 -12.192)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4cc64e9e-8eb0-45f1-bda6-abe3ad0511f5")
-	)
-	(fp_line
-		(start 1.5495 -17.831)
-		(end -0.0255 -17.831)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "326fd409-81f9-45c2-b1f6-d6855482c0b1")
-	)
-	(fp_line
-		(start 1.5495 -16.981)
-		(end -0.0255 -16.981)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "a124171b-71cc-48a7-80bb-9b304194c51a")
-	)
-	(fp_line
-		(start 1.5495 -13.081)
-		(end -0.0255 -13.081)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "a84e3871-b3c1-4dd9-bd35-906d885c131c")
-	)
-	(fp_line
-		(start 1.5495 -12.231)
-		(end -0.0255 -12.231)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "f2650ac3-c193-4f4d-bab8-9959b03b8153")
 	)
 	(fp_line
 		(start 160 -100)
@@ -349,28 +210,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "028e1498-0759-4a48-ac76-85dd70e669a4")
-	)
-	(fp_arc
-		(start 1.5495 -17.831)
-		(mid 1.9745 -17.406)
-		(end 1.5495 -16.981)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "53a193f9-7d02-4e88-9807-f2dd10a69bc4")
-	)
-	(fp_arc
-		(start 1.5495 -13.081)
-		(mid 1.9745 -12.656)
-		(end 1.5495 -12.231)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "be889470-2862-4d68-baa5-a4d3746fce93")
 	)
 	(fp_text user "Board conforms to IEC 60297-3/-4, rack-mountable with e.g. RS 258-2920"
 		(at 40 12.5 0)

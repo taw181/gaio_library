@@ -8,17 +8,7 @@
 #include "Arduino.h"
 #include "CommandHandler.h"
 
-struct LockSettings {
-  float v_max;  // max voltage to apply
-  float v_min;
-  uint16_t n_steps;  // number of steps in scan
-  float window_frac;
-  float min_diff;
-  float v_low_threshold;
-  float v_rise_threshold;
-  bool auto_relock;
-  uint32_t wait_time;
-};
+
 
 struct LockResult {
   uint16_t i_biggest_diff;
