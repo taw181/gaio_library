@@ -12,6 +12,7 @@ struct Settings {
   uint16_t wait_time_us;
   float adc_value;
   float dac_value;
+  float gain;
 };
 
 class Setter {
@@ -39,8 +40,10 @@ class Setter {
     if (r == OSFS::result::FILE_NOT_FOUND) {
       OSFS::format();
       settings = {100, 0.0, 0.0};
-      OSFS::newFile("settings", settings,
+      OSFS::newFile(file_name, settings,
                     true);  // write default settings if now already set
+    } else {
+      OSFS::getFile(file_name, settings);
     };
   };
 
@@ -49,7 +52,7 @@ class Setter {
   void setAndStoreDAC(float v) {
     setDAC(v);
     settings.dac_value = v;
-    OSFS::newFile("settings", settings, true);
+    OSFS::newFile(file_name, settings, true);
   }
 
   void readADC() {
@@ -59,6 +62,13 @@ class Setter {
 
   void readAndStoreADC() {
     settings.adc_value = adc.setAndReadADC(ADC_CH);
-    OSFS::newFile("settings", settings, true);
+    OSFS::newFile(file_name, settings, true);
+  }
+
+  void printSettings() {
+    Serial.print("DAC value: ");
+    Serial.println(settings.dac_value);
+    Serial.print("ADC value: ");
+    Serial.println(settings.adc_value);
   }
 };

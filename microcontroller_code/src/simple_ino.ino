@@ -31,6 +31,13 @@ void OSFS::writeNBytes(uint16_t address, unsigned int num, const byte *input) {
 }
 OSFS::result r;
 
+struct GainSettings{
+  float p_gain = 1.0;
+  float i_gain = 2.0;
+  float d_gain = 3.0;
+
+};
+
 // SPI settings
 const SPISettings SPI_SETTINGS(
     50000000, MSBFIRST,
@@ -71,6 +78,7 @@ commandFunction write;
 commandFunction read;
 commandFunction writeAndStore;
 commandFunction readAndStore;
+commandFunction getStoredValues;
 commandFunction getUSBID;
 commandFunction setUSBID;
 commandFunction version;
@@ -83,41 +91,65 @@ void setup() {
   setupChips();
   register_commands();
 
-  for (uint8_t i = 0; i < 4; i++) {
-    setters[i].init();  // load settings from memory
-  }
+  // char file_name[5] = "gain";
+  // GainSettings gain_settings;
+  // r = OSFS::getFile(file_name, gain_settings);
+  // if (r == OSFS::result::UNFORMATTED) {
+  //   OSFS::format();
+  // };
+  // if (r == OSFS::result::FILE_NOT_FOUND) {
+  //   OSFS::newFile(file_name, gain_settings, true);
+  // } else {
+  //   OSFS::getFile(file_name, gain_settings);
+  // };
 };
 
+// void loop() {
+//   // put your main code here, to run repeatedly:
+
+//   // Check for commands
+//   if (h.commandWaiting()) {
+//     // Execute first waiting command
+//     CommandHandlerReturn result = h.executeCommand();
+//     Serial.print(',');
+//     // Report any errors
+//     switch (result) {
+//       case CommandHandlerReturn::COMMAND_NOT_FOUND:
+//         Serial.println(F("Command not found"));
+//         break;
+
+//       case CommandHandlerReturn::WRONG_NUM_OF_PARAMS:
+
+//         Serial.println(F("Wrong number of params"));
+//         break;
+
+//       default:
+//         // Serial.println(F("Command completed"));
+//         Serial.print(F("Error code "));
+//         Serial.println(int(result));
+//     }
+//   }
+//   // Check for serial input
+//   while (Serial.available()) {
+//     // Queue input for processing
+//     h.addCommandChar(Serial.read());
+//   }
+// }
+
 void loop() {
-  // put your main code here, to run repeatedly:
-
-  // Check for commands
-  if (h.commandWaiting()) {
-    // Execute first waiting command
-    CommandHandlerReturn result = h.executeCommand();
-    Serial.print(',');
-    // Report any errors
-    switch (result) {
-      case CommandHandlerReturn::COMMAND_NOT_FOUND:
-        Serial.println(F("Command not found"));
-        break;
-
-      case CommandHandlerReturn::WRONG_NUM_OF_PARAMS:
-
-        Serial.println(F("Wrong number of params"));
-        break;
-
-      default:
-        // Serial.println(F("Command completed"));
-        Serial.print(F("Error code "));
-        Serial.println(int(result));
-    }
+  float v_read = 0.0;
+  float v_write = 0.0;
+  Setter setter = setters[0];
+  float gain = setter.settings.gain;
+  adc.setADCChannel(0);
+  while (true) {
+    v_read = adc.readADC();
+    v_write = v_read * gain;
+    dac.setDACChannel(0, v_write);
+    delay(100);
   }
-  // Check for serial input
-  while (Serial.available()) {
-    // Queue input for processing
-    h.addCommandChar(Serial.read());
-  }
+  
+
 }
 
 void setupChips() {
@@ -146,6 +178,12 @@ void read(const ParameterLookup &params) { setters[atoi(params[1])].readADC(); }
 
 void readAndStore(const ParameterLookup &params) {
   setters[atoi(params[1])].readAndStoreADC();
+}
+
+void getStoredValues(const ParameterLookup &params) {
+  Setter setter = setters[atoi(params[1])];
+  OSFS::getFile(setter.file_name, setter.settings);
+  setter.printSettings();
 }
 
 void setUSBID(const ParameterLookup &params) {
@@ -211,4 +249,5 @@ void register_commands() {
   h.registerCommand(COMMANDHANDLER_HASH("HASH?"), 0, gitVersion);
   h.registerCommand(COMMANDHANDLER_HASH("NAME"), 1, setName);  // name
   h.registerCommand(COMMANDHANDLER_HASH("NAME?"), 0, getName);
+  h.registerCommand(COMMANDHANDLER_HASH("STORE?"), 1, getStoredValues);  // ch
 }
