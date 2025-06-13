@@ -123,15 +123,13 @@ class Relocker {
       v_low = (v_read < v_low)
                   ? v_read
                   : v_low;  // keep track of the lowest value recorded
-      
-      const uint16_t last_reading = i==0 ? __UINT16_MAX__ : read_voltages[i - 1];
 
-      if ((last_reading < mu_low_threshold) &&  // only bother checking for the
-                                                // step if the point we measured last was valid
-          (i > 0))                              // don't look on the first step
+      if ((v_read > mu_low_threshold) &&  // only bother checking for the
+                                          // step if above a threshold
+          (i > 0))                        // don't look on the first step
       {
         diff = int16_t(
-            v_read - last_reading);  // compare each value with previous
+            v_read - read_voltages[i - 1]);  // compare each value with previous
         if (diff > biggest_diff) {
           biggest_diff = diff;  // keep track of the largest voltage
                                 // difference seen between steps
