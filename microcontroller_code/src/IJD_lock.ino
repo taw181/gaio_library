@@ -1,4 +1,3 @@
-#include <arduino-timer.h>
 
 #include "Arduino.h"
 #include "CommandHandler.h"

@@ -18,7 +18,7 @@ class DAC8564 {
   float v_ref;
   SPISettings spi_settings;
   const float VINTREF = 2.5;
-  const uint16_t MAX_BITS = 65535;
+  const uint16_t MAX_BITS = __UINT16_MAX__; // 65535
 
   DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
           bool use_int_ref_bool, float ref_voltage, SPISettings spi_settings)

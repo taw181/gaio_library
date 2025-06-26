@@ -13,7 +13,7 @@ class ADS8684 {
   uint8_t rst;
   SPISettings spi_settings;
   const float VINTREF = 4.096;
-  const uint16_t MAX_BITS = 65535;
+  const uint16_t MAX_BITS = __UINT16_MAX__;  // 65535, the maximum value for a 16-bit ADC
   float range_high = 2.5 * VINTREF;
   float range_low = -range_high;
   uint16_t mu_0 = voltsToMu(0);

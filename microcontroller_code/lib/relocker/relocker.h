@@ -8,7 +8,17 @@
 #include "Arduino.h"
 #include "CommandHandler.h"
 
-
+struct LockSettings {
+  float v_max;  // max voltage to apply
+  float v_min;
+  uint16_t n_steps;  // number of steps in scan
+  float window_frac;
+  float min_diff;
+  float v_low_threshold;
+  float v_rise_threshold;
+  bool auto_relock;
+  uint32_t wait_time;
+};
 
 struct LockResult {
   uint16_t i_biggest_diff;
@@ -91,7 +101,6 @@ class Relocker {
     uint16_t i_biggest_diff = settings.n_steps;
     uint16_t v_read;
     int32_t diff;
-    uint16_t read_voltages[100] = {0};
     uint32_t v_min_mu = dac.voltsToMu(settings.v_min);
     uint32_t v_max_mu = dac.voltsToMu(settings.v_max);
     uint32_t v_step_mu = (v_max_mu - v_min_mu) / settings.n_steps;
@@ -118,7 +127,6 @@ class Relocker {
           20);  // brief delay to make sure the controller/diode can keep up
       v_act_mu -= v_step_mu;
       v_read = adc.readADCMu();
-      read_voltages[i] = v_read;
       lock_result.read_voltages[i] = v_read;
       v_low = (v_read < v_low)
                   ? v_read
@@ -129,7 +137,7 @@ class Relocker {
           (i > 0))                        // don't look on the first step
       {
         diff = int16_t(
-            v_read - read_voltages[i - 1]);  // compare each value with previous
+            v_read - lock_result.read_voltages[i - 1]);  // compare each value with previous
         if (diff > biggest_diff) {
           biggest_diff = diff;  // keep track of the largest voltage
                                 // difference seen between steps
@@ -143,7 +151,7 @@ class Relocker {
          i--)  // find the slow rise window edge. don't need to look near
                // the sharp rise
     {
-      if (read_voltages[i] >
+      if (lock_result.read_voltages[i] >
           v_low + mu_rise_threshold)  // look for where the voltage rise above a
                                       // threshold
 
