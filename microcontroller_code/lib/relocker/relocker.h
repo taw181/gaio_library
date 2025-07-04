@@ -29,7 +29,7 @@ struct LockResult {
   bool found_rise;
   bool found_biggest_diff;
   bool success;
-  uint16_t read_voltages[100];
+  uint16_t read_voltages[300];
 };
 
 LockResult lock_result = {0, 0, 0, 0, 0, false, false, false, {0}};
@@ -98,7 +98,7 @@ class Relocker {
   }
 
   void relock() {
-    uint16_t i_biggest_diff = settings.n_steps;
+    uint16_t i_biggest_diff = settings.n_steps - 1;
     uint16_t v_read;
     int32_t diff;
     uint32_t v_min_mu = dac.voltsToMu(settings.v_min);
