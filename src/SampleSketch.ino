@@ -1,5 +1,6 @@
 
 #include "GeneralADCDAC.h"
+#include "latest_hash.h"
 
 void setup()
 {
@@ -20,6 +21,9 @@ void loop()
 
   if (millis() - t_last_output > 1000)
   {
+    Serial.print("General ADC/DAC Demo v");
+    Serial.println(LATEST_HASH);
+
     Serial.print("Channel 0: ");
     Serial.println(reading1, 6);
     Serial.print("Channel 1: ");
