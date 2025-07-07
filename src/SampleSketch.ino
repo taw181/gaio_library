@@ -1,10 +1,9 @@
 
-#include "Arduino.h"
 #include "GeneralADCDAC.h"
 
 void setup()
 {
-  Serial.begin(57600);
+  Serial.begin(115200);
 
   setupChips();
 };

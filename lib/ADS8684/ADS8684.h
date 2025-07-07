@@ -19,6 +19,7 @@ public:
   float range_low = -range_high;
   uint16_t mu_0 = voltsToMu(0);
 
+  // FIXME: check for rule of three
   ADS8684(uint8_t cs_pin, uint8_t rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
