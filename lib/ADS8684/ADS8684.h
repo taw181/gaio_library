@@ -59,10 +59,10 @@ public:
   // so they all have to be the same for now TODO
   void setRange(uint8_t range)
   {
-    setChannelRange(0, range);
-    setChannelRange(1, range);
-    setChannelRange(2, range);
-    setChannelRange(3, range);
+    setChannelRange_(0, range);
+    setChannelRange_(1, range);
+    setChannelRange_(2, range);
+    setChannelRange_(3, range);
   }
 
   // void pwrDnChannel(int ch) { program_(getPwrDnWord(ch)); }
@@ -80,7 +80,7 @@ public:
   uint16_t voltsDiffToMu(float v_diff) { return voltsToMu(v_diff) - mu_0; }
 
 private:
-  void setChannelRange(uint8_t ch, uint8_t range)
+  void setChannelRange_(uint8_t ch, uint8_t range)
   {
     // Set the range for a specific channel Note that this saves a new global
     // range calibration, and will therefore affect all channels. If we want to
