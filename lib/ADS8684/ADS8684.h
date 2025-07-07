@@ -102,50 +102,6 @@ private:
     return result;
   }
 
-  uint16_t getCommandWord(String command)
-  {
-    if (command == "cont")
-    {
-      return 0x0000;
-    }
-    else if (command == "standby")
-    {
-      return 0x8200;
-    }
-    else if (command == "pwr_dn")
-    {
-      return 0x8300;
-    }
-    else if (command == "rst_reg")
-    {
-      return 0x8500;
-    }
-    else if (command == "auto_ch")
-    {
-      return 0xA000;
-    }
-    else if (command == "ch0")
-    {
-      return 0xC000;
-    }
-    else if (command == "ch1")
-    {
-      return 0xC400;
-    }
-    else if (command == "ch2")
-    {
-      return 0xC800;
-    }
-    else if (command == "ch3")
-    {
-      return 0xCC00;
-    }
-    else
-    {
-      return 0x0000;
-    }
-  }
-
   uint16_t getCommandWord(uint8_t channel)
   {
     switch (channel)
