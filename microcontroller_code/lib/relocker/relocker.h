@@ -29,7 +29,7 @@ struct LockResult {
   bool found_rise;
   bool found_biggest_diff;
   bool success;
-  uint16_t read_voltages[300];
+  uint16_t read_voltages[100];
 };
 
 class Relocker {
@@ -254,13 +254,13 @@ class Relocker {
   OSFS::result clearSettings() { return OSFS::deleteFile(file_name); }
 };
 
-class Watcher {
- public:
-  uint8_t adc_ch;
-  ADS8684 adc;
-  const uint16_t THRESHOLD = adc.voltsToMu(2.5);
+// class Watcher {
+//  public:
+//   uint8_t adc_ch;
+//   ADS8684 adc;
+//   const uint16_t THRESHOLD = adc.voltsToMu(2.5);
 
-  Watcher(uint8_t adc_ch, ADS8684 adc) : adc_ch(adc_ch), adc(adc) {};
+//   Watcher(uint8_t adc_ch, ADS8684 adc) : adc_ch(adc_ch), adc(adc) {};
 
-  bool check() { return adc.setAndReadADCMu(adc_ch) > THRESHOLD; };
-};
+//   bool check() { return adc.setAndReadADCMu(adc_ch) > THRESHOLD; };
+// };

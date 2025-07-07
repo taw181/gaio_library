@@ -4,8 +4,8 @@
 #include "latest_hash.h"
 #include "relocker.h"
 
-#define HW_ID "Arduino Nano Clone Relocker Board"
-#define REV_VERSION "v1.0"
+#define HW_ID "Arduino Nano Clone AIO"
+#define REV_VERSION "v2.0"
 #define SW_ID "IJD Relocker"
 
 // Useful consts
@@ -41,16 +41,16 @@ const SPISettings SPI_SETTINGS(
 
 const uint8_t PRINT_DIGITS = 6;
 
-struct GlobalSettings {
-  bool relockers_enabled[4];
-  float watcher_ch;
-};
+// struct GlobalSettings {
+//   bool relockers_enabled[4];
+//   uint8_t watcher_ch;
+// };
 
-GlobalSettings settings;
+// GlobalSettings settings;
 
-const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
+// const GlobalSettings DEFAULT_SETTINGS = {{true, false, false, false}, 5};
 
-const char *SETTINGS_FILE = "global settings";
+// const char *SETTINGS_FILE = "global settings";
 
 struct USB_ID {
   char vid[5] = "XXXX";  // = 'USB VID:PID=XXXX:XXXX SER=AAXXXXX';
@@ -65,10 +65,13 @@ char name[10] = "unnamed";
 ADS8684 adc(CS_ADC, ADC_RST, SPI_SETTINGS);
 DAC8564 dac(CS_DAC, DAC_ENABLE, LDAC, false, adc.VINTREF, SPI_SETTINGS);
 
-Relocker relockers[4] = {Relocker(0, 0, dac, adc), Relocker(1, 1, dac, adc),
-                         Relocker(2, 2, dac, adc), Relocker(3, 3, dac, adc)};
+// Relocker relockers[4] = {Relocker(0, 0, dac, adc), Relocker(1, 1, dac, adc),
+//                          Relocker(2, 2, dac, adc), Relocker(3, 3, dac, adc)};
 
-Watcher watcher = Watcher(4, adc);
+Relocker relockers[2] = {Relocker(0, 0, dac, adc), Relocker(1, 1, dac, adc),
+};
+
+// Watcher watcher = Watcher(4, adc);
 
 OSFS::result r;
 
@@ -85,8 +88,8 @@ commandFunction setLockSettings;
 commandFunction printRelockerSettings;
 commandFunction printResult;
 commandFunction reset;
-commandFunction setGlobalSettings;
-commandFunction printGlobalSettings;
+// commandFunction setGlobalSettings;
+// commandFunction printGlobalSettings;
 commandFunction getUSBID;
 commandFunction setUSBID;
 commandFunction version;
@@ -103,16 +106,16 @@ void setup() {
   setupChips();
   register_commands();
 
-  r = OSFS::getFile(SETTINGS_FILE, settings);
-  if (r == NOTFOUND) {
-    settings = DEFAULT_SETTINGS;
-    OSFS::newFile(SETTINGS_FILE, settings, true);
-  }
-  if (r != NOERR) {
-    Serial.print("getting global settings error: ");
-    Serial.println(int(r));
-  }
-  watcher.adc_ch = settings.watcher_ch;
+  // r = OSFS::getFile(SETTINGS_FILE, settings);
+  // if (r == NOTFOUND) {
+  //   settings = DEFAULT_SETTINGS;
+  //   OSFS::newFile(SETTINGS_FILE, settings, true);
+  // }
+  // if (r != NOERR) {
+  //   Serial.print("getting global settings error: ");
+  //   Serial.println(int(r));
+  // }
+  // watcher.adc_ch = settings.watcher_ch;
 
   for (uint8_t i = 0; i < 4; i++) {
     relockers[i].init();  // load settings from memory
@@ -149,14 +152,14 @@ void loop() {
       relockers[i].run();
   }
 
-  if (settings.watcher_ch < 4 && watcher.check()) {
-    for (uint8_t i = 0; i < 4; i++) {
-      if (settings.relockers_enabled[i]) {
-        relockers[i].relock();
-        delayMicroseconds(relockers[i].settings.wait_time);
-      }
-    }
-  }
+  // if (settings.watcher_ch < 4 && watcher.check()) {
+  //   for (uint8_t i = 0; i < 4; i++) {
+  //     if (settings.relockers_enabled[i]) {
+  //       relockers[i].relock();
+  //       delayMicroseconds(relockers[i].settings.wait_time);
+  //     }
+  //   }
+  // }
 
   // Check for serial input
   while (Serial.available()) {
@@ -250,22 +253,22 @@ void sweep(const ParameterLookup &params) {
   }
 }
 
-void setGlobalSettings(const ParameterLookup &params) {
-  settings.relockers_enabled[0] = atoi(params[1]);
-  settings.relockers_enabled[1] = atoi(params[2]);
-  settings.relockers_enabled[2] = atoi(params[3]);
-  settings.relockers_enabled[3] = atoi(params[4]);
-  settings.watcher_ch = atoi(params[5]);
-  watcher.adc_ch = settings.watcher_ch;
-  OSFS::newFile(SETTINGS_FILE, settings, true);
-}
+// void setGlobalSettings(const ParameterLookup &params) {
+//   settings.relockers_enabled[0] = atoi(params[1]);
+//   settings.relockers_enabled[1] = atoi(params[2]);
+//   settings.relockers_enabled[2] = atoi(params[3]);
+//   settings.relockers_enabled[3] = atoi(params[4]);
+//   settings.watcher_ch = atoi(params[5]);
+//   // watcher.adc_ch = settings.watcher_ch;
+//   OSFS::newFile(SETTINGS_FILE, settings, true);
+// }
 
-void printGlobalSettings(const ParameterLookup &params) {
-  for (int i = 0; i < 4; i++) {
-    Serial.print(settings.relockers_enabled[i]);
-  }
-  Serial.print(settings.watcher_ch);
-}
+// void printGlobalSettings(const ParameterLookup &params) {
+//   for (int i = 0; i < 4; i++) {
+//     Serial.print(settings.relockers_enabled[i]);
+//   }
+//   Serial.print(settings.watcher_ch);
+// }
 
 void printRelockerSettings(const ParameterLookup &params) {
   relockers[atoi(params[1])].printSettings();
@@ -374,10 +377,10 @@ void register_commands() {
                     printRelockerSettings);                         // ch
   h.registerCommand(COMMANDHANDLER_HASH("RSLT?"), 1, printResult);  // ch
   h.registerCommand(COMMANDHANDLER_HASH("*RST"), 0, reset);
-  h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB"), 5,
-                    setGlobalSettings);  // relockers_enabled, watcher_ch
-  h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB?"), 0,
-                    printGlobalSettings);  // relockers_enabled, watcher_ch
+  // h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB"), 5,
+  //                   setGlobalSettings);  // relockers_enabled, watcher_ch
+  // h.registerCommand(COMMANDHANDLER_HASH("SETT:GLOB?"), 0,
+  //                   printGlobalSettings);  // relockers_enabled, watcher_ch
   h.registerCommand(COMMANDHANDLER_HASH("*VER?"), 0, version);
   h.registerCommand(COMMANDHANDLER_HASH("*IDN"), 3,
                     setUSBID);  // vid, pid, serial numbrt
