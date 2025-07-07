@@ -32,8 +32,6 @@ struct LockResult {
   uint16_t read_voltages[300];
 };
 
-LockResult lock_result = {0, 0, 0, 0, 0, false, false, false, {0}};
-
 class Relocker {
  public:
   const uint8_t PRINT_DIGITS = 6;
@@ -46,6 +44,8 @@ class Relocker {
   char file_name[5];
   uint16_t auto_relock_attempt_count = 0;
   uint16_t auto_relock_success_count = 0;
+  LockResult lock_result = {0, 0, 0, 0, 0, false, false, false, {0}};
+
 
   // Relocker(const Relocker &obj) = delete;
 
