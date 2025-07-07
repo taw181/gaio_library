@@ -6,7 +6,7 @@
 
 version_str=`git describe --always --dirty=-D`
 top_level_dir=$(git rev-parse --show-toplevel)
-filename=microcontroller_code/include/latest_hash.h
+filename=include/latest_hash.h
 
 echo Writing latest version value = $version_str
 echo to "$top_level_dir/$filename"
