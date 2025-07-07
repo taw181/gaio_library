@@ -1,20 +1,27 @@
-NPL Backplane
-=============
+General ADC DAC board - software library
+========================================
 
-Usage
------
+This is the software library to accompany the general-purpose ADC / DAC board in
+use in the ICL Ultracold Strontium Laboratory. Updates to this repository are
+deployable to all boards currently in use: they must therefore be backwards
+compatible.
 
-_This is a Kicad Template: this whole folder should be copied into your "...\Documents\kicad\template\" folder. It can then be used be starting a new Kicad project with the "New Project from Template (Ctrl+T)" option. Note that the folder name should not be changed: it must match the file names within this directory._
+Bootloader
+----------
 
-Child board template - v2.0
----------------------------
+The microcontroller will behave like an Arduino Nano once you've flashed the bootloader. To do so:
 
-This project template is designed for projects intending to use the NPL backplane system and requiring a microprocessor. The ATMega328p is the same processor used by the Arduino, so this system is compatible with the Arduino IDE. However is is also fully galvanically isolated, preventing ground loops and other interference. 
+1. Reenable flashing using the ENABLE_FLASH switch
+2. Power the board using whatever power supply you usually use (e.g. the backplane)
+3. Using an Atmel ICE and Atmel Studio, set the fuses of the processor as described in fuse_settings.txt
+4. Also using Atmel Studio, flash the optiboot_atmega328_custom_NANO.hex file to the flash memory (the code for this is at https://gitlab.npl.co.uk/tf-dept-electronics/Backplane/optiboot_modified, but you won't need this).
 
-The NPL backplane supports 160x100mm boards and provides various supply voltages, as well as 30 GPIO ports and an interface for RS485 - serial communication. Protocol implementation is outside the scope of this document, but the Modbus protocol is recommended.
 
-Power lines are not guaranteed to be quiet so noise-senstive applications should implement their own filtering or use an external supply. Maximum current draw is t.b.c. but other than the +5 and +7V supply lines, other power supplies are expected to be relatively low current; intended for powering signal circuits only.
-
-For a simple board that implements most power lines, see https://gitlab.npl.co.uk/Backplane/backplane_PSU. 
-
-(c) 2021 Charles Baynham
+You can now progam the device as if it were an Arduino Nano.
+* Open the Arduino IDE
+* Connect via USB
+* Set Tools -> Port to the new virtual COM port
+* Set Tools -> Board to "Arduino Nano"
+* ...and Tools -> Processor to "ATmega328P (Old bootloader)"
+* Flash a test script like Blink.ino to confirm that everything works
+* Remember to disable flashing via the hardware switch once you've finished, otherwise your board will reset every time you connect to it
