@@ -221,12 +221,12 @@ void printAutoRelockStats(const ParameterLookup &params)
   relockers[atoi(params[1])].printAutoRelockStats();
 }
 
-void readADC(const ParameterLookup &params)
+void readCurrentADCChannel(const ParameterLookup &params)
 {
   Serial.print(adc.setAndReadADC(atoi(params[1])), PRINT_DIGITS);
 }
 
-void readADCMu(const ParameterLookup &params)
+void readCurrentADCChannelMu(const ParameterLookup &params)
 {
   Serial.print(adc.setAndReadADCMu(atoi(params[1])));
 }
@@ -318,9 +318,9 @@ void register_commands()
 {
   h.registerCommand(COMMANDHANDLER_HASH("RLCK"), 1,
                     relock); // ch
-  h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1, readADC);
+  h.registerCommand(COMMANDHANDLER_HASH("VOLT?"), 1, readCurrentADCChannel);
   h.registerCommand(COMMANDHANDLER_HASH("VOLT:BITS?"), 1,
-                    readADCMu);                              // ch
+                    readCurrentADCChannelMu);                // ch
   h.registerCommand(COMMANDHANDLER_HASH("VOLT"), 2, setDAC); // dac_ch, v
   h.registerCommand(COMMANDHANDLER_HASH("*RST:VOLT"), 0, resetOutputs);
   h.registerCommand(COMMANDHANDLER_HASH("SCAN"), 5,

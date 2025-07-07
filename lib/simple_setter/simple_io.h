@@ -8,15 +8,17 @@
 #include "Arduino.h"
 #include "CommandHandler.h"
 
-struct Settings {
+struct Settings
+{
   uint16_t wait_time_us;
   float adc_value;
   float dac_value;
   float gain;
 };
 
-class Setter {
- public:
+class Setter
+{
+public:
   const uint8_t DAC_CH;
   const uint8_t ADC_CH;
   DAC8564 dac;
@@ -30,42 +32,51 @@ class Setter {
 
         };
 
-  void init() {
+  void init()
+  {
     itoa(DAC_CH, file_name, 10);
     r = OSFS::getFile(file_name, settings);
     if (r ==
-        OSFS::result::UNFORMATTED) {  // if the EEPROM isn't formatted, do that
+        OSFS::result::UNFORMATTED)
+    { // if the EEPROM isn't formatted, do that
       OSFS::format();
     };
-    if (r == OSFS::result::FILE_NOT_FOUND) {
+    if (r == OSFS::result::FILE_NOT_FOUND)
+    {
       OSFS::format();
       settings = {100, 0.0, 0.0};
       OSFS::newFile(file_name, settings,
-                    true);  // write default settings if now already set
-    } else {
+                    true); // write default settings if now already set
+    }
+    else
+    {
       OSFS::getFile(file_name, settings);
     };
   };
 
   void setDAC(float v) { dac.setDACChannel(DAC_CH, v); };
 
-  void setAndStoreDAC(float v) {
+  void setAndStoreDAC(float v)
+  {
     setDAC(v);
     settings.dac_value = v;
     OSFS::newFile(file_name, settings, true);
   }
 
-  void readADC() {
+  void readCurrentADCChannel()
+  {
     Serial.print("ADC value: ");
     Serial.println(adc.setAndReadADC(ADC_CH));
   }
 
-  void readAndStoreADC() {
+  void readAndStoreADC()
+  {
     settings.adc_value = adc.setAndReadADC(ADC_CH);
     OSFS::newFile(file_name, settings, true);
   }
 
-  void printSettings() {
+  void printSettings()
+  {
     Serial.print("DAC value: ");
     Serial.println(settings.dac_value);
     Serial.print("ADC value: ");

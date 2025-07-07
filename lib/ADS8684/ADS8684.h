@@ -35,24 +35,27 @@ public:
 
   void setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
 
-  float readADC() { return muToVolts(command_(0)); }
+  // Read the value of the currently selected ADC channel
+  float readCurrentADCChannel() { return muToVolts(readCurrentADCChannelMu()); }
 
-  uint16_t readADCMu() { return command_(0); }
+  inline uint16_t readCurrentADCChannelMu() { return command_(0); }
 
+  // Read the voltage from a specific ADC channel. Note that this will leave the
+  // ADC channel set to the specified channel.
   float setAndReadADC(uint8_t ch)
   {
     setADCChannel(ch);
-    return readADC();
+    return readCurrentADCChannel();
   }
 
   uint16_t setAndReadADCMu(uint8_t ch)
   {
     setADCChannel(ch);
-    return readADCMu();
+    return readCurrentADCChannelMu();
   }
 
   // range is a per-channel thing but I haven't got round to coding that yet
-  // so they all have to be the same for now FIXME
+  // so they all have to be the same for now TODO
   void setRange(uint8_t range)
   {
     setChannelRange(0, range);
