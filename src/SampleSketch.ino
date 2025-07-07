@@ -10,10 +10,20 @@ void setup()
 
 void loop()
 {
-  delay(300);
-  auto reading = getADC().setAndReadADC(0);
-  getDAC().setDACChannel(0, reading);
+  static auto t_last_output = millis();
 
-  Serial.print("ADC reading: ");
-  Serial.println(reading, 6);
+  auto reading1 = getADC().setAndReadADC(0);
+  getDAC().setDACChannel(0, reading1);
+
+  auto reading2 = getADC().setAndReadADC(1);
+  getDAC().setDACChannel(1, reading2);
+
+  if (millis() - t_last_output > 1000)
+  {
+    Serial.print("Channel 0: ");
+    Serial.println(reading1, 6);
+    Serial.print("Channel 1: ");
+    Serial.println(reading2, 6);
+    t_last_output = millis();
+  }
 }
