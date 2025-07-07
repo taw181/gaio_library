@@ -6,10 +6,20 @@ use in the ICL Ultracold Strontium Laboratory. Updates to this repository are
 deployable to all boards currently in use: they must therefore be backwards
 compatible.
 
-Bootloader
-----------
 
-The microcontroller will behave like an Arduino Nano once you've flashed the bootloader. To do so:
+Flashing
+--------
+
+Once set up, the microcontroller will behave like an Arduino Nano so you can
+program it using the Arduino IDE. Instead, though, we recommend the PlatformIO
+extension for Visual Studio Code which manages more complex projects more
+easily. 
+
+Initial setup
+-------------
+
+If you have a brand new board, you will need to flash the bootloader. This is a
+one-off operation. To do so:
 
 1. Reenable flashing using the ENABLE_FLASH switch
 2. Power the board using whatever power supply you usually use (e.g. the backplane)
