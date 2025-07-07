@@ -21,8 +21,7 @@ public:
   const float VINTREF = 2.5;
   const uint16_t MAX_BITS = __UINT16_MAX__; // 65535
 
-  // FIXME: check for rule of three
-  DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
+    DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
           bool use_int_ref_bool, float ref_voltage, SPISettings spi_settings)
       : cs(cs_pin),
         enable(enable_pin),
@@ -40,6 +39,11 @@ public:
       v_ref = v_ext_ref;
     };
   };
+
+  // Explicitly prevent copying of this class. This should stop people
+  // accidentally making copies, when they should be using references.
+  DAC8564(const DAC8564 &) = delete;
+  DAC8564 &operator=(const DAC8564 &) = delete;
 
   void init()
   {

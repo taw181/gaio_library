@@ -5,7 +5,7 @@
 void setupChips();
 
 // Get a reference to the initiated DAC object, to be used directly
-DAC8564 getDAC();
+DAC8564 &getDAC();
 
 // Get a reference to the initiated ADC object, to be used directly
-ADS8684 getADC();
+ADS8684 &getADC();

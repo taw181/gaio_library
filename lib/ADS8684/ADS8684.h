@@ -23,6 +23,11 @@ public:
   ADS8684(uint8_t cs_pin, uint8_t rst_pin, SPISettings spi_settings)
       : cs(cs_pin), rst(rst_pin), spi_settings(spi_settings) {}
 
+  // Explicitly prevent copying of this class. This should stop people
+  // accidentally making copies, when they should be using references.
+  ADS8684(const ADS8684 &) = delete;
+  ADS8684 &operator=(const ADS8684 &) = delete;
+
   void init()
   {
     pinMode(cs, OUTPUT); // need to set our CS pins to output

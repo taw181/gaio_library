@@ -1,3 +1,4 @@
+#include <SPI.h>
 #include <ADS8684.h>
 #include <DAC8564.h>
 
@@ -36,12 +37,12 @@ void setupChips()
     GeneralADCDAC::adc.init();
 }
 
-DAC8564 getDAC()
+DAC8564 &getDAC()
 {
     return GeneralADCDAC::dac;
 }
 
-ADS8684 getADC()
+ADS8684 &getADC()
 {
     return GeneralADCDAC::adc;
 }
