@@ -56,11 +56,6 @@ class ADS8684 {
     setChannelRange(3, range);
   }
 
-  void setChannelRange(uint8_t ch, uint8_t range) {
-    program_(getRangeWord(ch, range));
-    getRange_(range);
-    mu_0 = voltsToMu(0.0);
-  }
 
   // void pwrDnChannel(int ch) { program_(getPwrDnWord(ch)); }
 
@@ -75,6 +70,15 @@ class ADS8684 {
   uint16_t voltsDiffToMu(float v_diff) { return voltsToMu(v_diff) - mu_0; }
 
  private:
+  void setChannelRange(uint8_t ch, uint8_t range) {
+    // Set the range for a specific channel Note that this saves a new global
+    // range calibration, and will therefore affect all channels. If we want to
+    // set ranges per-channel, we should therefore change this code. 
+    program_(getRangeWord(ch, range));
+    getRange_(range);
+    mu_0 = voltsToMu(0.0);
+  }
+  
   uint16_t command_(uint16_t command_word) {
     // like dac command, but for writing to and reading from the adc
     SPI.beginTransaction(spi_settings);
