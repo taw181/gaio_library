@@ -21,7 +21,7 @@ Initial setup
 If you have a brand new board, you will need to flash the bootloader. This is a
 one-off operation. To do so:
 
-1. Reenable flashing using the ENABLE_FLASH switch
+1. Reenable flashing using the ENABLE_FLASH switch (rev 1.1 of the board has this enabled by default)
 2. Power the board using whatever power supply you usually use (e.g. the backplane)
 3. Using an Atmel ICE and Atmel Studio, set the fuses of the processor as described in fuse_settings.txt
 4. Also using Atmel Studio, flash the optiboot_atmega328_custom_NANO.hex file to the flash memory (the code for this is at https://gitlab.npl.co.uk/tf-dept-electronics/Backplane/optiboot_modified, but you won't need this).
