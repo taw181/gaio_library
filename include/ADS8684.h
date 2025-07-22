@@ -39,7 +39,8 @@ public:
     digitalWrite(rst, HIGH);
   }
 
-  void setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
+  // Set the next ADC channel to read from. Returns the reading from the previously set channel.
+  uint16_t setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
 
   // Read the value of the currently selected ADC channel
   float readCurrentADCChannel() { return muToVolts(readCurrentADCChannelMu()); }
@@ -48,6 +49,7 @@ public:
 
   // Read the voltage from a specific ADC channel. Note that this will leave the
   // ADC channel set to the specified channel.
+  // This is slow due to setting and reading needing 32 clock cycles each.
   float setAndReadADC(uint8_t ch)
   {
     setADCChannel(ch);
