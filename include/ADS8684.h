@@ -40,7 +40,7 @@ public:
   }
 
   // Set the next ADC channel to read from. Returns the reading from the previously set channel.
-  uint16_t setADCChannel(uint8_t ch) { command_(getCommandWord(ch)); }
+  uint16_t setADCChannel(uint8_t ch) { return command_(getCommandWord(ch)); }
 
   // Read the value of the currently selected ADC channel
   float readCurrentADCChannel() { return muToVolts(readCurrentADCChannelMu()); }
