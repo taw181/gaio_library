@@ -29,23 +29,23 @@ namespace GeneralAIO
 void setupChips()
 {
     SPI.begin();                               // setup SPI (set pins to in/out etc)
-    digitalWrite(GeneralADCDAC::CS_ADC, HIGH); // CS pins need to start high
-    digitalWrite(GeneralADCDAC::CS_DAC, HIGH);
+    digitalWrite(GeneralAIO::CS_ADC, HIGH); // CS pins need to start high
+    digitalWrite(GeneralAIO::CS_DAC, HIGH);
 
-    GeneralADCDAC::dac.init();
-    GeneralADCDAC::dac.resetOutputs();
+    GeneralAIO::dac.init();
+    GeneralAIO::dac.resetOutputs();
 
-    GeneralADCDAC::adc.init();
+    GeneralAIO::adc.init();
 }
 
 // Get a reference to the initiated DAC object, to be used directly
 inline DAC8564 &getDAC()
 {
-    return GeneralADCDAC::dac;
+    return GeneralAIO::dac;
 }
 
 // Get a reference to the initiated ADC object, to be used directly
 inline ADS8684 &getADC()
 {
-    return GeneralADCDAC::adc;
+    return GeneralAIO::adc;
 }
