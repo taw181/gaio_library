@@ -2,7 +2,7 @@
 #include <DAC8564.h>
 #include <SPI.h>
 
-namespace GeneralADCDAC
+namespace GeneralAIO
 {
     constexpr uint8_t CS_ADC = 2; // chip select / sync pin out channel for ADC
     constexpr uint8_t ADC_RST = 7;
