@@ -1,10 +1,8 @@
 {
-
   "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
   "name": "GAIO Library",
-  "version": "1.0",
-  "dependencies": 
-    {
-   "charlesbaynham/OSFS": "^1.2.3"
-    }  
+  "version": "1.0.1",
+  "dependencies": {
+    "charlesbaynham/OSFS": "^1.2.3"
+  }
 }

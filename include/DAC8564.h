@@ -1,3 +1,5 @@
+#pragma once
+
 #include <SPI.h>
 
 #include "Arduino.h"
@@ -21,7 +23,7 @@ public:
   const float VINTREF = 2.5;
   const uint16_t MAX_BITS = __UINT16_MAX__; // 65535
 
-    DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
+  DAC8564(uint8_t cs_pin, uint8_t enable_pin, uint8_t ldac_pin,
           bool use_int_ref_bool, float ref_voltage, SPISettings spi_settings)
       : cs(cs_pin),
         enable(enable_pin),

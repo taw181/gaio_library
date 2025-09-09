@@ -1,3 +1,5 @@
+#pragma once
+
 #include <ADS8684.h>
 #include <DAC8564.h>
 #include <SPI.h>
@@ -28,7 +30,7 @@ namespace GeneralAIO
 // Initiate the hardware
 void setupChips()
 {
-    SPI.begin();                               // setup SPI (set pins to in/out etc)
+    SPI.begin();                            // setup SPI (set pins to in/out etc)
     digitalWrite(GeneralAIO::CS_ADC, HIGH); // CS pins need to start high
     digitalWrite(GeneralAIO::CS_DAC, HIGH);
 
