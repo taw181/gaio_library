@@ -100,16 +100,19 @@ public:
     writeDACBuffer(channel, voltage);
   }
 
-  void setDACChannel(uint8_t channel, float voltage)
+  float setDACChannel(uint8_t channel, float voltage)
   {
     uint8_t command_word = createCommandWord_(2, channel, 0);
-    command_(command_word, voltsToMu(voltage));
+    uint16_t voltage_mu = voltsToMu(voltage);
+    command_(command_word, voltage_mu);
+    return muToVolts(voltage_mu);
   }
 
-  void setDACChannelMu(uint8_t channel, uint16_t voltage)
+  uint16_t setDACChannelMu(uint8_t channel, uint16_t voltage_mu)
   {
     uint8_t command_word = createCommandWord_(2, channel, 0);
-    command_(command_word, voltage);
+    command_(command_word, voltage_mu);
+    return voltage_mu;
   }
 
   void loadAllDACS()

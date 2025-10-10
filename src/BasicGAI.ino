@@ -96,9 +96,9 @@ void setDAC(const ParameterLookup &params)
   if (idx < 0)
     return;
 
-  getDAC().setDACChannel(idx, newVal);
+  float writtenVal = getDAC().setDACChannel(idx, newVal);
 
-  Serial.println(newVal, PRINT_DIGITS);
+  Serial.println(writtenVal, PRINT_DIGITS);
 }
 
 void readADC(const ParameterLookup &params)
