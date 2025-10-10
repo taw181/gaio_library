@@ -1,5 +1,0 @@
-When setting up the microprocessor for the first time, use fuse settings:
-
-extended_fuses=0xFD
-high_fuses=0xDC
-low_fuses=0xFF
