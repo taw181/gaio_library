@@ -135,6 +135,12 @@ public:
     return uint16_t(65535.0 * (volts + v_ref) / (2.0 * v_ref));
   }
 
+  
+  uint16_t voltsDiffToMu(float volts)
+  {
+    return uint16_t(65535.0 * volts / (2.0 * v_ref));
+  }
+
   inline float muToVolts(uint16_t volts)
   {
     return float(volts * ((2 * v_ref) / 65535.0) - v_ref);
